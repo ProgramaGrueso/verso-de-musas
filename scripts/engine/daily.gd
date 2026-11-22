@@ -57,7 +57,7 @@ static func apply_mod(G, mod: String) -> void:
 		"coleccionista":
 			var r = Eng.random_relic(G)
 			if r != null:
-				Eng.add_relic(G, r)
+				Eng.add_relic(G, r, "daily")
 		"alquimista":
 			for i in 3:
 				G.potions[i] = Eng.pick(G, DB.potions.keys())
@@ -72,7 +72,7 @@ static func apply_mod(G, mod: String) -> void:
 				G.deck.append(Eng.make_card(G, "doubt"))
 			var c := Eng._relic_candidates(G, "rare")
 			if not c.is_empty():
-				Eng.add_relic(G, Eng.pick(G, c))
+				Eng.add_relic(G, Eng.pick(G, c), "daily")
 		"cristal":
 			Eng.add_perm(G, "strength", 2)
 			G.maxHp -= 25

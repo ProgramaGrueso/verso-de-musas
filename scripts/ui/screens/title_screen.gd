@@ -181,3 +181,9 @@ func _fit_column() -> void:
 ## Reto diario: confirma y arranca el de ese día (el calendario está en DailyScreen).
 func _daily(key: String) -> void:
 	DailyScreen.start(key)
+
+
+## B / Esc en portada: pide confirmación antes de salir (evita salidas accidentales con mando).
+func on_escape() -> void:
+	if await Dlg.confirm(tr("¿Salir del juego?"), tr("Salir"), tr("Cancelar")):
+		get_tree().quit()

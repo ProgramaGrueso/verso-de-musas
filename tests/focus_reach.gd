@@ -117,9 +117,12 @@ func _ready() -> void:
 	# ---------------- portada
 	check("title", main)
 	first_focus("title", "Nueva partida")
-	await tap(JOY_BUTTON_B)   # B en la portada no hace nada (es la raíz): no debe romper el foco
+	await tap(JOY_BUTTON_B)   # B en la portada abre confirmación «¿Salir del juego?»
 	await wait(0.3)
-	expect(Main.I.current == "title" and focus() != null, "[title] B no cambia de pantalla ni pierde el foco")
+	expect(Main.I.current == "title" and Main.I.overlay_host.get_child_count() == 1 and focus() != null, "[title] B abre confirmación de salida con foco")
+	await tap(JOY_BUTTON_B)   # B de nuevo cancela la confirmación y devuelve el foco a la portada
+	await wait(0.3)
+	expect(Main.I.current == "title" and Main.I.overlay_host.get_child_count() == 0 and focus() != null, "[title] B cancela «¿Salir?» y conserva el foco")
 	# ---------------- selección
 	Nav.select()
 	await wait(0.8)

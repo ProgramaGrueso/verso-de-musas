@@ -1469,8 +1469,12 @@ static func gain_gold(G, n: int) -> void:
 	if n > 0:
 		_mt("gold", n)
 
-static func add_relic(G, id: String) -> void:
+static func add_relic(G, id: String, source: String = "") -> void:
 	G.relics.append(id)
+	if source != "":
+		if not G.has("relicOrigins"):
+			G["relicOrigins"] = {}
+		G.relicOrigins[id] = source
 	if meta_see_relic.is_valid():
 		meta_see_relic.call(id)
 	Relics.run(id, "onPickup", G, null)

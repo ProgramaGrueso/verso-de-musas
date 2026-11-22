@@ -77,7 +77,7 @@ static func choose(G, id: String) -> String:
 		"reliquia_duda":
 			var r = Eng.random_relic(G)
 			if r != null:
-				Eng.add_relic(G, r)
+				Eng.add_relic(G, r, "favor")
 			G.deck.append(Eng.make_card(G, "doubt"))
 		"vida_oro":
 			G.maxHp += 12

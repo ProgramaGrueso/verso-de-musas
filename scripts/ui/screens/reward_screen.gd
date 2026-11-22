@@ -36,7 +36,7 @@ func _ready() -> void:
 			Sfx.play("potion"))
 	if rew.relic != null:
 		var r: Dictionary = DB.relics[rew.relic]
-		_item("relic:" + rew.relic, "%s\n[font_size=16][color=#a79fc0]%s[/color][/font_size]" % [r.n, r.d], func(): Eng.add_relic(G, rew.relic); Sfx.play("buff"))
+		_item("relic:" + rew.relic, "%s\n[font_size=16][color=#a79fc0]%s[/color][/font_size]" % [r.n, r.d], func(): Eng.add_relic(G, rew.relic, "elite"); Sfx.play("buff"))
 	if rew.bossRelics != null:
 		_item("node:boss", tr("Elige una reliquia de jefe\n[font_size=16][color=#a79fc0]Obtienes una de tres.[/color][/font_size]"), func():
 			var o := Dlg._overlay()
@@ -63,7 +63,7 @@ func _ready() -> void:
 				cc.add_child(b)
 				cc.add_child(d)
 				var rid: String = id
-				b.pressed.connect(func(): Eng.add_relic(G, rid); Sfx.play("buff"); o.close(true))
+				b.pressed.connect(func(): Eng.add_relic(G, rid, "boss"); Sfx.play("buff"); o.close(true))
 				row.add_child(cc)
 			v.add_child(row)
 			if first_b != null:

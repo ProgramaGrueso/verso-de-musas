@@ -313,17 +313,35 @@ static func text_input(title: String, sub: String = "", initial: String = "", pl
 const RELIC_RARITY := {"start": "Inicial", "common": "Común", "uncommon": "Poco común", "rare": "Rara", "boss": "De jefe"}   # loc
 
 
-## De dónde sale una reliquia: rareza, en qué salas aparece y si es exclusiva de una musa.
+static func _relic_source_text(src: String) -> String:
+	match src:
+		"elite": return Loc.t("Obtenida de un élite")
+		"boss": return Loc.t("Obtenida de un jefe")
+		"shop": return Loc.t("Comprada en tienda")
+		"event": return Loc.t("Obtenida en un evento")
+		"favor": return Loc.t("Obtenida por favor inicial")
+		"daily": return Loc.t("Obtenida por reto diario")
+	return ""
+
+
+## De dónde sale una reliquia: si la partida guardó el origen real (G.relicOrigins), lo muestra; si no, lo deduce de su rareza.
 static func relic_origin(id: String) -> String:
 	var r: Dictionary = DB.relics[id]
 	var rar: String = r.get("rarity", "")
 	var parts := []
+	var real_src: String = ""
+	if Meta.run != null and Meta.run.get("relicOrigins") is Dictionary:
+		real_src = str(Meta.run.relicOrigins.get(id, ""))
+	var real_txt := _relic_source_text(real_src)
 	if rar == "start":
 		var who := ""
 		for ch in DB.characters.keys():
 			if DB.characters[ch].get("startRelic", "") == id:
 				who = DB.characters[ch].name
 		parts.append(Loc.t("Reliquia inicial de %s") % who if who != "" else Loc.t("Reliquia inicial"))
+	elif real_txt != "":
+		var rar_t := Loc.t(RELIC_RARITY[rar]) if RELIC_RARITY.has(rar) else rar.capitalize()
+		parts.append("%s · %s" % [rar_t, real_txt])
 	elif rar == "boss":
 		parts.append(Loc.t("De jefe · se elige al vencer a un jefe"))
 	else:

@@ -308,7 +308,7 @@ func _items(list: Array, kind: String) -> Array:
 				G.gold -= item.price
 				item.sold = true
 				if kind == "relic":
-					Eng.add_relic(G, item.id)
+					Eng.add_relic(G, item.id, "shop")
 				else:
 					G.potions[G.potions.find(null)] = item.id
 				Sfx.play("coin")

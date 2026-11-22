@@ -24,7 +24,7 @@ static func options(G, id: String) -> Array:
 					G.hp -= 8
 					var r = Eng.random_relic(G)
 					if r != null:
-						Eng.add_relic(G, r)
+						Eng.add_relic(G, r, "event")
 						return DB.tl("El altar brilla y te concede **%s**.") % DB.relics[r].n
 					return DB.tl("El altar guarda silencio.")},
 				{"t": DB.tl("Rezar"), "hint": DB.tl("Recuperas 15 PV."), "ok": true, "run": func(_ctx):
@@ -83,7 +83,7 @@ static func options(G, id: String) -> Array:
 					G.gold -= 50
 					var r = Eng.random_relic(G)
 					if r != null:
-						Eng.add_relic(G, r)
+						Eng.add_relic(G, r, "event")
 						return DB.tl("Obtienes **%s**.") % DB.relics[r].n
 					return DB.tl("No le quedan reliquias.")},
 				{"t": DB.tl("Comprar poción (20 de oro)"), "hint": DB.tl("Una poción aleatoria."), "ok": G.gold >= 20 and G.potions.has(null), "run": func(_ctx):
@@ -156,7 +156,7 @@ static func _upgrade_one(ctx, G) -> String:
 static func _relic_text(G, r, found: String, none: String) -> String:
 	if r == null:
 		return DB.tl(none)
-	Eng.add_relic(G, r)
+	Eng.add_relic(G, r, "event")
 	return DB.tl(found).format({"r": DB.relics[r].n})
 
 

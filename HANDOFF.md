@@ -43,12 +43,12 @@ godot --headless --path . --script tests/balance.gd -- 1000 0  # balance (VDM_AR
 ## Lo que FALTA (por valor)
 1. ~~Muerte/historial en otro idioma~~ HECHO (`ad54dc4`): `deathBy` guarda ids, `DB.death_by_text` traduce al mostrar.
 2. **Balance** (2026-11-20, `6dd5a58`, `d96ba9d`): Hivemind 3,2→5,3 % de derrotas (ciclo de 6, Golpe 28); Engranajes 63→55 % y Luz 61→59 % (`gear_bonus`/`glow_cut` en `eng.gd`, solo `DB.extra`). Resta: cartas extremas de `HANDOFF_AGENTE_E.md`; Lia|cuchillas (34,6 %) es el arquetipo más justo.
-3. **HUD de combate al 130 %**: `Main.SCREEN_MAX_TEXT_SCALE = {"combat": 1.0}`; rehacer `combat_screen`/`enemy_view` para escalar.
+3. ~~HUD de combate al 130 %~~ HECHO (2026-11-22): `SCREEN_MAX_TEXT_SCALE = {}`, `combat_screen.gd` y `enemy_view.gd` escalan hasta 130 % (`ui_layout_test -- only combat` 438/0 en ES y EN; `flecos_layout_test` 66/0).
 4. **Idioma en caliente** en combate/tienda/evento/recompensa/hoguera/favor: se aplica en la siguiente sala (con aviso); rehacerlas repetiría el reparto.
-5. **Origen de la reliquia** (la ficha lo deduce de la rareza; guardar el real exige tocar `engine/`); cartas retiradas ya no salen en el Compendio.
+5. ~~Origen de la reliquia~~ HECHO (2026-11-22): `Eng.add_relic(G, id, source)` guarda `G.relicOrigins[id]` (tienda/élite/jefe/evento/favor/diario) y `Dlg.relic_origin()` lo muestra (fallback por rareza si es partida antigua; `run_traces` 350/0).
 6. ~~Coste de `_render_all` tras jugar carta~~ OPTIMIZADO (2026-11-22): `hp_bar.gd` (cachea `StyleBoxFlat` y evita recrear tweens si PV/máx. no cambian), `Main.update_top` (~0,33 ms → 0,02–0,03 ms cacheando retrato y pociones), `EnemyView.sync_status_box` (actualiza chips de estado in-place) y `_update_incoming` con firma (`CS._update_player` 0,5–1,1 ms → 0,02–0,07 ms; `_render_all` sin reparto ~45–50 % más rápido). Detalle previo en `HANDOFF_AGENTE_D.md`.
-7. **Reliquias/pociones sin test texto-vs-motor** (ídolo, tarjeta, huevo, pluma, cristal, estandarte, guantelete, colmillo_vibora, grimorio, muelle_doble; duplicar, herrero, gambito).
-8. **Fase 5 restante**: Steam/nube, demo, pipeline de build reproducible (`tools/build_linux.sh` sin probar de punta a punta), soak de 50 partidas, B en portada sin «¿Salir?».
+7. ~~Reliquias/pociones sin test texto-vs-motor~~ HECHO (2026-11-22): cubiertas las 10 reliquias y 3 pociones en `tests/content_loc_fx_test.gd` (1515 ok, 0 fallan).
+8. **Fase 5 restante**: Steam/nube, demo, revisión en Steam Deck. (Hecho 2026-11-22: `tools/build_linux.sh release` verificado, `tests/soak_test.tscn` 50 partidas 4/0 sin fugas, B en portada con confirmación «¿Salir del juego?»).
 9. **Arte opcional**: iconos de categoría de logros, ilustración del Compendio.
 
 ## Comandos
@@ -86,5 +86,5 @@ Juan jugó el normal y lo sintió en ~10/100. Solo con `DB.extra` (trazas intact
 ## Validación a mano (Juan, 2026-11-20)
 - Partida normal (nm0) con la musa de las orbes: «más difícil», ganó con 1 PV. Parte de la dificultad vino de su propia elección de evento (renunciar a curarse en hogueras por un bono) y llegó al jefe golpeado, con el aviso de muerte segura encendido. Base nuevo (PV ×1,04, daño ×1,05, élites +10 % PV) validado en una partida.
 - **Siguiente prueba:** una partida normal «limpia» (sin riesgos opcionales) con otra musa (Zafiro es la más débil en bots) y una con Irene. Si sigue cómoda, subir `NM_BASE` o Fuerza de élites/jefes en `tools/make_content_w2.py` y regenerar. Mirar también la barra de pociones con 1-2 ranuras (nm5+) y confirmar que el lag de la mano con muchas cartas desapareció (arreglo `9602edb`, medido solo en headless).
-- Tests de foco (`focus_audit_test`, `focus_reach`) dependen de esperas por tiempo: dan falsas alarmas con la máquina cargada. Correrlos con la máquina libre y, si se puede, hacerlos robustos.
+- ~~Tests de foco (`focus_audit_test`, `focus_reach`) dependen de esperas por tiempo~~ HECHO (2026-11-22): esperas deterministas por `process_frame` (`focus_reach` 56/0, `focus_audit_test` 484/0).
 
