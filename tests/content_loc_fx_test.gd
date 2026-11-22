@@ -16,6 +16,12 @@ var _rx_num := RegEx.create_from_string("\\d+")
 const RELIC_OK := {
 	"cetro_maremoto": "canaliza 3 orbes nombrados (Ola, Bruma y Perla), no «3»",
 }
+## Reliquias y pociones comprobadas por pruebas dedicadas (_relics_special / _potions_special).
+const RELIC_SPECIAL := [
+	"idolo_dorado", "tarjeta", "huevo", "pluma", "cristal",
+	"estandarte", "guantelete", "colmillo_vibora", "grimorio", "muelle_doble",
+]
+const POTION_SPECIAL := ["duplicar", "herrero", "gambito"]
 
 
 func ok(cond: bool, msg: String) -> void:
@@ -36,7 +42,9 @@ func _init() -> void:
 	_cards()
 	_supernova()
 	_relics()
+	_relics_special()
 	_potions()
+	_potions_special()
 	_powers()
 	if not warns.is_empty():
 		print("\nAVISOS (no comprobables automáticamente, %d):" % warns.size())
@@ -289,7 +297,8 @@ func _relics() -> void:
 				dl.erase("hp")   # «te curas por completo»
 			changes.append_array(_relic_changes(id, hook, dl))
 		if changes.is_empty():
-			warn("reliquia %s: sin efecto medible con estos ganchos («%s»)" % [id, text])
+			if not (id in RELIC_SPECIAL):
+				warn("reliquia %s: sin efecto medible con estos ganchos («%s»)" % [id, text])
 			continue
 		for c in changes:
 			if RELIC_OK.has(id) and not (abs(c[1]) in nums):
@@ -321,7 +330,8 @@ func _potions() -> void:
 		var dl := _delta(a, _m(C))
 		var nums := _nums(p.d)
 		if dl.is_empty():
-			warn("poción %s: sin efecto medible («%s»)" % [id, p.d])
+			if not (id in POTION_SPECIAL):
+				warn("poción %s: sin efecto medible («%s»)" % [id, p.d])
 			continue
 		for k in dl.keys():
 			var v: int = abs(dl[k])
@@ -332,6 +342,133 @@ func _potions() -> void:
 			if k in ["hand", "drawPile"] and (id == "gambito" or id == "memoria" or id == "rapidez" and k == "drawPile"):
 				continue   # «descarta tu mano y roba otras tantas» / «recupera 1 carta» no son números del texto
 			ok(v in nums, "poción %s: el motor cambia %s en %+d y el texto dice «%s»" % [id, k, dl[k], p.d])
+
+
+## Pruebas dedicadas texto-vs-motor para las 10 reliquias cuyos disparadores no son los ganchos genéricos.
+func _relics_special() -> void:
+	# 1. idolo_dorado: +25% de oro tras los combates
+	var g0 := Eng.new_run("zafiro", {"seed": 77})
+	var g1 := Eng.new_run("zafiro", {"seed": 77})
+	g1.relics.append("idolo_dorado")
+	var r0 := Eng.combat_reward(g0, "boss")
+	var r1 := Eng.combat_reward(g1, "boss")
+	var pct_idolo: int = _nums(DB.relics["idolo_dorado"].d)[0]
+	ok(r1.gold == floori(r0.gold * (1.0 + pct_idolo / 100.0) + 0.5),
+		"reliquia idolo_dorado: oro %d -> %d (esperado +%d%%)" % [r0.gold, r1.gold, pct_idolo])
+
+	# 2. tarjeta: precios de la tienda a la mitad
+	var s0 := RunGen.gen_shop(Eng.new_run("zafiro", {"seed": 88}))
+	var gt := Eng.new_run("zafiro", {"seed": 88})
+	gt.relics.append("tarjeta")
+	var s1 := RunGen.gen_shop(gt)
+	ok(s1.cards[0].price <= floori(s0.cards[0].price * 0.5 + 1) and s1.cards[0].price < s0.cards[0].price,
+		"reliquia tarjeta: precio carta %d -> %d (esperado mitad)" % [s0.cards[0].price, s1.cards[0].price])
+	ok(s1.remove.price == floori(s0.remove.price * 0.5 + 0.5) or s1.remove.price == floori(s0.remove.price * 0.5),
+		"reliquia tarjeta: precio eliminar %d -> %d" % [s0.remove.price, s1.remove.price])
+
+	# 3. huevo: las cartas añadidas al mazo llegan mejoradas
+	var gh := Eng.new_run("zafiro", {"seed": 7})
+	gh.relics.append("huevo")
+	var ch := Eng.gain_card(gh, "zafiro_strike", false)
+	ok(ch.up == true, "reliquia huevo: gain_card llega mejorada")
+
+	# 4. pluma: una vez por partida, al caer a 0 PV recupera 30% de PV máx.
+	var cp := _combat("zafiro", ["pluma"])
+	cp.G.hp = 10
+	var pct_pluma: int = _nums(DB.relics["pluma"].d)[-1]
+	Eng.lose_hp(cp, 20)
+	ok(cp.over == "" and cp.G.hp == maxi(1, ceili(cp.G.maxHp * pct_pluma / 100.0)) and cp.G.get("plumaUsed", false),
+		"reliquia pluma: revive con %d PV (esperado %d%% de %d)" % [cp.G.hp, pct_pluma, cp.G.maxHp])
+	Eng.lose_hp(cp, cp.G.hp + 10)
+	ok(cp.over == "lose", "reliquia pluma: solo actua una vez por partida")
+
+	# 5. cristal: la primera carta jugada en cada combate se juega dos veces
+	var cc := _combat("zafiro", ["cristal"])
+	var c1 := Eng.make_card(cc.G, "zafiro_strike")
+	var c2 := Eng.make_card(cc.G, "zafiro_strike")
+	cc.hand.append(c1)
+	cc.hand.append(c2)
+	var hp_before: int = cc.enemies[0].hp
+	Eng.play_card(cc, c1.uid, cc.enemies[0])
+	var dmg1: int = hp_before - cc.enemies[0].hp
+	hp_before = cc.enemies[0].hp
+	Eng.play_card(cc, c2.uid, cc.enemies[0])
+	var dmg2: int = hp_before - cc.enemies[0].hp
+	ok(dmg1 == 12 and dmg2 == 6, "reliquia cristal: 1a carta hace %d (2x6), 2a hace %d (6)" % [dmg1, dmg2])
+
+	# 6. estandarte: al inicio del combate con <=50% PV ganas 2 de Fuerza
+	var ge := Eng.new_run("zafiro", {"seed": 7})
+	ge.relics = ["estandarte"]
+	ge.hp = int(ge.maxHp / 2)
+	var ce := Eng.start_combat(ge, ["dockrat"])
+	var want_est: int = _nums(DB.relics["estandarte"].d)[0]
+	ok(Eng.get_s(ce.pl, "strength") == want_est,
+		"reliquia estandarte: con <=50%% PV da %d Fuerza (texto dice %d)" % [Eng.get_s(ce.pl, "strength"), want_est])
+
+	# 7. guantelete: al perder PV por una de tus cartas, ganas 4 de Bloqueo
+	var cg := _combat("zafiro", ["guantelete"])
+	var cb := Eng.make_card(cg.G, "zafiro_blood")
+	cg.hand.append(cb)
+	Eng.play_card(cg, cb.uid, cg.enemies[0])
+	var want_guant: int = _nums(DB.relics["guantelete"].d)[0]
+	ok(cg.pl.block == want_guant,
+		"reliquia guantelete: selfdmg da %d Bloqueo (texto dice %d)" % [cg.pl.block, want_guant])
+
+	# 8. colmillo_vibora: al aplicar Veneno a un enemigo, aplicas +1
+	var cv := _combat("lia", ["colmillo_vibora"])
+	Eng.add_status(cv, cv.enemies[0], "poison", 3)
+	var want_vib: int = _nums(DB.relics["colmillo_vibora"].d)[0]
+	ok(Eng.get_s(cv.enemies[0], "poison") == 3 + want_vib,
+		"reliquia colmillo_vibora: 3 Veneno -> %d (esperado +%d)" % [Eng.get_s(cv.enemies[0], "poison"), want_vib])
+
+	# 9. grimorio: cada vez que agotas una carta, 3 de daño a un enemigo al azar
+	var cgr := _combat("claudia", ["grimorio"])
+	var shiv := Eng.make_card(cgr.G, "lia_shiv")
+	cgr.hand.append(shiv)
+	var ehp0: int = cgr.enemies[0].hp
+	Eng.exhaust_card(cgr, shiv)
+	var want_grim: int = _nums(DB.relics["grimorio"].d)[0]
+	ok(ehp0 - cgr.enemies[0].hp == want_grim,
+		"reliquia grimorio: agotar carta hace %d daño (texto dice %d)" % [ehp0 - cgr.enemies[0].hp, want_grim])
+
+	# 10. muelle_doble: cada vez que gastas Cuerda, ganas 1 de Bloqueo por punto gastado
+	var cm := _combat("irene", ["muelle_doble"])
+	cm.pl.status["cuerda"] = 4
+	Eng.spend_wind(cm, 3)
+	var want_muelle: int = _nums(DB.relics["muelle_doble"].d)[0]
+	ok(cm.pl.block == 3 * want_muelle,
+		"reliquia muelle_doble: gastar 3 Cuerda da %d Bloqueo (esperado %d)" % [cm.pl.block, 3 * want_muelle])
+
+
+## Pruebas dedicadas texto-vs-motor para las 3 pociones especiales (duplicar, herrero, gambito).
+func _potions_special() -> void:
+	# 1. duplicar: tu próxima carta este turno se juega dos veces
+	var cd := _combat("zafiro")
+	cd.G.potions[0] = "duplicar"
+	var st := Eng.make_card(cd.G, "zafiro_strike")
+	cd.hand.append(st)
+	Eng.use_potion(cd, 0, cd.enemies[0])
+	var ehp0: int = cd.enemies[0].hp
+	Eng.play_card(cd, st.uid, cd.enemies[0])
+	ok(ehp0 - cd.enemies[0].hp == 12, "pocion duplicar: Tajo hace %d (esperado 12 = 2x6)" % [ehp0 - cd.enemies[0].hp])
+
+	# 2. herrero: mejora todas las cartas de tu mano durante este combate
+	var ch := _combat("zafiro")
+	ch.G.potions[0] = "herrero"
+	ch.hand = [Eng.make_card(ch.G, "zafiro_strike"), Eng.make_card(ch.G, "zafiro_defend")]
+	Eng.use_potion(ch, 0, ch.enemies[0])
+	ok(ch.hand[0].up and ch.hand[1].up, "pocion herrero: mejora todas las cartas de la mano")
+
+	# 3. gambito: descarta tu mano y roba otras tantas cartas
+	var cg := _combat("zafiro")
+	cg.G.potions[0] = "gambito"
+	cg.hand = []
+	for _i in 4:
+		cg.hand.append(Eng.make_card(cg.G, "zafiro_strike"))
+	var disc0: int = cg.discard.size()
+	Eng.use_potion(cg, 0, cg.enemies[0])
+	ok(cg.hand.size() == 4 and cg.discard.size() == disc0 + 4,
+		"pocion gambito: descarta 4 (disc %d->%d) y roba 4 (mano=%d)" % [disc0, cg.discard.size(), cg.hand.size()])
 
 
 # ---------- estados de poderes ----------
