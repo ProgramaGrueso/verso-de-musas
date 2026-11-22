@@ -11,7 +11,7 @@ const SAVE_PATH := "user://save.json"
 ## Al cambiar este valor se descartan una vez las partidas en curso (el progreso/galería se conserva).
 const SAVE_EPOCH := "godot1"
 
-var data := {"s": {}, "relics": [], "gal": [], "nmBy": {}, "seenEnding": false, "lastWinner": ""}
+var data := {"s": {}, "relics": [], "gal": [], "nmBy": {}, "seenEnding": false, "lastWinner": "", "seenTut": []}
 var settings := {"music": 0.5, "sfx": 0.7, "confirm": true, "fast": false, "easy": false, "calm": false, "language": ""}
 var run = null   # partida en curso (G) o null
 var _queue: Array = []
@@ -160,6 +160,19 @@ func see_relic(id: String) -> void:
 
 func is_unlocked(id: String) -> bool:
 	return id in data.gal
+
+
+func seen_tut(id: String) -> bool:
+	var arr = data.get("seenTut", [])
+	return arr is Array and (id in arr)
+
+
+func mark_tut(id: String) -> void:
+	if not (data.get("seenTut") is Array):
+		data["seenTut"] = []
+	if not (id in data.seenTut):
+		data.seenTut.append(id)
+		_mark()
 
 
 func _unlocked_count() -> int:

@@ -46,7 +46,7 @@ godot --headless --path . --script tests/balance.gd -- 1000 0  # balance (VDM_AR
 3. **HUD de combate al 130 %**: `Main.SCREEN_MAX_TEXT_SCALE = {"combat": 1.0}`; rehacer `combat_screen`/`enemy_view` para escalar.
 4. **Idioma en caliente** en combate/tienda/evento/recompensa/hoguera/favor: se aplica en la siguiente sala (con aviso); rehacerlas repetiría el reparto.
 5. **Origen de la reliquia** (la ficha lo deduce de la rareza; guardar el real exige tocar `engine/`); cartas retiradas ya no salen en el Compendio.
-6. **Coste de `_render_all`** tras jugar carta: 3–4,5 ms; `hp_bar.gd` (4 estilos por dibujo), `Main.update_top` ~0,33 ms. Detalle en `HANDOFF_AGENTE_D.md`.
+6. ~~Coste de `_render_all` tras jugar carta~~ OPTIMIZADO (2026-11-22): `hp_bar.gd` (cachea `StyleBoxFlat` y evita recrear tweens si PV/máx. no cambian), `Main.update_top` (~0,33 ms → 0,02–0,03 ms cacheando retrato y pociones), `EnemyView.sync_status_box` (actualiza chips de estado in-place) y `_update_incoming` con firma (`CS._update_player` 0,5–1,1 ms → 0,02–0,07 ms; `_render_all` sin reparto ~45–50 % más rápido). Detalle previo en `HANDOFF_AGENTE_D.md`.
 7. **Reliquias/pociones sin test texto-vs-motor** (ídolo, tarjeta, huevo, pluma, cristal, estandarte, guantelete, colmillo_vibora, grimorio, muelle_doble; duplicar, herrero, gambito).
 8. **Fase 5 restante**: Steam/nube, demo, pipeline de build reproducible (`tools/build_linux.sh` sin probar de punta a punta), soak de 50 partidas, B en portada sin «¿Salir?».
 9. **Arte opcional**: iconos de categoría de logros, ilustración del Compendio.
@@ -68,9 +68,7 @@ tools/build_linux.sh [release|debug]
 - Tests con `ulimit -c 0`, `timeout` y `XDG_DATA_HOME` temporal. ComfyUI solo con `comfy-start`.
 
 ## Pendiente para otra sesión (anotado 2026-11-20)
-- **Tamaño del export Linux (520 MB de .pck, ~566 MB total).** `tools/build_linux.sh release` ya funciona de punta a punta (plantillas 4.7.2 instaladas). Medido por Haiku: assets/ pesa 105 MB crudos (webp 57 MB, ogg 40 MB, png 30 MB) pero .godot/imported tiene 862 MB de .ctex (BPTC con mipmaps): un webp de 1,6 MB (`zafiro_idle`) da un .ctex de 18,7 MB; los sprites *_idle/_die/_attack_heavy/_hurt/_cast de las 4 musas pesan 12-13 MB cada uno. El preset ya excluye gen/tests/tools/*.md.
-  - Experimento propuesto (Sonnet, en copia del proyecto): sprites sin mipmaps y/o compresión con pérdida o menor resolución en el import; medir el .pck y comparar capturas antes/después (regla: premium, sin degradar el arte). Estimación sin medir: 150-250 MB.
-  - Opcional: recomprimir los .ogg de música (~15-20 MB menos).
+- ~~Tamaño del export Linux (520 MB de .pck, ~566 MB total)~~ RESUELTO (2026-11-22): `compress/mode=1` (WebP Lossy `0.9`, `mipmaps/generate=false`) en las 627 texturas + `[importer_defaults]` en `project.godot` + 30 `.ogg` de música recomprimidos (`libvorbis -q:a 2`, 41,9→33,8 MB). El `.pck` bajó de **519,8 MB → 109,4 MB** (−79,0 %; total `export/linux/` ~183 MB con binario). Sprites 290,8→34,4 MB, cartas 57,9→14,8 MB, lore 37,2→4,9 MB, bg 34,4→4,7 MB. Sin pérdida de resolución ni regresiones (`zafiro/boss` e `irene/boss` 0 % >8 ms; `sfx_test` 195/0; smoke test OK). Queda pendiente solo revisión visual/auditiva a ojo en ventana.
 - **Carta de Irene de coste 3 con «texto basura»** que Juan vio jugando: no reproducida; Obra Maestra, Perpetuum Mobile y Autómata Colosal generan texto correcto en ES/EN. Falta nombre/captura/idioma.
 - **Hecho hoy:** perfil real reiniciado (copia en ~/automation/backups/verso-perfil-2026-11-20), plantillas Linux instaladas, precio decidido (10 USD, 5 USD el primer mes).
 

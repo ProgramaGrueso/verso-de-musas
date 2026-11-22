@@ -149,11 +149,11 @@ Objetivo: que se entienda y se sienta bien. Es la fase con más impacto por hora
 
 ### 2.4 Onboarding contextual
 
-- [ ] Minitutorial de Cuerda la primera vez que Irene la gana.
-- [ ] Minitutorial de orbes (canalizar/evocar) para Selene.
-- [ ] Minitutorial de Osty para Claudia.
-- [ ] Minitutorial de Calor/Resplandor para Aurora.
-- [ ] Repaso de “Cómo jugar” con una captura o diagrama por concepto.
+- [x] Minitutorial de Cuerda la primera vez que Irene la gana.
+- [x] Minitutorial de orbes (canalizar/evocar) para Selene.
+- [x] Minitutorial de Osty para Claudia.
+- [x] Minitutorial de Calor/Resplandor para Aurora.
+- [x] Repaso de “Cómo jugar” con una captura o diagrama por concepto.
 
 ### 2.5 Accesibilidad
 

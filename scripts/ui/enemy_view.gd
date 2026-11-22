@@ -250,19 +250,13 @@ func _check_phase2() -> void:
 
 func _rebuild_status() -> void:
 	var _pt := UIK.prof_t()
-	# solo se rehacen si cambió algún estado (cada ficha es panel + icono + etiqueta + tooltip)
+	# solo se actualiza si cambió algún estado; cuando solo cambia el valor de un estado activo, se actualiza in-place
 	var sig := status_sig(e.status)
 	if sig == _status_sig:
 		UIK.prof_add("EnemyView._rebuild_status", _pt)
 		return
 	_status_sig = sig
-	for c in status_box.get_children():
-		c.queue_free()
-	for k in e.status.keys():
-		var v: int = e.status[k]
-		if v == 0 or not DB.st.has(k):
-			continue
-		status_box.add_child(status_chip(k, v))
+	sync_status_box(status_box, e.status)
 	UIK.prof_add("EnemyView._rebuild_status", _pt)
 
 
@@ -276,21 +270,85 @@ static func status_sig(st: Dictionary) -> String:
 	return ",".join(parts)
 
 
+static var _chip_sb_bad: StyleBoxFlat
+static var _chip_sb_good: StyleBoxFlat
+
+
+static func _chip_style(bad: bool) -> StyleBoxFlat:
+	if bad:
+		if _chip_sb_bad == null:
+			_chip_sb_bad = UIK.stylebox(Color(0, 0, 0, 0.66), Color("#ff6a74", 0.66), 1, 14, 0)
+			_chip_sb_bad.content_margin_left = 6; _chip_sb_bad.content_margin_right = 7
+			_chip_sb_bad.content_margin_top = 1; _chip_sb_bad.content_margin_bottom = 1
+		return _chip_sb_bad
+	if _chip_sb_good == null:
+		_chip_sb_good = UIK.stylebox(Color(0, 0, 0, 0.66), Color("#7ef0a0", 0.66), 1, 14, 0)
+		_chip_sb_good.content_margin_left = 6; _chip_sb_good.content_margin_right = 7
+		_chip_sb_good.content_margin_top = 1; _chip_sb_good.content_margin_bottom = 1
+	return _chip_sb_good
+
+
 static func status_chip(k: String, v: int) -> Control:
 	var has_ic := Icons.has("status", k)
 	var bad := Eng.st_neg(k, v)
 	var p := PanelContainer.new()
-	var sb := UIK.stylebox(Color(0, 0, 0, 0.66), Color("#ff6a74", 0.66) if bad else Color("#7ef0a0", 0.66), 1, 14, 0)
-	sb.content_margin_left = 6; sb.content_margin_right = 7; sb.content_margin_top = 1; sb.content_margin_bottom = 1
-	p.add_theme_stylebox_override("panel", sb)
+	p.add_theme_stylebox_override("panel", _chip_style(bad))
 	var col := Color("#ffb3b9") if bad else Color("#c9ffd8")
+	var lbl: Label
 	if has_ic:
 		var hb := Icons.with_text("status", k, str(v), 22, 15, col)
+		lbl = hb.get_node("Text") as Label
 		p.add_child(hb)
 	else:
-		p.add_child(UIK.label("%s%d" % [Eng.st_icon(k), v], 15, col, "bold"))
+		lbl = UIK.label("%s%d" % [Eng.st_icon(k), v], 15, col, "bold")
+		p.add_child(lbl)
+	p.set_meta("st_key", k)
+	p.set_meta("st_bad", bad)
+	p.set_meta("st_has_ic", has_ic)
+	p.set_meta("st_lbl", lbl)
+	p.set_meta("st_val", v)
 	UIK.tip(p, "[b][color=#f0cf7a]%s[/color][/b]\n%s" % [Eng.st_name(k), Eng.st_desc(k, v)])
 	return p
+
+
+## Sincroniza las fichas de estado de un contenedor reutilizando los nodos existentes cuando solo cambia el valor.
+static func sync_status_box(box: Control, st: Dictionary) -> void:
+	var existing := {}
+	for c in box.get_children():
+		if not c.is_queued_for_deletion() and c.has_meta("st_key"):
+			existing[c.get_meta("st_key")] = c
+		else:
+			c.queue_free()
+	var kept := {}
+	var idx := 0
+	for k in st.keys():
+		var v: int = st[k]
+		if v == 0 or not DB.st.has(k):
+			continue
+		var bad := Eng.st_neg(k, v)
+		var chip: Control = existing.get(k)
+		if chip != null and bool(chip.get_meta("st_bad", false)) == bad:
+			kept[k] = true
+			if int(chip.get_meta("st_val", 0)) != v:
+				chip.set_meta("st_val", v)
+				var lbl: Label = chip.get_meta("st_lbl")
+				lbl.text = str(v) if bool(chip.get_meta("st_has_ic", true)) else ("%s%d" % [Eng.st_icon(k), v])
+				UIK.tip(chip, "[b][color=#f0cf7a]%s[/color][/b]\n%s" % [Eng.st_name(k), Eng.st_desc(k, v)])
+			if chip.get_index() != idx:
+				box.move_child(chip, idx)
+		else:
+			if chip != null:
+				chip.queue_free()
+			var nc := status_chip(k, v)
+			box.add_child(nc)
+			if nc.get_index() != idx:
+				box.move_child(nc, idx)
+		idx += 1
+	for k in existing.keys():
+		if not kept.has(k):
+			var old: Control = existing[k]
+			if is_instance_valid(old) and not old.is_queued_for_deletion():
+				old.queue_free()
 
 
 func _rebuild_intent(C) -> void:

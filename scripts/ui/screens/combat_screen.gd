@@ -96,6 +96,7 @@ var _flash: ColorRect
 var _flash_tw: Tween
 var _undo := {}               # modo fácil: estado antes de la última carta jugada
 var _pl_status_sig := "#"     # firma de las fichas de estado de la jugadora pintadas (EnemyView.status_sig)
+var _incoming_sig := "#"      # firma del rótulo de daño entrante (evita re-parsear BBCode en cada repintado)
 
 
 func _ready() -> void:
@@ -197,6 +198,8 @@ func _ready() -> void:
 	_running = true
 	if C.over != "":
 		_check_end()
+	else:
+		_maybe_tutorial.call_deferred()
 
 
 func cleanup() -> void:
@@ -773,6 +776,42 @@ func _screen_shake(strength: float = 8.0, dur: float = 0.25) -> void:
 
 
 static var test_mode := false
+static var tutorial_force := false   # para tests de onboarding en headless
+
+
+func _any_enemy_has_status(st_id: String) -> bool:
+	for e in C.get("enemies", []):
+		if e.hp > 0 and Eng.get_s(e, st_id) > 0:
+			return true
+	return false
+
+
+## Minitutoriales contextuales (Fase 2.4): se muestran una sola vez al experimentar cada mecánica de musa.
+func _maybe_tutorial() -> void:
+	if C.is_empty() or C.over != "" or C.phase != "player" or busy:
+		return
+	if (test_mode or DisplayServer.get_name() == "headless") and not tutorial_force:
+		return
+	if Main.I == null or Main.I.overlay_host.get_child_count() > 0:
+		return
+	var tid := ""
+	if Eng.get_s(C.pl, "cuerda") > 0 and not Meta.seen_tut("cuerda"):
+		tid = "cuerda"
+	elif C.orbs.size() > 0 and not Meta.seen_tut("orbs"):
+		tid = "orbs"
+	elif C.osty != null and not Meta.seen_tut("osty"):
+		tid = "osty"
+	elif (Eng.get_s(C.pl, "calor") > 0 or _any_enemy_has_status("resplandor")) and not Meta.seen_tut("calor"):
+		tid = "calor"
+	if tid == "":
+		return
+	Meta.mark_tut(tid)
+	busy = true
+	await Dlg.tutorial(tid)
+	if is_instance_valid(self) and not C.is_empty() and C.over == "":
+		busy = false
+		_update_hud()
+		_update_tip()
 
 
 ## Congela la acción unos milisegundos (golpes grandes, muertes). Varias seguidas se encadenan sin cortarse.
@@ -1087,18 +1126,14 @@ func _update_player() -> void:
 	var _pt := UIK.prof_t()
 	player_hp.set_values(G.hp, G.maxHp)
 	player_block.visible = C.pl.block > 0
-	player_block_lbl.text = str(C.pl.block)
-	# las fichas de estado solo se rehacen si cambió algún estado (antes: liberar y crear todas en cada repintado,
-	# con su panel, icono, etiqueta y tooltip; y el tooltip abierto se cerraba solo al jugar una carta)
+	var btxt := str(C.pl.block)
+	if player_block_lbl.text != btxt:
+		player_block_lbl.text = btxt
+	# las fichas de estado solo se actualizan si cambió algún estado (y reciclan nodos cuando solo cambia el valor)
 	var st_sig := EnemyView.status_sig(C.pl.status)
 	if st_sig != _pl_status_sig:
 		_pl_status_sig = st_sig
-		for c in player_status.get_children():
-			c.queue_free()
-		for k in C.pl.status.keys():
-			var v: int = C.pl.status[k]
-			if v != 0 and DB.st.has(k):
-				player_status.add_child(EnemyView.status_chip(k, v))
+		EnemyView.sync_status_box(player_status, C.pl.status)
 	var low: bool = float(G.hp) / G.maxHp <= 0.3 and G.hp > 0
 	vignette.visible = low
 	_update_incoming()
@@ -1110,16 +1145,26 @@ func _update_incoming() -> void:
 	if incoming_lbl == null:
 		return
 	if C.is_empty() or C.over != "" or C.phase != "player":
-		incoming_lbl.text = ""
+		if _incoming_sig != "off":
+			_incoming_sig = "off"
+			incoming_lbl.text = ""
 		return
 	var inc := Eng.incoming(C)
+	var pluma: bool = Eng.has_relic(G, "pluma") and not G.get("plumaUsed", false)
+	var lethal_now: bool = inc.total > 0 and inc.hp >= G.hp and G.hp > 0
+	var sig := "%d|%d|%d|%d" % [inc.total, inc.hp, 1 if lethal_now else 0, 1 if pluma else 0]
+	if sig == _incoming_sig:
+		if lethal_now:
+			vignette.visible = true
+		return
+	_incoming_sig = sig
 	if inc.total <= 0:
 		incoming_lbl.text = ""
 		_set_lethal(false)
 		return
 	var res: String = tr("[color=#8bf0a4]todo bloqueado[/color]") if inc.hp <= 0 else tr("[color=#ff7b85]−%d PV[/color]") % inc.hp
 	incoming_lbl.text = "[center]%s %d  ➜  %s[/center]" % [Icons.bb("intent", "attack", 22), inc.total, res]
-	_set_lethal(inc.hp >= G.hp and G.hp > 0)
+	_set_lethal(lethal_now)
 
 
 ## Muerte segura: el daño anunciado supera PV + Bloqueo (+ Osty). Aviso rojo, viñeta y un latido la primera vez.
@@ -1323,7 +1368,9 @@ func _update_hud() -> void:
 	_set_count(discard_btn, C.discard.size())
 	_set_count(exhaust_btn, C.exhaust.size())
 	exhaust_btn.visible = C.exhaust.size() > 0
-	end_btn.text = (tr("Turno enemigo…") if C.phase == "enemy" and C.over == "" else tr("Terminar turno  %d") % C.turn)
+	var end_txt: String = (tr("Turno enemigo…") if C.phase == "enemy" and C.over == "" else tr("Terminar turno  %d") % C.turn)
+	if end_btn.text != end_txt:
+		end_btn.text = end_txt
 	var any_playable := false
 	for c in C.hand:
 		if Eng.can_play(C, c).ok:
@@ -1793,6 +1840,7 @@ func _use_potion_now(slot: int, target) -> void:
 		return
 	busy = false
 	_render_all()
+	_maybe_tutorial()
 
 
 func cycle_card(dir: int) -> void:
@@ -2093,6 +2141,7 @@ func _play_now(inst: Dictionary, target) -> void:
 		return
 	busy = false
 	_render_all()
+	_maybe_tutorial()
 
 
 func _handle_prompt() -> void:
@@ -2153,6 +2202,7 @@ func _end_turn() -> void:
 		return
 	busy = false
 	_render_all()
+	_maybe_tutorial()
 	_banner(tr("Tu turno"), false, tr("Turno %d") % C.turn)
 	_play_sfx("turn")
 

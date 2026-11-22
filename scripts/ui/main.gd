@@ -46,6 +46,8 @@ var _tb_act: Label
 var _tb_deck_n: Label
 var _tb_potions: HBoxContainer
 var _tb_relics: HFlowContainer
+var _tb_who_key := ""             # se reconstruye solo si cambia musa/bendiciones/reto diario
+var _tb_potions_key := "-"        # se reconstruyen solo si cambian las pociones
 var _tb_relics_key := "-"         # se reconstruyen solo si cambia la lista (así el pulso de una reliquia no se corta)
 var _relic_last := {}             # id -> ms del último pulso
 var _relic_tags := 0              # rótulos de reliquia visibles a la vez (se apilan)
@@ -283,6 +285,8 @@ func _process(dt: float) -> void:
 
 func _exit_tree() -> void:
 	UIK._fonts.clear()   # libera las fuentes cacheadas (evita 'resources still in use' al salir)
+	EnemyView._chip_sb_bad = null
+	EnemyView._chip_sb_good = null
 	Tip.I = null
 	I = null
 
@@ -571,6 +575,8 @@ func relocalize() -> void:
 	var idx := top.get_index()
 	remove_child(top)
 	top.queue_free()
+	_tb_who_key = ""
+	_tb_potions_key = "-"
 	_tb_relics_key = "-"
 	_build_top()
 	move_child(top, idx)
@@ -622,42 +628,55 @@ func set_screen(node: Control, name: String) -> void:
 
 
 func update_top() -> void:
+	var _pt := UIK.prof_t()
 	var G = Meta.run
 	var show_top: bool = G != null and not (current in ["title", "select", "gallery", "ending", "end", "history", "achievements", "compendium", "daily"])
 	top.visible = show_top
 	if not show_top:
+		UIK.prof_add("Main.update_top", _pt)
 		return
-	# retrato
-	for c in _tb_who.get_children():
-		c.queue_free()
-	var pic := Panel.new()
-	pic.custom_minimum_size = Vector2(60, 60)
-	pic.add_theme_stylebox_override("panel", UIK.stylebox(Color("#14101e"), Color("#c9a24a"), 3, 30, 6))
-	pic.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
-	var tr := TextureRect.new()
-	tr.texture = UIK.tex("res://assets/ui/%s_icon.png" % G.char)
-	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	tr.size = Vector2(60, 60)
-	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	pic.add_child(tr)
-	pic.mouse_filter = Control.MOUSE_FILTER_PASS
-	var who_tip: String = "[b][color=#f0cf7a]%s[/color][/b]\n%s" % [DB.characters[G.char].name, DB.characters[G.char].role]
+	# retrato (solo se reconstruye si cambia musa, bendiciones permanentes o reto diario)
 	var perm := Eng.perm_text(G)
-	if perm != "":
-		who_tip += "\n[color=#8bf0a4]%s[/color]" % (tr("Bendiciones permanentes: %s.") % perm)
-	if G.get("daily", "") != "":
-		who_tip += "\n[color=#caa5ff]%s[/color]" % (tr("Reto diario %s: %s") % [G.daily, Daily.mod_name(G.get("dailyMod", ""))])
-	UIK.tip(pic, who_tip)
-	_tb_who.add_child(pic)
-	_tb_hp.text = "%d/%d" % [G.hp, G.maxHp]
-	_tb_gold.text = "%d" % G.gold
+	var who_key := "%s|%s|%s|%s" % [G.char, perm, str(G.get("daily", "")), str(G.get("dailyMod", ""))]
+	if who_key != _tb_who_key:
+		_tb_who_key = who_key
+		for c in _tb_who.get_children():
+			c.queue_free()
+		var pic := Panel.new()
+		pic.custom_minimum_size = Vector2(60, 60)
+		pic.add_theme_stylebox_override("panel", UIK.stylebox(Color("#14101e"), Color("#c9a24a"), 3, 30, 6))
+		pic.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+		var tr := TextureRect.new()
+		tr.texture = UIK.tex("res://assets/ui/%s_icon.png" % G.char)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		tr.size = Vector2(60, 60)
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pic.add_child(tr)
+		pic.mouse_filter = Control.MOUSE_FILTER_PASS
+		var who_tip: String = "[b][color=#f0cf7a]%s[/color][/b]\n%s" % [DB.characters[G.char].name, DB.characters[G.char].role]
+		if perm != "":
+			who_tip += "\n[color=#8bf0a4]%s[/color]" % (tr("Bendiciones permanentes: %s.") % perm)
+		if G.get("daily", "") != "":
+			who_tip += "\n[color=#caa5ff]%s[/color]" % (tr("Reto diario %s: %s") % [G.daily, Daily.mod_name(G.get("dailyMod", ""))])
+		UIK.tip(pic, who_tip)
+		_tb_who.add_child(pic)
+	var hp_txt := "%d/%d" % [G.hp, G.maxHp]
+	if _tb_hp.text != hp_txt:
+		_tb_hp.text = hp_txt
+	var gold_txt := "%d" % G.gold
+	if _tb_gold.text != gold_txt:
+		_tb_gold.text = gold_txt
 	var act: Dictionary = DB.acts[G.act - 1]
-	_tb_act.text = "%s · %s" % [act.sub, act.name]
+	var act_txt := "%s · %s" % [act.sub, act.name]
 	var fv := Favors.active(G)
 	if not fv.is_empty():
-		_tb_act.text += "  [%s]" % fv.name
-	_tb_deck_n.text = str(G.deck.size())
+		act_txt += "  [%s]" % fv.name
+	if _tb_act.text != act_txt:
+		_tb_act.text = act_txt
+	var deck_txt := str(G.deck.size())
+	if _tb_deck_n.text != deck_txt:
+		_tb_deck_n.text = deck_txt
 	# reliquias (bajo la cabecera)
 	var rkey := ",".join(G.relics)
 	if rkey != _tb_relics_key:
@@ -680,37 +699,44 @@ func update_top() -> void:
 					Tip.hide_all()
 					Dlg.relic_info(rid))
 			_tb_relics.add_child(l)
-	# pociones
-	for c in _tb_potions.get_children():
-		c.queue_free()
-	for i in G.potions.size():
-		var id = G.potions[i]
-		var slot: int = i
-		var b := Button.new()
-		b.custom_minimum_size = Vector2(46, 46)
-		b.focus_mode = Control.FOCUS_NONE
-		var sb := UIK.stylebox(Color("#0d1418", 0.9), Color("#2a3d46"), 2, 23, 0)
-		if id != null:
-			var p: Dictionary = DB.potions[id]
-			sb = UIK.stylebox(Color("#0d1418", 0.9), Color(p.c), 2, 23, 0)
-			b.expand_icon = true
-			b.icon = Icons.tex("potion", id)
-			if b.icon == null:
-				b.text = p.i   # sin icono pintado todavía: el emoji de la poción
-				b.add_theme_font_override("font", UIK.font())
-				b.add_theme_font_size_override("font_size", 22)
-			b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			b.add_theme_constant_override("icon_max_width", 40)
-			for c in ["icon_hover_color", "icon_pressed_color", "icon_focus_color", "icon_normal_color"]:
-				b.add_theme_color_override(c, Color.WHITE)
-			UIK.tip(b, "[b][color=#f0cf7a]%s[/color][/b]\n%s\n[i]%s[/i]" % [p.n, p.d, tr("Haz clic para usarla en combate.")])
-			b.pressed.connect(func(): if on_potion.is_valid(): on_potion.call(slot) else: toast(tr("Solo puedes usar pociones en combate.")))
-		else:
-			b.modulate = Color(1, 1, 1, 0.55)
-			UIK.tip(b, "[b][color=#f0cf7a]%s[/color][/b]\n%s" % [tr("Hueco de poción"), tr("Aquí se guardan las pociones.")])
-		for st in ["normal", "hover", "pressed", "disabled", "focus"]:
-			b.add_theme_stylebox_override(st, sb)
-		_tb_potions.add_child(b)
+	# pociones (solo se reconstruyen si cambia la lista de huecos/pociones)
+	var pparts := PackedStringArray()
+	for id in G.potions:
+		pparts.append(str(id) if id != null else "-")
+	var pkey := ",".join(pparts)
+	if pkey != _tb_potions_key:
+		_tb_potions_key = pkey
+		for c in _tb_potions.get_children():
+			c.queue_free()
+		for i in G.potions.size():
+			var id = G.potions[i]
+			var slot: int = i
+			var b := Button.new()
+			b.custom_minimum_size = Vector2(46, 46)
+			b.focus_mode = Control.FOCUS_NONE
+			var sb := UIK.stylebox(Color("#0d1418", 0.9), Color("#2a3d46"), 2, 23, 0)
+			if id != null:
+				var p: Dictionary = DB.potions[id]
+				sb = UIK.stylebox(Color("#0d1418", 0.9), Color(p.c), 2, 23, 0)
+				b.expand_icon = true
+				b.icon = Icons.tex("potion", id)
+				if b.icon == null:
+					b.text = p.i   # sin icono pintado todavía: el emoji de la poción
+					b.add_theme_font_override("font", UIK.font())
+					b.add_theme_font_size_override("font_size", 22)
+				b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				b.add_theme_constant_override("icon_max_width", 40)
+				for c in ["icon_hover_color", "icon_pressed_color", "icon_focus_color", "icon_normal_color"]:
+					b.add_theme_color_override(c, Color.WHITE)
+				UIK.tip(b, "[b][color=#f0cf7a]%s[/color][/b]\n%s\n[i]%s[/i]" % [p.n, p.d, tr("Haz clic para usarla en combate.")])
+				b.pressed.connect(func(): if on_potion.is_valid(): on_potion.call(slot) else: toast(tr("Solo puedes usar pociones en combate.")))
+			else:
+				b.modulate = Color(1, 1, 1, 0.55)
+				UIK.tip(b, "[b][color=#f0cf7a]%s[/color][/b]\n%s" % [tr("Hueco de poción"), tr("Aquí se guardan las pociones.")])
+			for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+				b.add_theme_stylebox_override(st, sb)
+			_tb_potions.add_child(b)
+	UIK.prof_add("Main.update_top", _pt)
 
 
 ## Botón de icono sin marco (crece al pasar el ratón).

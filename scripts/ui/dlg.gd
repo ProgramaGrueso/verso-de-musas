@@ -1014,7 +1014,202 @@ static func help() -> void:
 	for pair in [["⚔️", "intent:attack"], ["🛡️", "intent:block"], ["⬇️", "intent:debuff"], ["⬆️", "intent:buff"], ["⚡", "ui:energy"], ["🔥", "node:rest"], ["💰", "ui:gold"]]:
 		var kv: PackedStringArray = pair[1].split(":")
 		h = h.replace(pair[0], Icons.bb(kv[0], kv[1], 20))
-	await message(Loc.t("Cómo jugar"), h, Loc.t("¡A jugar!"), 820)
+	var o := _overlay()
+	var v := _center_col(o)
+	var p := UIK.panel(28)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 12)
+	col.add_child(_title(Loc.t("Cómo jugar"), 32))
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(820, 440)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var inner := VBoxContainer.new()
+	inner.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inner.add_theme_constant_override("separation", 14)
+	# tarjetas de diagrama rápido por concepto (Fase 2.4)
+	var strip := HBoxContainer.new()
+	strip.add_theme_constant_override("separation", 10)
+	strip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	strip.add_child(_help_card(Loc.t("1. Tu turno"), [
+		["ui", "energy", Loc.t("3 Energía")],
+		["intent", "attack", Loc.t("Juega cartas")],
+		["intent", "block", Loc.t("Terminar turno")],
+	], Color("#f0cf7a")))
+	strip.add_child(_help_card(Loc.t("2. Defensa"), [
+		["intent", "attack", Loc.t("Daño enemigo")],
+		["intent", "block", Loc.t("Bloqueo cubre")],
+		["ui", "hp", Loc.t("PV restantes")],
+	], Color("#7cc7ff")))
+	strip.add_child(_help_card(Loc.t("3. Musas"), [
+		["status", "cuerda", Loc.t("Cuerda")],
+		["orb", "ola", Loc.t("Orbes")],
+		["status", "calor", Loc.t("Calor / Luz")],
+	], Color("#caa5ff")))
+	inner.add_child(strip)
+	var r := UIK.rich(h, 19)
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	inner.add_child(r)
+	sc.add_child(inner)
+	col.add_child(sc)
+	var b := UIK.button(Loc.t("¡A jugar!"), "green")
+	b.pressed.connect(func(): o.close(null))
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	col.add_child(b)
+	p.add_child(col)
+	v.add_child(p)
+	b.grab_focus.call_deferred()
+	await o.done
+
+
+## Tarjeta visual compacta para la guía de «Cómo jugar» (icono + pasos encadenados).
+static func _help_card(heading: String, steps: Array, accent: Color) -> PanelContainer:
+	var pc := PanelContainer.new()
+	pc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var sb := UIK.stylebox(Color("#120d22", 0.92), Color(accent, 0.55), 1, 10, 0)
+	sb.content_margin_left = 10; sb.content_margin_right = 10
+	sb.content_margin_top = 8; sb.content_margin_bottom = 8
+	pc.add_theme_stylebox_override("panel", sb)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 6)
+	var tl := UIK.label(heading, 15, accent, "bold", HORIZONTAL_ALIGNMENT_CENTER)
+	tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vb.add_child(tl)
+	for i in steps.size():
+		var st: Array = steps[i]
+		var row := HBoxContainer.new()
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_theme_constant_override("separation", 6)
+		if Icons.has(st[0], st[1]):
+			row.add_child(Icons.rect(st[0], st[1], 22))
+		var lb := UIK.label(st[2], 14, UIK.TEXT)
+		lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(lb)
+		vb.add_child(row)
+	pc.add_child(vb)
+	return pc
+
+
+## Minitutorial contextual de una mecánica de musa (Fase 2.4): cuerda, orbs, osty, calor.
+static func tutorial(id: String) -> void:
+	var title := ""
+	var sub := ""
+	var accent := UIK.GOLD
+	var flow: Array = []   # [[icon_kind, icon_id_or_path, label], ...]
+	var body := ""
+	match id:
+		"cuerda":
+			title = Loc.t("Mecánica de Irene: Cuerda")
+			sub = Loc.t("Cada carta de Engranaje aprovecha tu Cuerda para repetirse.")
+			accent = Color("#ffa6dc")
+			flow = [
+				["status", "cuerda", Loc.t("Ganas Cuerda\n(máx. 10)")],
+				["status", "precision", Loc.t("Juegas carta\nde Engranaje")],
+				["status", "maestro", Loc.t("Gasta 1 Cuerda\ny se repite")],
+			]
+			body = Loc.t("• [b]Cuerda[/b] es el recurso clave de Irene.\n• Cuando juegas una carta de [b]Engranaje[/b] teniendo al menos 1 de Cuerda, gastas 1 y su efecto se ejecuta [b]dos veces[/b].\n• Acumula Cuerda antes de tus Engranajes más fuertes para multiplicar daño y Bloqueo.")
+		"orbs":
+			title = Loc.t("Mecánica de Selene: Orbes")
+			sub = Loc.t("Canaliza orbes de agua que actúan al final de tu turno y se evocan al rotar.")
+			accent = Color("#9cc9ff")
+			flow = [
+				["orb", "ola", Loc.t("Ola\nDaño 3 / Evocar 8")],
+				["orb", "bruma", Loc.t("Bruma\nBloqueo 2 / Evocar 5")],
+				["orb", "abismo", Loc.t("Abismo\nCrece +3 / Evocar")],
+				["orb", "perla", Loc.t("Perla\n+1 ⚡ / Evocar +2 ⚡")],
+			]
+			body = Loc.t("• [b]Canalizar[/b] coloca un orbe en el primer hueco libre.\n• Al final de tu turno, cada orbe activa su efecto [b]pasivo[/b].\n• Si todos los huecos están llenos, canalizar uno nuevo [b]Evoca[/b] el orbe frontal (el primero) con un efecto más potente.")
+		"osty":
+			title = Loc.t("Mecánica de Claudia: Osty")
+			sub = Loc.t("Tu mano espectral te protege del daño y golpea cada turno.")
+			accent = Color("#caa5ff")
+			flow = [
+				["intent", "block", Loc.t("1. Tu Bloqueo\nabsorbe primero")],
+				["tex", "res://assets/enemies/osty.webp", Loc.t("2. Osty cubre\nel daño restante")],
+				["intent", "attack", Loc.t("3. Fin de turno:\nataca con su Poder")],
+			]
+			body = Loc.t("• Cuando un ataque atraviesa tu Bloqueo, [b]Osty[/b] recibe el golpe antes que tus PV.\n• Al final de tu turno, Osty ataca automáticamente al enemigo frontal con su [b]Poder[/b].\n• Si Osty cae, vuelve solo con 1 PV al empezar tu siguiente turno (las curas normales no lo reviven).")
+		"calor":
+			title = Loc.t("Mecánica de Aurora: Calor y Resplandor")
+			sub = Loc.t("Combina Danzas para acumular Calor y ciega a los enemigos con Resplandor.")
+			accent = Color("#ffc46b")
+			flow = [
+				["status", "calor", Loc.t("Cartas de Danza\nacumulan Calor")],
+				["intent", "attack", Loc.t("Remates consumen\nCalor → +daño")],
+				["status", "resplandor", Loc.t("Resplandor: daña y\nreduce el golpe rival")],
+			]
+			body = Loc.t("• [b]Calor[/b]: las cartas de Danza lo acumulan; tus remates lo consumen para golpear mucho más fuerte.\n• [b]Resplandor[/b]: cuando un enemigo con Resplandor ataca, sufre daño igual a su Resplandor y su ataque inflige menos daño (baja 1 por turno).")
+		_:
+			return
+	var o := _overlay(true)
+	o.set_meta("tutorial_id", id)
+	var v := _center_col(o)
+	var p := UIK.panel(28)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 14)
+	col.custom_minimum_size = Vector2(680, 0)
+	col.add_child(_title(title, 28))
+	var sl := UIK.label(sub, 16, UIK.DIM, "sans", HORIZONTAL_ALIGNMENT_CENTER)
+	sl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sl.custom_minimum_size = Vector2(640, 0)
+	col.add_child(sl)
+	# diagrama visual de pasos
+	var diag := HBoxContainer.new()
+	diag.alignment = BoxContainer.ALIGNMENT_CENTER
+	diag.add_theme_constant_override("separation", 8)
+	for i in flow.size():
+		if i > 0 and id != "orbs":
+			var arr := UIK.label("➜", 22, accent, "bold", HORIZONTAL_ALIGNMENT_CENTER)
+			arr.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			diag.add_child(arr)
+		var item: Array = flow[i]
+		var box := PanelContainer.new()
+		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var sb := UIK.stylebox(Color("#120d22", 0.94), Color(accent, 0.7), 2, 10, 0)
+		sb.content_margin_left = 8; sb.content_margin_right = 8
+		sb.content_margin_top = 8; sb.content_margin_bottom = 8
+		box.add_theme_stylebox_override("panel", sb)
+		var bv := VBoxContainer.new()
+		bv.alignment = BoxContainer.ALIGNMENT_CENTER
+		bv.add_theme_constant_override("separation", 6)
+		var icon_c: Control = null
+		if item[0] == "tex":
+			var tr_img := TextureRect.new()
+			tr_img.texture = UIK.tex(item[1])
+			tr_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			tr_img.custom_minimum_size = Vector2(44, 44)
+			tr_img.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			tr_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			icon_c = tr_img
+		elif Icons.has(item[0], item[1]):
+			icon_c = Icons.rect(item[0], item[1], 40)
+			icon_c.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		if icon_c != null:
+			bv.add_child(icon_c)
+		var cap := UIK.label(item[2], 14, UIK.TEXT, "bold", HORIZONTAL_ALIGNMENT_CENTER)
+		cap.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		bv.add_child(cap)
+		box.add_child(bv)
+		diag.add_child(box)
+	col.add_child(diag)
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(660, 150)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var r := UIK.rich(body, 18)
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(r)
+	col.add_child(sc)
+	var b := UIK.button(Loc.t("Entendido"), "green")
+	b.pressed.connect(func(): o.close(null))
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	col.add_child(b)
+	p.add_child(col)
+	v.add_child(p)
+	b.grab_focus.call_deferred()
+	await o.done
 
 
 static func pause_menu() -> void:

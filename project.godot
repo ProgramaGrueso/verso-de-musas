@@ -45,6 +45,14 @@ ui_cancel={
 
 locale/fallback="es"
 
+[importer_defaults]
+
+texture={
+"compress/lossy_quality": 0.9,
+"compress/mode": 1,
+"mipmaps/generate": false
+}
+
 [rendering]
 
 renderer/rendering_method="mobile"
