@@ -12,8 +12,28 @@ var fail := 0
 var pending: Array = []   # fallos cuyo arreglo es de un archivo de otro dueño (se informan; no cuentan)
 
 
+func wait_frames(n: int = 3) -> void:
+	for _i in n:
+		await get_tree().process_frame
+
+
+## Espera determinista: bajo carga, create_timer(0.1) puede vencer tras 1 solo fotograma antes de
+## que corran call_deferred/grab_focus/layout. Para pausas cortas cuenta fotogramas; para pausas
+## largas (tweens) espera el timer y remata con 3 fotogramas de asentamiento.
 func wait(s: float) -> void:
-	await get_tree().create_timer(s).timeout
+	if s < 0.25:
+		await wait_frames(maxi(3, ceili(s * 30.0)))
+	else:
+		await get_tree().create_timer(s).timeout
+		await wait_frames(3)
+
+
+func wait_focus(max_frames: int = 12) -> void:
+	for _i in max_frames:
+		var f := focus()
+		if f != null and f.is_visible_in_tree() and f.focus_mode == Control.FOCUS_ALL and not (f is BaseButton and (f as BaseButton).disabled):
+			return
+		await get_tree().process_frame
 
 
 func check(cond: bool, label: String) -> void:

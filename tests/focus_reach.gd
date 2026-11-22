@@ -14,8 +14,18 @@ var fails := 0
 var oks := 0
 
 
+func wait_frames(n: int = 3) -> void:
+	for _i in n:
+		await get_tree().process_frame
+
+
+## Espera determinista: evita falsos fallos bajo carga cuando create_timer vence antes de call_deferred/layout.
 func wait(s: float) -> void:
-	await get_tree().create_timer(s).timeout
+	if s < 0.25:
+		await wait_frames(maxi(3, ceili(s * 30.0)))
+	else:
+		await get_tree().create_timer(s).timeout
+		await wait_frames(3)
 
 
 func expect(cond: bool, label: String) -> void:
