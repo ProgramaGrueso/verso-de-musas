@@ -314,25 +314,29 @@ func _build_player() -> void:
 	sprite.position = Vector2((340.0 - sprite.size.x) / 2.0, 360.0 - h_px)
 	player_box.add_child(sprite)
 	var bx := (340.0 - 230.0) / 2.0
-	player_hp = HpBar.new(230, 18)
+	var hp_h := roundf(18.0 * minf(UIK.text_scale, 1.22))
+	player_hp = HpBar.new(230, hp_h)
+	player_hp.font_size = mini(16, UIK.ts(13))
 	player_hp.position = Vector2(bx, 364)
 	player_box.add_child(player_hp)
+	var bsz := roundf(38.0 * minf(UIK.text_scale, 1.2))
 	player_block = Panel.new()
-	player_block.size = Vector2(38, 38)
-	player_block.position = Vector2(bx - 16, 354)
+	player_block.size = Vector2(bsz, bsz)
+	player_block.position = Vector2(bx - bsz * 0.42, 364.0 + (hp_h - bsz) / 2.0)
 	player_block.add_theme_stylebox_override("panel", EnemyView._block_style())
 	player_block.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	player_block_lbl = UIK.label("", 19, Color.WHITE, "bold", HORIZONTAL_ALIGNMENT_CENTER)
-	player_block_lbl.size = Vector2(38, 38)
+	player_block_lbl.size = Vector2(bsz, bsz)
 	player_block_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	UIK.outlined(player_block_lbl, 4)
 	player_block.add_child(player_block_lbl)
 	player_block.visible = false
 	player_box.add_child(player_block)
+	var inc_h := roundf(30.0 * UIK.text_scale)
 	incoming_lbl = UIK.rich("", 17, Color.WHITE, "bold")
 	incoming_lbl.fit_content = false
-	incoming_lbl.position = Vector2(10, 328)
-	incoming_lbl.size = Vector2(320, 30)
+	incoming_lbl.position = Vector2(10, 358.0 - inc_h)
+	incoming_lbl.size = Vector2(320, inc_h)
 	incoming_lbl.mouse_filter = Control.MOUSE_FILTER_PASS
 	incoming_lbl.add_theme_constant_override("outline_size", 6)
 	incoming_lbl.add_theme_color_override("font_outline_color", Color.BLACK)
@@ -415,6 +419,7 @@ func _build_hud() -> void:
 	energy_lbl.size = Vector2(96, 96)
 	energy_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	UIK.outlined(energy_lbl, 6)
+	UIK.fit_title(energy_lbl, 86.0, 20)
 	energy_panel.add_child(energy_lbl)
 	energy_panel.pivot_offset = Vector2(48, 48)
 	ui_layer.add_child(energy_panel)
@@ -435,39 +440,43 @@ func _build_hud() -> void:
 	exhaust_btn.position = Vector2(1206, 548)
 	exhaust_btn.pressed.connect(func(): Dlg.view_cards(tr("Cartas agotadas"), C.exhaust, C))
 	ui_layer.add_child(exhaust_btn)
+	var ew := roundf(220.0 * minf(UIK.text_scale, 1.22))
+	var eh := roundf(54.0 * minf(UIK.text_scale, 1.15))
 	end_btn = Button.new()
 	end_btn.text = tr("Terminar turno (Y)")
-	end_btn.position = Vector2(1050, 480)
-	end_btn.custom_minimum_size = Vector2(220, 54)
-	end_btn.size = Vector2(220, 54)
+	end_btn.position = Vector2(1270.0 - ew, 534.0 - eh)
+	end_btn.custom_minimum_size = Vector2(ew, eh)
+	end_btn.size = Vector2(ew, eh)
 	end_btn.add_theme_font_override("font", UIK.font("title"))
-	end_btn.add_theme_font_size_override("font_size", 19)
+	end_btn.add_theme_font_size_override("font_size", UIK.ts(19))
 	end_btn.add_theme_color_override("font_color", Color("#f4efe0"))
 	end_btn.add_theme_color_override("font_hover_color", Color.WHITE)
 	end_btn.add_theme_color_override("font_disabled_color", Color("#7a8c90"))
 	var en := UIK.stylebox(Color("#1c3a44"), Color("#6aa0a8"), 3, 12, 8)
-	var eh := UIK.stylebox(Color("#27505c"), Color("#b6e4ea"), 3, 12, 12)
+	var ehb := UIK.stylebox(Color("#27505c"), Color("#b6e4ea"), 3, 12, 12)
 	var ed := UIK.stylebox(Color("#141f24"), Color("#33474d"), 3, 12, 0)
 	end_btn.add_theme_stylebox_override("normal", en)
-	end_btn.add_theme_stylebox_override("hover", eh)
-	end_btn.add_theme_stylebox_override("pressed", eh)
-	end_btn.add_theme_stylebox_override("focus", eh)
+	end_btn.add_theme_stylebox_override("hover", ehb)
+	end_btn.add_theme_stylebox_override("pressed", ehb)
+	end_btn.add_theme_stylebox_override("focus", ehb)
 	end_btn.add_theme_stylebox_override("disabled", ed)
-	end_btn.pivot_offset = Vector2(110, 27)
+	end_btn.pivot_offset = Vector2(ew / 2.0, eh / 2.0)
 	end_btn.pressed.connect(func():
 		_play_sfx("click")
 		_end_turn())
 	ui_layer.add_child(end_btn)
 	undo_btn = UIK.button(tr("↶ Deshacer (Z)"), "small")
-	undo_btn.position = Vector2(1090, 441)
+	var uw := undo_btn.get_combined_minimum_size()
+	undo_btn.position = Vector2(1270.0 - maxf(180.0, uw.x), end_btn.position.y - maxf(34.0, uw.y) - 6.0)
 	undo_btn.focus_mode = Control.FOCUS_NONE
 	undo_btn.visible = false
 	undo_btn.pressed.connect(undo)
 	UIK.tip(undo_btn, tr("[b][color=#f0cf7a]Deshacer[/color][/b]\nModo fácil: devuelve la última carta jugada a tu mano, como si no la hubieras jugado.\nNo se puede si murió algún enemigo."))
 	ui_layer.add_child(undo_btn)
+	var tip_h := roundf(34.0 * UIK.text_scale)
 	tipbar = UIK.label("", 18, Color.WHITE, "bold", HORIZONTAL_ALIGNMENT_CENTER)
-	tipbar.position = Vector2(240, 62)
-	tipbar.size = Vector2(800, 34)
+	tipbar.position = Vector2(160, 62)
+	tipbar.size = Vector2(960, tip_h)
 	UIK.outlined(tipbar, 6)
 	ui_layer.add_child(tipbar)
 
@@ -485,10 +494,12 @@ func _pile_btn(icon_id: String, size: float, tip_text: String) -> Button:
 		b.add_theme_stylebox_override(st, empty)
 	var frame := Icons.frame("ui", icon_id, size, Color("#c9a24a"), false, 2)
 	b.add_child(frame)
+	var bw := roundf(34.0 * minf(UIK.text_scale, 1.25))
+	var bh := roundf(28.0 * minf(UIK.text_scale, 1.25))
 	var badge := Panel.new()
-	badge.add_theme_stylebox_override("panel", UIK.stylebox(Color("#b3202e"), Color("#ffd2d6"), 2, 14, 4))
-	badge.size = Vector2(34, 28)
-	badge.position = Vector2(size - 26, size - 22)
+	badge.add_theme_stylebox_override("panel", UIK.stylebox(Color("#b3202e"), Color("#ffd2d6"), 2, int(bh / 2.0), 4))
+	badge.size = Vector2(bw, bh)
+	badge.position = Vector2(size - bw + 8.0, size - bh + 6.0)
 	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var l := UIK.label("0", 18, Color.WHITE, "bold", HORIZONTAL_ALIGNMENT_CENTER)
 	l.size = badge.size
@@ -1180,7 +1191,7 @@ func _set_lethal(on: bool) -> void:
 		var pluma: bool = Eng.has_relic(G, "pluma") and not G.get("plumaUsed", false)
 		(row.get_child(1) as Label).text = tr("GOLPE MORTAL · Pluma") if pluma else tr("MUERTE SEGURA")
 		lethal_box.reset_size()
-		lethal_box.position = Vector2((340.0 - lethal_box.size.x) / 2.0, 292)
+		lethal_box.position = Vector2((340.0 - lethal_box.size.x) / 2.0, incoming_lbl.position.y - lethal_box.size.y - 4.0)
 	vignette.visible = on or (float(G.hp) / G.maxHp <= 0.3 and G.hp > 0)
 
 
@@ -1371,6 +1382,7 @@ func _update_hud() -> void:
 	var end_txt: String = (tr("Turno enemigo…") if C.phase == "enemy" and C.over == "" else tr("Terminar turno  %d") % C.turn)
 	if end_btn.text != end_txt:
 		end_btn.text = end_txt
+		UIK.fit_button(end_btn)
 	var any_playable := false
 	for c in C.hand:
 		if Eng.can_play(C, c).ok:
@@ -1404,7 +1416,10 @@ func _update_tip() -> void:
 		t = tr("Pulsa A (o Enter) para jugar · Y: Terminar turno · LB/RB: Cartas") if Meta.settings.confirm else tr("Y: Terminar turno · LB/RB: Cartas")
 	else:
 		t = tr("Elige carta con Stick / D-Pad / LB / RB · A: Seleccionar · Y: Terminar turno · R3: Inspeccionar")
-	tipbar.text = t
+	if tipbar.text != t:
+		tipbar.text = t
+		if t != "":
+			UIK.fit_title(tipbar, 940.0, 12)
 	tipbar.visible = t != ""
 
 

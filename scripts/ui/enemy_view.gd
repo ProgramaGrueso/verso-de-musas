@@ -55,7 +55,9 @@ func setup(p_e: Dictionary, k: float) -> void:
 	if tex != null:
 		img_w = eh * tex.get_width() / tex.get_height()
 	var w := maxf(190.0, img_w + 20.0)
-	custom_minimum_size = Vector2(w, 68 + eh + 4 + 26 + 24 + 34)
+	var name_h := roundf(22.0 * UIK.text_scale)
+	var hp_h := roundf(18.0 * minf(UIK.text_scale, 1.22))
+	custom_minimum_size = Vector2(w, 68 + eh + 6 + hp_h + 6 + name_h + 36)
 	size = custom_minimum_size
 	pivot_offset = Vector2(size.x / 2.0, size.y)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -116,17 +118,19 @@ func setup(p_e: Dictionary, k: float) -> void:
 	body.add_child(target_icon)
 	# barra
 	var by := 72.0 + eh + 6.0
-	hp_bar = HpBar.new(150, 18)
+	hp_bar = HpBar.new(150, hp_h)
+	hp_bar.font_size = mini(16, UIK.ts(13))
 	hp_bar.position = Vector2((w - 150) / 2.0, by)
 	add_child(hp_bar)
+	var bsz := roundf(38.0 * minf(UIK.text_scale, 1.2))
 	block_badge = Panel.new()
-	block_badge.size = Vector2(38, 38)
-	block_badge.position = Vector2((w - 150) / 2.0 - 12, by - 12)
+	block_badge.size = Vector2(bsz, bsz)
+	block_badge.position = Vector2((w - 150) / 2.0 - bsz * 0.32, by + (hp_h - bsz) / 2.0)
 	block_badge.add_theme_stylebox_override("panel", _block_style())
 	block_badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	block_badge.visible = false
 	block_lbl = UIK.label("", 19, Color.WHITE, "bold", HORIZONTAL_ALIGNMENT_CENTER)
-	block_lbl.size = Vector2(38, 38)
+	block_lbl.size = Vector2(bsz, bsz)
 	block_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	UIK.outlined(block_lbl, 4)
 	block_badge.add_child(block_lbl)
@@ -141,8 +145,8 @@ func setup(p_e: Dictionary, k: float) -> void:
 	name_lbl.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	name_lbl.offset_left = 0
 	name_lbl.offset_right = 0
-	name_lbl.offset_top = by + 24
-	name_lbl.offset_bottom = by + 46
+	name_lbl.offset_top = by + hp_h + 4.0
+	name_lbl.offset_bottom = by + hp_h + 4.0 + name_h
 	name_lbl.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	if e.def.tier == "boss":
 		name_lbl.add_theme_color_override("font_color", Color("#ff9aa0"))
@@ -150,7 +154,7 @@ func setup(p_e: Dictionary, k: float) -> void:
 		name_lbl.add_theme_color_override("font_color", Color("#ffcf80"))
 	add_child(name_lbl)
 	status_box = HFlowContainer.new()
-	status_box.position = Vector2(0, by + 48)
+	status_box.position = Vector2(0, by + hp_h + 6.0 + name_h)
 	status_box.size = Vector2(w, 34)
 	status_box.alignment = FlowContainer.ALIGNMENT_CENTER
 	status_box.add_theme_constant_override("h_separation", 4)
