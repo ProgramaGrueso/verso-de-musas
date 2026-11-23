@@ -157,7 +157,7 @@ msgstr "Upgrade"
 #: scripts/ui/dlg.gd:816
 #: scripts/ui/dlg.gd:1254
 #: scripts/ui/main.gd:832
-#: scripts/ui/screens/title_screen.gd:101
+#: scripts/ui/screens/title_screen.gd:161
 msgid "Opciones"
 msgstr "Options"
 
@@ -266,7 +266,7 @@ msgstr "Default keys restored."
 #: scripts/ui/dlg.gd:1040
 #: scripts/ui/dlg.gd:1255
 #: scripts/ui/main.gd:817
-#: scripts/ui/screens/title_screen.gd:100
+#: scripts/ui/screens/title_screen.gd:162
 msgid "Cómo jugar"
 msgstr "How to play"
 
@@ -1110,7 +1110,7 @@ msgstr "{M} {d}, {y}"
 
 #: scripts/ui/screens/daily_screen.gd:62
 #: scripts/ui/screens/history_screen.gd:48
-#: scripts/ui/screens/title_screen.gd:96
+#: scripts/ui/screens/title_screen.gd:89
 msgid "Reto diario"
 msgstr "Daily Challenge"
 
@@ -1292,7 +1292,7 @@ msgstr "[i](Easy mode)[/i]"
 #: scripts/ui/screens/end_screen.gd:49
 #: scripts/ui/screens/history_screen.gd:226
 #: scripts/ui/screens/map_screen.gd:112
-#: scripts/ui/screens/select_screen.gd:294
+#: scripts/ui/screens/select_screen.gd:298
 msgid "Pesadilla %d"
 msgstr "Nightmare %d"
 
@@ -1326,7 +1326,7 @@ msgstr "Gallery"
 
 #: scripts/ui/screens/end_screen.gd:89
 #: scripts/ui/screens/history_screen.gd:22
-#: scripts/ui/screens/title_screen.gd:98
+#: scripts/ui/screens/title_screen.gd:164
 msgid "Historial"
 msgstr "History"
 
@@ -1355,7 +1355,7 @@ msgid "Resumen copiado: ¡reta a alguien con tu semilla!"
 msgstr "Summary copied: challenge someone with your seed!"
 
 #: scripts/ui/screens/end_screen.gd:110
-#: scripts/ui/screens/title_screen.gd:97
+#: scripts/ui/screens/title_screen.gd:163
 msgid "Logros  %d/%d"
 msgstr "Achievements  %d/%d"
 
@@ -1814,66 +1814,66 @@ msgstr "Choose a boss relic first."
 msgid "Comenzar"
 msgstr "Begin"
 
-#: scripts/ui/screens/select_screen.gd:238
+#: scripts/ui/screens/select_screen.gd:242
 msgid "%d PV"
 msgstr "%d HP"
 
-#: scripts/ui/screens/select_screen.gd:257
+#: scripts/ui/screens/select_screen.gd:261
 msgid "Próximamente"
 msgstr "Coming soon"
 
-#: scripts/ui/screens/select_screen.gd:262
+#: scripts/ui/screens/select_screen.gd:266
 msgid "Esta musa aún no está disponible."
 msgstr "This muse isn't available yet."
 
-#: scripts/ui/screens/select_screen.gd:294
+#: scripts/ui/screens/select_screen.gd:298
 msgid "Pesadilla: apagada"
 msgstr "Nightmare: off"
 
-#: scripts/ui/screens/select_screen.gd:307
+#: scripts/ui/screens/select_screen.gd:311
 msgid "Nv.%d"
 msgstr "Lv.%d"
 
-#: scripts/ui/screens/select_screen.gd:307
+#: scripts/ui/screens/select_screen.gd:311
 msgid "(y los niveles anteriores)"
 msgstr "(and all lower levels)"
 
-#: scripts/ui/screens/select_screen.gd:307
+#: scripts/ui/screens/select_screen.gd:311
 msgid "Nivel disponible para %s: hasta %d."
 msgstr "Levels available for %s: up to %d."
 
-#: scripts/ui/screens/select_screen.gd:313
+#: scripts/ui/screens/select_screen.gd:317
 msgid "Termina el juego con %s para desbloquear su Pesadilla"
 msgstr "Beat the game with %s to unlock her Nightmare"
 
-#: scripts/ui/screens/select_screen.gd:328
-#: scripts/ui/screens/select_screen.gd:336
+#: scripts/ui/screens/select_screen.gd:332
+#: scripts/ui/screens/select_screen.gd:340
 msgid "Modo fácil"
 msgstr "Easy mode"
 
-#: scripts/ui/screens/select_screen.gd:336
+#: scripts/ui/screens/select_screen.gd:340
 msgid "Más vida, enemigos más débiles y puedes deshacer la última carta jugada. No se combina con la Pesadilla."
 msgstr "More health, weaker enemies and you can undo the last card played. Can't be combined with Nightmare."
 
-#: scripts/ui/screens/select_screen.gd:344
-#: scripts/ui/screens/select_screen.gd:349
+#: scripts/ui/screens/select_screen.gd:348
+#: scripts/ui/screens/select_screen.gd:353
 msgid "Semilla"
 msgstr "Seed"
 
-#: scripts/ui/screens/select_screen.gd:344
+#: scripts/ui/screens/select_screen.gd:348
 msgid "Escribe un número o una palabra para repetir los mismos mapas (por ejemplo, la semilla de una partida de un amigo). Déjalo vacío para una partida aleatoria."
 msgstr "Type a number or a word to replay the same maps (for example, the seed from a friend's run). Leave it empty for a random run."
 
-#: scripts/ui/screens/select_screen.gd:344
-#: scripts/ui/screens/select_screen.gd:381
+#: scripts/ui/screens/select_screen.gd:348
+#: scripts/ui/screens/select_screen.gd:385
 msgid "aleatoria"
 msgstr "random"
 
-#: scripts/ui/screens/select_screen.gd:349
+#: scripts/ui/screens/select_screen.gd:353
 msgid "La misma semilla genera los mismos mapas en los tres actos."
 msgstr "The same seed generates the same maps in all three acts."
 
-#: scripts/ui/screens/select_screen.gd:384
+#: scripts/ui/screens/select_screen.gd:388
 msgid "Semilla: %s"
 msgstr "Seed: %s"
 
@@ -1920,40 +1920,49 @@ msgstr "Remove"
 msgid "Servicio"
 msgstr "Service"
 
-#: scripts/ui/screens/title_screen.gd:60
+#: scripts/ui/screens/title_screen.gd:59
 msgid "MUSAS MÁGICAS DEL VERSO"
 msgstr "MAGICAL MUSES OF THE VERSE"
 
-#: scripts/ui/screens/title_screen.gd:83
+#: scripts/ui/screens/title_screen.gd:76
 msgid "Continuar"
 msgstr "Continue"
 
-#: scripts/ui/screens/title_screen.gd:89
+#: scripts/ui/screens/title_screen.gd:82
 msgid "No se pudo cargar la partida."
 msgstr "The saved run couldn't be loaded."
 
-#: scripts/ui/screens/title_screen.gd:90
+#: scripts/ui/screens/title_screen.gd:83
 msgid "Nueva partida"
 msgstr "New run"
 
-#: scripts/ui/screens/title_screen.gd:96
+#: scripts/ui/screens/title_screen.gd:89
 msgid "racha %d"
 msgstr "streak %d"
 
-#: scripts/ui/screens/title_screen.gd:99
-msgid "Galería  %d/%d"
-msgstr "Gallery  %d/%d"
-
-#: scripts/ui/screens/title_screen.gd:102
-#: scripts/ui/screens/title_screen.gd:188
+#: scripts/ui/screens/title_screen.gd:90
+#: scripts/ui/screens/title_screen.gd:234
 msgid "Salir"
 msgstr "Quit"
 
-#: scripts/ui/screens/title_screen.gd:106
+#: scripts/ui/screens/title_screen.gd:115
+#: scripts/ui/screens/title_screen.gd:158
+msgid "Menú y opciones"
+msgstr "Menu & Options"
+
+#: scripts/ui/screens/title_screen.gd:115
+msgid "Opciones, Cómo jugar, Logros, Historial y Galería."
+msgstr "Options, How to play, Achievements, History & Gallery."
+
+#: scripts/ui/screens/title_screen.gd:125
 msgid "Modo Pesadilla disponible (hasta nivel %d con %s)"
 msgstr "Nightmare mode available (up to level %d with %s)"
 
-#: scripts/ui/screens/title_screen.gd:188
+#: scripts/ui/screens/title_screen.gd:165
+msgid "Galería  %d/%d"
+msgstr "Gallery  %d/%d"
+
+#: scripts/ui/screens/title_screen.gd:234
 msgid "¿Salir del juego?"
 msgstr "Quit the game?"
 

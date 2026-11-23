@@ -39,16 +39,15 @@ func _ready() -> void:
 	add_child(sh2)
 	add_child(UIK.embers(glow))
 	var save := Meta.has_save()
-	var compact := true   # con Reto diario e Historial el menú siempre va compacto para caber en 720 px
-	# columna del menú: ancho fijo y alto = pantalla; si el contenido no cabe, la fuente del logo se encoge
+	# columna del menú: limpia y con aire (solo los modos de juego principales + Salir; el resto en la tuerca)
 	var col := VBoxContainer.new()
 	col.name = "Menu"
 	col.position = Vector2(70, 0)
 	col.size = Vector2(COL_W, 720)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.add_theme_constant_override("separation", 8 if compact else 16)
+	col.add_theme_constant_override("separation", 14)
 	add_child(col)
-	var logo_fs := (68 if save else 74) if compact else 86
+	var logo_fs := 82 if save else 88
 	var logo := UIK.label("VERSO\nDE MUSAS", logo_fs, UIK.GOLD, "title")   # noloc: marca (logo), igual en todos los idiomas
 	logo.add_theme_constant_override("line_spacing", -14)
 	logo.add_theme_color_override("font_shadow_color", Color(glow, 0.8))
@@ -61,22 +60,16 @@ func _ready() -> void:
 	UIK.outlined(sub, 5)
 	col.add_child(sub)
 	var menu := VBoxContainer.new()
-	menu.add_theme_constant_override("separation", (4 if save else 6) if compact else 10)
+	menu.add_theme_constant_override("separation", 10)
 	menu.custom_minimum_size = Vector2(COL_W, 0)
 	col.add_child(menu)
+	var main_btns := []
 	var add := func(t: String, kind: String, fn: Callable) -> Button:
-		var b := UIK.button(t, kind, 19 if compact else 22)
-		if compact and kind.contains("big"):
-			b.add_theme_font_size_override("font_size", UIK.ts(26))
-		if compact:
-			for st in ["normal", "hover", "pressed", "disabled", "focus"]:
-				var sb := b.get_theme_stylebox(st) as StyleBoxFlat
-				if sb != null:
-					sb.content_margin_top = 8
-					sb.content_margin_bottom = 8
+		var b := UIK.button(t, kind, 22)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.pressed.connect(fn)
 		menu.add_child(b)
+		main_btns.append(b)
 		return b
 	var first: Button = null
 	if save:
@@ -94,13 +87,39 @@ func _ready() -> void:
 	var dres := Meta.daily_result(dkey)
 	var stk := Meta.daily_streak()
 	add.call(tr("Reto diario") + ("  ✔" if dres.get("win", false) else "") + (("  · " + tr("racha %d") % stk.cur) if stk.cur > 1 else ""), "", func(): Nav.daily())
-	add.call(tr("Logros  %d/%d") % [Progress.ach_count(Meta.data), Progress.achievements().size()], "", func(): Nav.achievements())
-	add.call(tr("Historial"), "", func(): Nav.history())
-	add.call(tr("Galería  %d/%d") % [Meta.data.gal.size(), DB.lore.size()], "", func(): Nav.gallery())
-	add.call(tr("Cómo jugar"), "", func(): Dlg.help())
-	add.call(tr("Opciones"), "", func(): Dlg.options())
 	add.call(tr("Salir"), "", func(): get_tree().quit())
-	var cred_bottom := 690.0   # pie de la firma de la musa (sube si hay aviso de Pesadilla debajo)
+	# botón discreto de tuerca en la esquina superior derecha (Opciones, Cómo jugar, Logros, Historial, Galería)
+	var gear := Button.new()
+	gear.name = "ExtrasBtn"
+	gear.custom_minimum_size = Vector2(58, 58)
+	gear.size = Vector2(58, 58)
+	gear.position = Vector2(1280 - 58 - 22, 20)
+	gear.pivot_offset = Vector2(29, 29)
+	gear.focus_mode = Control.FOCUS_ALL
+	var gn := UIK.stylebox(Color("#120d1d", 0.72), Color(UIK.GOLD, 0.55), 2, 29, 6)
+	var gh := UIK.stylebox(Color("#241a38", 0.92), UIK.GOLD, 2, 29, 10)
+	for st in ["normal", "disabled"]:
+		gear.add_theme_stylebox_override(st, gn)
+	for st in ["hover", "pressed", "focus"]:
+		gear.add_theme_stylebox_override(st, gh)
+	var gic := Icons.frame("ui", "gear", 42, UIK.GOLD, true, 2)
+	gic.position = Vector2(8, 8)
+	gear.add_child(gic)
+	gear.mouse_entered.connect(func():
+		gear.create_tween().tween_property(gear, "scale", Vector2(1.1, 1.1), 0.1)
+		Sfx.play("select_soft", 0.4))
+	gear.mouse_exited.connect(func(): gear.create_tween().tween_property(gear, "scale", Vector2.ONE, 0.1))
+	gear.pressed.connect(func():
+		Sfx.play("click")
+		_open_extras(gear))
+	UIK.tip(gear, "[b][color=#f0cf7a]%s[/color][/b]\n%s" % [tr("Menú y opciones"), tr("Opciones, Cómo jugar, Logros, Historial y Galería.")])
+	add_child(gear)
+	# navegación de mando: → desde cualquier botón principal lleva a la tuerca, ← vuelve al primer botón
+	for b in main_btns:
+		(b as Control).focus_neighbor_right = gear.get_path()
+	gear.focus_neighbor_left = first.get_path()
+	gear.focus_neighbor_bottom = first.get_path()
+	var cred_bottom := 692.0   # pie de la firma de la musa (sube si hay aviso de Pesadilla debajo)
 	if Meta.nm_unlocked(ch) > 0:
 		cred_bottom = 662.0
 		var nml := UIK.label(tr("Modo Pesadilla disponible (hasta nivel %d con %s)") % [Meta.nm_unlocked(ch), m.name], 16, Color("#caa5ff"), "bold")
@@ -122,18 +141,45 @@ func _ready() -> void:
 		cred.position.y = cred_bottom - cred.get_combined_minimum_size().y
 	cred.minimum_size_changed.connect(place_cred)
 	place_cred.call_deferred()
-	var names := []
-	for c in chars:
-		names.append(DB.characters[c].name)
-	var foot := UIK.label(" · ".join(names), 14, UIK.DIM)
-	foot.position = Vector2(COL_W + 86, 694)
-	foot.size = Vector2(540, 22)
-	foot.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	add_child(foot)
 	_fit_column.call_deferred()
 	Sfx.music("menu", 1, ch)
 	first.grab_focus.call_deferred()
 	UIK.fade_in(self, 0.4)
+
+
+## Panel de la tuerca en portada: Opciones, Cómo jugar, Logros, Historial y Galería.
+func _open_extras(opener: Control) -> void:
+	var o := Dlg._overlay(true)
+	var v := Dlg._center_col(o)
+	var p := UIK.panel(28)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 10)
+	col.custom_minimum_size = Vector2(380, 0)
+	col.add_child(Dlg._title(tr("Menú y opciones"), 30))
+	var first_b: Button = null
+	var items := [
+		[tr("Opciones"), func(): o.close(null); Dlg.options()],
+		[tr("Cómo jugar"), func(): o.close(null); Dlg.help()],
+		[tr("Logros  %d/%d") % [Progress.ach_count(Meta.data), Progress.achievements().size()], func(): o.close(null); Nav.achievements()],
+		[tr("Historial"), func(): o.close(null); Nav.history()],
+		[tr("Galería  %d/%d") % [Meta.data.gal.size(), DB.lore.size()], func(): o.close(null); Nav.gallery()],
+	]
+	for it in items:
+		var b := UIK.button(it[0])
+		b.pressed.connect(it[1])
+		col.add_child(b)
+		if first_b == null:
+			first_b = b
+	var cl := UIK.button(tr("Cerrar"), "small")
+	cl.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	cl.pressed.connect(func(): o.close(null))
+	col.add_child(cl)
+	p.add_child(col)
+	v.add_child(p)
+	first_b.grab_focus.call_deferred()
+	await o.done
+	if is_instance_valid(opener) and opener.is_inside_tree():
+		opener.grab_focus.call_deferred()
 
 
 ## Con muchas opciones (partida guardada, pesadilla, racha…) o con el texto al 115/130 % el menú puede pasar
