@@ -30,7 +30,7 @@ const NM_Y := 470.0     # bloque de Pesadilla (sube si no cabe sobre los avatare
 const BOT_MARGIN := 8.0 # hueco entre la fila de botones y el borde inferior
 const BOT_W := 1200.0   # ancho de la fila inferior
 const PANEL_Y := 60.0   # ficha de la musa (sube hasta PANEL_MIN_Y si no cabe sobre la Pesadilla)
-const PANEL_MIN_Y := 30.0
+const PANEL_MIN_Y := 14.0
 
 
 func _ready() -> void:
@@ -150,15 +150,24 @@ func _place_rows() -> void:
 	_nm_box.position.y = minf(NM_Y, _av_row.position.y - 2.0 - nh)
 	# la ficha de arriba (rol, nombre, PV, descripción, reliquia) termina antes del bloque de Pesadilla: sube
 	# hasta PANEL_MIN_Y y, si aún no cabe (al 130 % con las descripciones largas), cede el nombre decorativo
-	var limit := _nm_box.position.y - 6.0
+	var limit := _nm_box.position.y - 8.0
+	_panel.update_minimum_size()
 	var ph := _panel.get_combined_minimum_size().y
 	var nl := _panel.get_node_or_null("MuseName") as Label
 	if nl != null:
 		var fs := nl.get_theme_font_size("font_size")
-		while fs > 60 and PANEL_MIN_Y + ph > limit:
+		while fs > 44 and PANEL_MIN_Y + ph > limit:
 			fs -= 4
 			nl.add_theme_font_size_override("font_size", fs)
+			nl.update_minimum_size()
+			_panel.update_minimum_size()
 			ph = _panel.get_combined_minimum_size().y
+	if PANEL_MIN_Y + ph > limit:
+		_panel.add_theme_constant_override("separation", 2)
+		_panel.update_minimum_size()
+		ph = _panel.get_combined_minimum_size().y
+	else:
+		_panel.add_theme_constant_override("separation", 6)
 	_panel.position.y = clampf(limit - ph, PANEL_MIN_Y, PANEL_Y)
 	_panel.size.y = 0.0
 

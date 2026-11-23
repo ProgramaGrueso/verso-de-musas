@@ -34,6 +34,8 @@ var _frame: Panel
 var _kws: Array = []
 var _dim: ColorRect
 var _num: Label
+var _tag_bg: Panel          # insignia táctica en esquina sup. der. (×2 de Irene, +Calor de Aurora)
+var _tag_lbl: Label
 var _text_sig := ""   # firma de lo que hay pintado en el texto/coste (para no repintar en vano)
 var _fit_busy := false   # ajuste de texto en vuelo (se coalescen los repintados que caen en ese fotograma)
 var _fit_again := false
@@ -193,6 +195,21 @@ func _build() -> void:
 	_frame.size = size
 	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_frame)
+	# insignia táctica (oculta por defecto; solo se enciende en Engranaje×2 de Irene o remate con Calor de Aurora)
+	_tag_bg = Panel.new()
+	var tw := roundf(36 * s)
+	var th := roundf(22 * s)
+	_tag_bg.position = Vector2(w - tw + 2 * s, -2 * s)
+	_tag_bg.size = Vector2(tw, th)
+	_tag_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_tag_bg.visible = false
+	add_child(_tag_bg)
+	_tag_lbl = UIK.label("", maxi(10, int(13 * s)), Color.WHITE, "bold", HORIZONTAL_ALIGNMENT_CENTER)
+	_tag_lbl.add_theme_font_size_override("font_size", maxi(10, int(13 * s)))
+	_tag_lbl.size = _tag_bg.size
+	_tag_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	UIK.outlined(_tag_lbl, int(3 * s))
+	_tag_bg.add_child(_tag_lbl)
 	# atenuado (no jugable)
 	_dim = ColorRect.new()
 	_dim.color = Color(0, 0, 0, 0.5)
@@ -290,10 +307,39 @@ func _refresh_text(d: Dictionary, cost: int) -> void:
 	# vuelta del StyleBox (y de la etiqueta del coste) en cada repintado de una carta que no puedes pagar.
 	_set_cost_style(_unaffordable())
 	_apply_frame()
+	_update_tactical_tag(d)
 	_num.text = str(num_key) if num_key > 0 else ""
 	if not same_body and fit_known == 0:
 		_fit_text.call_deferred()
 	UIK.prof_add("CardView._refresh_text", _pt)
+
+
+## Insignia táctica en combate: «×2» en Engranajes de Irene cuando hay Cuerda/Maestro, y «+N» solar en remates de Calor de Aurora.
+func _update_tactical_tag(d: Dictionary) -> void:
+	if _tag_bg == null:
+		return
+	if C == null or C.is_empty():
+		_tag_bg.visible = false
+		return
+	var kind := ""
+	var txt := ""
+	if d.get("gear", false) and (Eng.get_s(C.pl, "cuerda") > 0 or (Eng.get_s(C.pl, "maestro") > 0 and not C.get("maestroUsed", false))):
+		kind = "gear"
+		txt = "×2"
+	elif (d.fx.get("heatDmg", 0) or d.fx.get("heatMul", 0)) and Eng.get_s(C.pl, "heat") > 0:
+		kind = "heat"
+		txt = "+%d" % Eng.get_s(C.pl, "heat")
+	if kind == "":
+		_tag_bg.visible = false
+		return
+	_tag_bg.visible = true
+	if _tag_lbl.text != txt:
+		_tag_lbl.text = txt
+	if _style_key.get(_tag_bg) != kind:
+		_style_key[_tag_bg] = kind
+		var bg_c := Color("#b87b12") if kind == "gear" else Color("#c94e14")
+		var bd_c := Color("#ffe58a") if kind == "gear" else Color("#ffd07a")
+		_tag_bg.add_theme_stylebox_override("panel", UIK.stylebox(bg_c, bd_c, int(2 * s), int(8 * s), 0))
 
 
 func _apply_frame(focused: bool = false) -> void:

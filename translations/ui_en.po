@@ -396,8 +396,8 @@ msgid "3. Fin de turno:\nataca con su Poder"
 msgstr "3. End of turn:\nstrikes with Power"
 
 #: scripts/ui/dlg.gd:1150
-msgid "• Cuando un ataque atraviesa tu Bloqueo, [b]Osty[/b] recibe el golpe antes que tus PV.\n• Al final de tu turno, Osty ataca automáticamente al enemigo frontal con su [b]Poder[/b].\n• La [b]primera vez[/b] que Osty cae en cada combate vuelve solo con 1 PV al empezar tu siguiente turno. Si vuelve a caer, solo una carta de resurrección lo levanta (las curas normales no lo reviven)."
-msgstr "• When an attack gets past your Block, [b]Osty[/b] takes the hit before your HP.\n• At the end of your turn, Osty automatically attacks the front enemy using its [b]Power[/b].\n• The [b]first time[/b] Osty falls each combat, it returns on its own with 1 HP at the start of your next turn. If it falls again, only a revive card can bring it back (normal heals do not revive it)."
+msgid "• Cuando un ataque atraviesa tu Bloqueo, [b]Osty[/b] recibe el golpe antes que tus PV.\n• Al final de tu turno, Osty ataca automáticamente al enemigo frontal con su [b]Poder[/b].\n• Si Osty cae, vuelve solo con 1 PV tras [b]2 turnos[/b] (o al instante con una carta de resurrección; las curas normales no lo reviven)."
+msgstr "• When an attack gets past your Block, [b]Osty[/b] takes the hit before your HP.\n• At the end of your turn, Osty automatically attacks the front enemy using its [b]Power[/b].\n• If Osty falls, it returns on its own with 1 HP after [b]2 turns[/b] (or immediately with a revive card; normal heals do not revive it)."
 
 #: scripts/ui/dlg.gd:1152
 msgid "Mecánica de Aurora: Calor y Resplandor"
@@ -625,7 +625,7 @@ msgid "Haz clic para usarla en combate."
 msgstr "Click to use it in combat."
 
 #: scripts/ui/main.gd:731
-#: scripts/ui/screens/combat_screen.gd:1843
+#: scripts/ui/screens/combat_screen.gd:1890
 msgid "Solo puedes usar pociones en combate."
 msgstr "You can only use potions in combat."
 
@@ -787,233 +787,241 @@ msgid "¡Élite!"
 msgstr "Elite!"
 
 #: scripts/ui/screens/combat_screen.gd:194
-#: scripts/ui/screens/combat_screen.gd:2230
+#: scripts/ui/screens/combat_screen.gd:2277
 msgid "Tu turno"
 msgstr "Your turn"
 
 #: scripts/ui/screens/combat_screen.gd:350
-#: scripts/ui/screens/combat_screen.gd:1199
+#: scripts/ui/screens/combat_screen.gd:1217
 msgid "MUERTE SEGURA"
 msgstr "CERTAIN DEATH"
 
-#: scripts/ui/screens/combat_screen.gd:406
-msgid "Resurrección automática disponible (1 por combate)."
-msgstr "Auto-revive ready (once per combat)."
+#: scripts/ui/screens/combat_screen.gd:405
+msgid "Si cae, vuelve solo con 1 PV tras %d turnos."
+msgstr "If it falls, it returns on its own with 1 HP after %d turns."
 
-#: scripts/ui/screens/combat_screen.gd:406
-msgid "Ya usó su resurrección automática en este combate."
-msgstr "Auto-revive already used this combat."
+#: scripts/ui/screens/combat_screen.gd:408
+msgid "Vuelve en tu próximo turno."
+msgstr "Returns on your next turn."
 
-#: scripts/ui/screens/combat_screen.gd:407
+#: scripts/ui/screens/combat_screen.gd:408
+msgid "Vuelve en %d turnos."
+msgstr "Returns in %d turns."
+
+#: scripts/ui/screens/combat_screen.gd:409
 msgid "[b][color=#f0cf7a]Osty[/color][/b]\n%s\nPV %d/%d · Poder %d"
 msgstr "[b][color=#f0cf7a]Osty[/color][/b]\n%s\nHP %d/%d · Power %d"
 
-#: scripts/ui/screens/combat_screen.gd:434
+#: scripts/ui/screens/combat_screen.gd:436
 msgid "[b][color=#f0cf7a]Mazo de robo[/color][/b]\nClic para verlo (en orden aleatorio)."
 msgstr "[b][color=#f0cf7a]Draw pile[/color][/b]\nClick to view it (in random order)."
 
-#: scripts/ui/screens/combat_screen.gd:439
+#: scripts/ui/screens/combat_screen.gd:441
 msgid "Mazo de robo (en orden aleatorio)"
 msgstr "Draw pile (in random order)"
 
-#: scripts/ui/screens/combat_screen.gd:442
+#: scripts/ui/screens/combat_screen.gd:444
 msgid "[b][color=#f0cf7a]Descarte[/color][/b]\nLas cartas que juegas vuelan aquí. Clic para verlas."
 msgstr "[b][color=#f0cf7a]Discard pile[/color][/b]\nThe cards you play fly here. Click to view them."
 
-#: scripts/ui/screens/combat_screen.gd:444
+#: scripts/ui/screens/combat_screen.gd:446
 msgid "Pila de descarte"
 msgstr "Discard pile"
 
-#: scripts/ui/screens/combat_screen.gd:446
+#: scripts/ui/screens/combat_screen.gd:448
 msgid "[b][color=#f0cf7a]Agotadas[/color][/b]\nSalen del combate. Clic para verlas."
 msgstr "[b][color=#f0cf7a]Exhausted[/color][/b]\nRemoved for the rest of combat. Click to view them."
 
-#: scripts/ui/screens/combat_screen.gd:448
+#: scripts/ui/screens/combat_screen.gd:450
 msgid "Cartas agotadas"
 msgstr "Exhausted cards"
 
-#: scripts/ui/screens/combat_screen.gd:453
+#: scripts/ui/screens/combat_screen.gd:455
 msgid "Terminar turno (Y)"
 msgstr "End turn (Y)"
 
-#: scripts/ui/screens/combat_screen.gd:475
+#: scripts/ui/screens/combat_screen.gd:477
 msgid "↶ Deshacer (Z)"
 msgstr "↶ Undo (Z)"
 
-#: scripts/ui/screens/combat_screen.gd:481
+#: scripts/ui/screens/combat_screen.gd:483
 msgid "[b][color=#f0cf7a]Deshacer[/color][/b]\nModo fácil: devuelve la última carta jugada a tu mano, como si no la hubieras jugado.\nNo se puede si murió algún enemigo."
 msgstr "[b][color=#f0cf7a]Undo[/color][/b]\nEasy mode: returns the last card you played to your hand, as if you'd never played it.\nNot possible if an enemy died."
 
-#: scripts/ui/screens/combat_screen.gd:876
+#: scripts/ui/screens/combat_screen.gd:878
 msgid "El jefe"
 msgstr "The boss"
 
-#: scripts/ui/screens/combat_screen.gd:880
+#: scripts/ui/screens/combat_screen.gd:882
 msgid "%s · ¡Fase 2!"
 msgstr "%s · Phase 2!"
 
-#: scripts/ui/screens/combat_screen.gd:908
-#: scripts/ui/screens/combat_screen.gd:929
+#: scripts/ui/screens/combat_screen.gd:910
+#: scripts/ui/screens/combat_screen.gd:931
 msgid "Bloqueado"
 msgstr "Blocked"
 
-#: scripts/ui/screens/combat_screen.gd:955
+#: scripts/ui/screens/combat_screen.gd:957
 msgid "+%d PV máx."
 msgstr "+%d Max HP"
 
-#: scripts/ui/screens/combat_screen.gd:981
+#: scripts/ui/screens/combat_screen.gd:993
 msgid "Se baraja tu descarte…"
 msgstr "Shuffling your discard pile…"
 
-#: scripts/ui/screens/combat_screen.gd:985
+#: scripts/ui/screens/combat_screen.gd:997
 msgid "Osty ataca"
 msgstr "Osty attacks"
 
-#: scripts/ui/screens/combat_screen.gd:1002
+#: scripts/ui/screens/combat_screen.gd:1017
 msgid "REPETIR ×2"
 msgstr "REPEAT ×2"
 
-#: scripts/ui/screens/combat_screen.gd:1005
+#: scripts/ui/screens/combat_screen.gd:1023
 msgid "Osty está caído: volverá solo al inicio de tu próximo turno."
 msgstr "Osty is down: it will come back on its own at the start of your next turn."
 
-#: scripts/ui/screens/combat_screen.gd:1008
+#: scripts/ui/screens/combat_screen.gd:1023
+msgid "Osty está caído: volverá solo en %d turnos."
+msgstr "Osty has fallen: it will return on its own in %d turns."
+
+#: scripts/ui/screens/combat_screen.gd:1026
 msgid "Osty regresa"
 msgstr "Osty returns"
 
-#: scripts/ui/screens/combat_screen.gd:1011
+#: scripts/ui/screens/combat_screen.gd:1029
 msgid "Tu mano está llena."
 msgstr "Your hand is full."
 
-#: scripts/ui/screens/combat_screen.gd:1183
+#: scripts/ui/screens/combat_screen.gd:1201
 msgid "[color=#8bf0a4]todo bloqueado[/color]"
 msgstr "[color=#8bf0a4]all blocked[/color]"
 
-#: scripts/ui/screens/combat_screen.gd:1183
+#: scripts/ui/screens/combat_screen.gd:1201
 msgid "[color=#ff7b85]−%d PV[/color]"
 msgstr "[color=#ff7b85]−%d HP[/color]"
 
-#: scripts/ui/screens/combat_screen.gd:1199
+#: scripts/ui/screens/combat_screen.gd:1217
 msgid "GOLPE MORTAL · Pluma"
 msgstr "LETHAL HIT · Feather"
 
-#: scripts/ui/screens/combat_screen.gd:1211
+#: scripts/ui/screens/combat_screen.gd:1229
 msgid "[b][color=#ff8a94]Muerte segura[/color][/b]\nLos enemigos atacarán por [b]%d[/b]; tu Bloqueo (%d) y Osty (%d) no bastan y perderías [b]%d PV[/b] de los [b]%d[/b] que te quedan."
 msgstr "[b][color=#ff8a94]Certain death[/color][/b]\nEnemies will attack for [b]%d[/b]; your Block (%d) and Osty (%d) aren't enough and you'd lose [b]%d HP[/b] of the [b]%d[/b] you have left."
 
-#: scripts/ui/screens/combat_screen.gd:1213
+#: scripts/ui/screens/combat_screen.gd:1231
 msgid "[b][color=#ff8a94]Muerte segura[/color][/b]\nLos enemigos atacarán por [b]%d[/b]; tu Bloqueo (%d) no basta y perderías [b]%d PV[/b] de los [b]%d[/b] que te quedan."
 msgstr "[b][color=#ff8a94]Certain death[/color][/b]\nEnemies will attack for [b]%d[/b]; your Block (%d) isn't enough and you'd lose [b]%d HP[/b] of the [b]%d[/b] you have left."
 
-#: scripts/ui/screens/combat_screen.gd:1215
+#: scripts/ui/screens/combat_screen.gd:1233
 msgid "[color=#f0cf7a]Tu %s te levantaría una vez con el 30 %% de tus PV.[/color]"
 msgstr "[color=#f0cf7a]Your %s would revive you once with 30%% of your HP.[/color]"
 
-#: scripts/ui/screens/combat_screen.gd:1216
+#: scripts/ui/screens/combat_screen.gd:1234
 msgid "Bloquea, cúrate, debilita o remata al atacante antes de terminar el turno."
 msgstr "Block, heal, weaken or finish off the attacker before ending your turn."
 
-#: scripts/ui/screens/combat_screen.gd:1224
+#: scripts/ui/screens/combat_screen.gd:1242
 msgid "[b][color=#f0cf7a]Daño entrante[/color][/b]\nSi terminas el turno ahora, los enemigos atacarán por [b]%d[/b] en total."
 msgstr "[b][color=#f0cf7a]Incoming damage[/color][/b]\nIf you end your turn now, enemies will attack for [b]%d[/b] in total."
 
-#: scripts/ui/screens/combat_screen.gd:1226
+#: scripts/ui/screens/combat_screen.gd:1244
 msgid "Tu Bloqueo absorbe hasta [b]%d[/b]."
 msgstr "Your Block absorbs up to [b]%d[/b]."
 
-#: scripts/ui/screens/combat_screen.gd:1228
+#: scripts/ui/screens/combat_screen.gd:1246
 msgid "Osty absorbe [b]%d[/b]."
 msgstr "Osty absorbs [b]%d[/b]."
 
-#: scripts/ui/screens/combat_screen.gd:1229
+#: scripts/ui/screens/combat_screen.gd:1247
 msgid "Perderías [b]%d PV[/b]."
 msgstr "You'd lose [b]%d HP[/b]."
 
-#: scripts/ui/screens/combat_screen.gd:1240
+#: scripts/ui/screens/combat_screen.gd:1258
 msgid "Poder %d"
 msgstr "Power %d"
 
-#: scripts/ui/screens/combat_screen.gd:1240
+#: scripts/ui/screens/combat_screen.gd:1261
 msgid "Caído · vuelve en tu turno"
 msgstr "Down · returns on your turn"
 
-#: scripts/ui/screens/combat_screen.gd:1240
-msgid "Caído"
-msgstr "Fallen"
+#: scripts/ui/screens/combat_screen.gd:1261
+msgid "Caído · vuelve en %d turnos"
+msgstr "Fallen · returns in %d turns"
 
-#: scripts/ui/screens/combat_screen.gd:1391
+#: scripts/ui/screens/combat_screen.gd:1413
 msgid "Turno enemigo…"
 msgstr "Enemy turn…"
 
-#: scripts/ui/screens/combat_screen.gd:1391
+#: scripts/ui/screens/combat_screen.gd:1413
 msgid "Terminar turno  %d"
 msgstr "End turn  %d"
 
-#: scripts/ui/screens/combat_screen.gd:1423
+#: scripts/ui/screens/combat_screen.gd:1445
 msgid "Elige enemigo: Stick / D-Pad y A / Enter (B / Esc cancela)"
 msgstr "Choose an enemy: Stick / D-Pad and A / Enter (B / Esc cancels)"
 
-#: scripts/ui/screens/combat_screen.gd:1423
+#: scripts/ui/screens/combat_screen.gd:1445
 msgid "Elige enemigo para la poción (B / Esc cancela)"
 msgstr "Choose an enemy for the potion (B / Esc cancels)"
 
-#: scripts/ui/screens/combat_screen.gd:1425
+#: scripts/ui/screens/combat_screen.gd:1447
 msgid "Pulsa A (o Enter) para jugar · Y: Terminar turno · LB/RB: Cartas"
 msgstr "Press A (or Enter) to play · Y: End turn · LB/RB: Cards"
 
-#: scripts/ui/screens/combat_screen.gd:1425
+#: scripts/ui/screens/combat_screen.gd:1447
 msgid "Y: Terminar turno · LB/RB: Cartas"
 msgstr "Y: End turn · LB/RB: Cards"
 
-#: scripts/ui/screens/combat_screen.gd:1427
+#: scripts/ui/screens/combat_screen.gd:1449
 msgid "Elige carta con Stick / D-Pad / LB / RB · A: Seleccionar · Y: Terminar turno · R3: Inspeccionar"
 msgstr "Pick a card with Stick / D-Pad / LB / RB · A: Select · Y: End turn · R3: Inspect"
 
-#: scripts/ui/screens/combat_screen.gd:1903
+#: scripts/ui/screens/combat_screen.gd:1950
 msgid "Objetivo: %s"
 msgstr "Target: %s"
 
-#: scripts/ui/screens/combat_screen.gd:1944
+#: scripts/ui/screens/combat_screen.gd:1991
 msgid "No tienes pociones disponibles."
 msgstr "You have no potions available."
 
-#: scripts/ui/screens/combat_screen.gd:1993
+#: scripts/ui/screens/combat_screen.gd:2040
 msgid "Ya no se puede deshacer esa jugada."
 msgstr "That play can no longer be undone."
 
-#: scripts/ui/screens/combat_screen.gd:2007
+#: scripts/ui/screens/combat_screen.gd:2054
 msgid "Jugada deshecha."
 msgstr "Play undone."
 
-#: scripts/ui/screens/combat_screen.gd:2173
+#: scripts/ui/screens/combat_screen.gd:2220
 msgid "Descarta %d carta"
 msgid_plural "Descarta %d cartas"
 msgstr[0] "Discard %d card"
 msgstr[1] "Discard %d cards"
 
-#: scripts/ui/screens/combat_screen.gd:2173
+#: scripts/ui/screens/combat_screen.gd:2220
 msgid "Agota %d carta"
 msgid_plural "Agota %d cartas"
 msgstr[0] "Exhaust %d card"
 msgstr[1] "Exhaust %d cards"
 
-#: scripts/ui/screens/combat_screen.gd:2174
+#: scripts/ui/screens/combat_screen.gd:2221
 msgid "Las cartas agotadas salen del combate."
 msgstr "Exhausted cards are removed for the rest of combat."
 
-#: scripts/ui/screens/combat_screen.gd:2174
+#: scripts/ui/screens/combat_screen.gd:2221
 msgid "Elige de tu mano."
 msgstr "Choose from your hand."
 
-#: scripts/ui/screens/combat_screen.gd:2195
+#: scripts/ui/screens/combat_screen.gd:2242
 msgid "Turno enemigo"
 msgstr "Enemy turn"
 
-#: scripts/ui/screens/combat_screen.gd:2230
+#: scripts/ui/screens/combat_screen.gd:2277
 msgid "Turno %d"
 msgstr "Turn %d"
 
-#: scripts/ui/screens/combat_screen.gd:2242
+#: scripts/ui/screens/combat_screen.gd:2289
 #: scripts/ui/screens/reward_screen.gd:21
 msgid "¡Victoria!"
 msgstr "Victory!"
@@ -1284,7 +1292,7 @@ msgstr "[i](Easy mode)[/i]"
 #: scripts/ui/screens/end_screen.gd:49
 #: scripts/ui/screens/history_screen.gd:226
 #: scripts/ui/screens/map_screen.gd:112
-#: scripts/ui/screens/select_screen.gd:289
+#: scripts/ui/screens/select_screen.gd:294
 msgid "Pesadilla %d"
 msgstr "Nightmare %d"
 
@@ -1806,66 +1814,66 @@ msgstr "Choose a boss relic first."
 msgid "Comenzar"
 msgstr "Begin"
 
-#: scripts/ui/screens/select_screen.gd:233
+#: scripts/ui/screens/select_screen.gd:238
 msgid "%d PV"
 msgstr "%d HP"
 
-#: scripts/ui/screens/select_screen.gd:252
+#: scripts/ui/screens/select_screen.gd:257
 msgid "Próximamente"
 msgstr "Coming soon"
 
-#: scripts/ui/screens/select_screen.gd:257
+#: scripts/ui/screens/select_screen.gd:262
 msgid "Esta musa aún no está disponible."
 msgstr "This muse isn't available yet."
 
-#: scripts/ui/screens/select_screen.gd:289
+#: scripts/ui/screens/select_screen.gd:294
 msgid "Pesadilla: apagada"
 msgstr "Nightmare: off"
 
-#: scripts/ui/screens/select_screen.gd:302
+#: scripts/ui/screens/select_screen.gd:307
 msgid "Nv.%d"
 msgstr "Lv.%d"
 
-#: scripts/ui/screens/select_screen.gd:302
+#: scripts/ui/screens/select_screen.gd:307
 msgid "(y los niveles anteriores)"
 msgstr "(and all lower levels)"
 
-#: scripts/ui/screens/select_screen.gd:302
+#: scripts/ui/screens/select_screen.gd:307
 msgid "Nivel disponible para %s: hasta %d."
 msgstr "Levels available for %s: up to %d."
 
-#: scripts/ui/screens/select_screen.gd:308
+#: scripts/ui/screens/select_screen.gd:313
 msgid "Termina el juego con %s para desbloquear su Pesadilla"
 msgstr "Beat the game with %s to unlock her Nightmare"
 
-#: scripts/ui/screens/select_screen.gd:323
-#: scripts/ui/screens/select_screen.gd:331
+#: scripts/ui/screens/select_screen.gd:328
+#: scripts/ui/screens/select_screen.gd:336
 msgid "Modo fácil"
 msgstr "Easy mode"
 
-#: scripts/ui/screens/select_screen.gd:331
+#: scripts/ui/screens/select_screen.gd:336
 msgid "Más vida, enemigos más débiles y puedes deshacer la última carta jugada. No se combina con la Pesadilla."
 msgstr "More health, weaker enemies and you can undo the last card played. Can't be combined with Nightmare."
 
-#: scripts/ui/screens/select_screen.gd:339
 #: scripts/ui/screens/select_screen.gd:344
+#: scripts/ui/screens/select_screen.gd:349
 msgid "Semilla"
 msgstr "Seed"
 
-#: scripts/ui/screens/select_screen.gd:339
+#: scripts/ui/screens/select_screen.gd:344
 msgid "Escribe un número o una palabra para repetir los mismos mapas (por ejemplo, la semilla de una partida de un amigo). Déjalo vacío para una partida aleatoria."
 msgstr "Type a number or a word to replay the same maps (for example, the seed from a friend's run). Leave it empty for a random run."
 
-#: scripts/ui/screens/select_screen.gd:339
-#: scripts/ui/screens/select_screen.gd:376
+#: scripts/ui/screens/select_screen.gd:344
+#: scripts/ui/screens/select_screen.gd:381
 msgid "aleatoria"
 msgstr "random"
 
-#: scripts/ui/screens/select_screen.gd:344
+#: scripts/ui/screens/select_screen.gd:349
 msgid "La misma semilla genera los mismos mapas en los tres actos."
 msgstr "The same seed generates the same maps in all three acts."
 
-#: scripts/ui/screens/select_screen.gd:379
+#: scripts/ui/screens/select_screen.gd:384
 msgid "Semilla: %s"
 msgstr "Seed: %s"
 
@@ -1950,6 +1958,18 @@ msgid "¿Salir del juego?"
 msgstr "Quit the game?"
 
 # ---- ya no están en el código (se conservan por si vuelven) ----
+
+#~ msgid "• Cuando un ataque atraviesa tu Bloqueo, [b]Osty[/b] recibe el golpe antes que tus PV.\n• Al final de tu turno, Osty ataca automáticamente al enemigo frontal con su [b]Poder[/b].\n• La [b]primera vez[/b] que Osty cae en cada combate vuelve solo con 1 PV al empezar tu siguiente turno. Si vuelve a caer, solo una carta de resurrección lo levanta (las curas normales no lo reviven)."
+#~ msgstr "• When an attack gets past your Block, [b]Osty[/b] takes the hit before your HP.\n• At the end of your turn, Osty automatically attacks the front enemy using its [b]Power[/b].\n• The [b]first time[/b] Osty falls each combat, it returns on its own with 1 HP at the start of your next turn. If it falls again, only a revive card can bring it back (normal heals do not revive it)."
+
+#~ msgid "Resurrección automática disponible (1 por combate)."
+#~ msgstr "Auto-revive ready (once per combat)."
+
+#~ msgid "Ya usó su resurrección automática en este combate."
+#~ msgstr "Auto-revive already used this combat."
+
+#~ msgid "Caído"
+#~ msgstr "Fallen"
 
 #~ msgid "• Cuando un ataque atraviesa tu Bloqueo, [b]Osty[/b] recibe el golpe antes que tus PV.\n• Al final de tu turno, Osty ataca automáticamente al enemigo frontal con su [b]Poder[/b].\n• Si Osty cae, vuelve solo con 1 PV al empezar tu siguiente turno (las curas normales no lo reviven)."
 #~ msgstr "• When an attack gets past your Block, [b]Osty[/b] takes the hit before your HP.\n• At the end of your turn, Osty automatically attacks the front enemy using its [b]Power[/b].\n• If Osty falls, it returns on its own with 1 HP at the start of your next turn (normal heals do not revive it)."

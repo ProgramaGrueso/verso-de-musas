@@ -475,11 +475,13 @@ static func start_turn(C) -> void:
 			C.energy += orb_passive(C, o)
 			_fx(C, "orbTick")
 	if C.osty != null and C.turn > 1:
-		var max_rev: int = 9999 if not DB.extra else int(DB.bal.get("osty_revives", 1))
-		if C.osty.hp <= 0 and int(C.get("ostyRevives", 0)) < max_rev:
-			C["ostyRevives"] = int(C.get("ostyRevives", 0)) + 1
-			C.osty.hp = 1   # segunda vida limitada por combate (equilibrio de la Oleada 2)
-			_fx(C, "ostyRevive")
+		if C.osty.hp <= 0:
+			var cd: int = 1 if not DB.extra else int(DB.bal.get("osty_revive_cd", 2))
+			C["ostyDownTurns"] = int(C.get("ostyDownTurns", 0)) + 1
+			if int(C["ostyDownTurns"]) >= cd:
+				C["ostyDownTurns"] = 0
+				C.osty.hp = 1
+				_fx(C, "ostyRevive")
 		elif C.osty.hp > 0:
 			osty_heal(C, 1)   # se cura 1 PV por turno
 	if S.get("ostyRegen", 0) and C.osty != null and C.osty.hp > 0:
@@ -515,7 +517,13 @@ static func _player_down(C) -> void:
 	G.hp = 0
 	C.over = "lose"
 
-# Un Osty caído solo se cura si la carta lo revive explícitamente; si no, vuelve solo al inicio del turno.
+## Turnos restantes para que un Osty caído vuelva solo con 1 PV (1 = al inicio del próximo turno).
+static func osty_revive_left(C) -> int:
+	var cd: int = 1 if not DB.extra else int(DB.bal.get("osty_revive_cd", 2))
+	return maxi(1, cd - int(C.get("ostyDownTurns", 0)))
+
+
+# Un Osty caído solo se cura si la carta lo revive explícitamente; si no, vuelve solo tras osty_revive_cd turnos.
 static func osty_heal(C, n: int, revive: bool = false) -> void:
 	var o = C.osty
 	if o == null:
@@ -524,6 +532,8 @@ static func osty_heal(C, n: int, revive: bool = false) -> void:
 		_fx(C, "ostyDown")
 		return
 	var before: int = o.hp
+	if before <= 0 and revive:
+		C["ostyDownTurns"] = 0
 	o.hp = mini(o.max, maxi(o.hp, 0) + n)
 	_fx(C, "ostyHeal", {"n": o.hp - before})
 
@@ -537,6 +547,8 @@ static func deal_to_player(C, amt: int, src, no_thorns: bool = false) -> int:
 		osty_abs = mini(C.osty.hp, amt)
 		C.osty.hp -= osty_abs
 		amt -= osty_abs
+		if C.osty.hp <= 0:
+			C["ostyDownTurns"] = 0
 		_fx(C, "ostyHit", {"amt": osty_abs, "dead": C.osty.hp <= 0})
 	if amt > 0:
 		C.G.hp -= amt

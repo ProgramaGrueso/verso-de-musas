@@ -158,7 +158,7 @@ for _ch, _tx in NM_STEPS:
 NM_TEXTS = [""] + [t for _, t in NM_STEPS]
 
 BALANCE = {
-    "osty_revives": 1,   # Osty tiene una sola segunda vida por combate (antes revivía cada turno)
+    "osty_revive_cd": 2,   # Osty revive con 1 PV tras 2 turnos caído (en vez de cada turno)
     "enemies": {
         # Acto I: el Cangrejo Rey mata el 29% de las veces; se suaviza para que Irene/Zafiro pasen.
         "crabking": {"hp": [142, 146], "moves": {

@@ -1,5 +1,5 @@
 {
- "osty_revives": 1,
+ "osty_revive_cd": 2,
  "enemies": {
   "crabking": {
    "hp": [

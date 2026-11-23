@@ -401,9 +401,11 @@ func _build_player() -> void:
 	UIK.tip(osty_img, func():
 		if not C.has("osty") or C.osty == null:
 			return ""
-		var max_rev: int = 9999 if not DB.extra else int(DB.bal.get("osty_revives", 1))
-		var rev_left: bool = int(C.get("ostyRevives", 0)) < max_rev
-		var rev_note: String = tr("Resurrección automática disponible (1 por combate).") if (max_rev == 1 and rev_left) else (tr("Ya usó su resurrección automática en este combate.") if max_rev == 1 else "")
+		var cd: int = 1 if not DB.extra else int(DB.bal.get("osty_revive_cd", 2))
+		var rev_note: String = tr("Si cae, vuelve solo con 1 PV tras %d turnos.") % cd if cd > 1 else ""
+		if C.osty.hp <= 0 and cd > 1:
+			var left := Eng.osty_revive_left(C)
+			rev_note = tr("Vuelve en tu próximo turno.") if left == 1 else tr("Vuelve en %d turnos.") % left
 		var base := tr("[b][color=#f0cf7a]Osty[/color][/b]\n%s\nPV %d/%d · Poder %d") % [DB.glos["Osty"], C.osty.hp, C.osty.max, C.osty.pow]
 		return base + ("\n[color=#caa5ff]%s[/color]" % rev_note if rev_note != "" else ""))
 	# orbes (Selene)
@@ -964,6 +966,16 @@ func _fx(type: String, d: Dictionary) -> void:
 			if d.k == "poison" and d.n > 0:
 				_burst(pos, Color("#9be35a"), 16, true)
 				_play_sfx("poisonApply")
+			elif d.k == "heat" and d.n < 0 and is_p:
+				# Aurora: firma visual y sonora al consumir Calor en un remate
+				_ring(_player_center(), Color("#ffae42"), 28.0, 145.0, 0.38, 6.0)
+				_burst(_player_center(), Color("#ffd36a"), 20, true)
+				_play_sfx("heavy", 0.65)
+			elif d.k == "glow" and d.n > 0 and not is_p:
+				# Aurora: destello solar al aplicar Resplandor
+				_ring(pos, Color("#ffe38a"), 18.0, 92.0, 0.34, 4.0)
+				_burst(pos, Color("#ffe38a"), 14, true)
+				_play_sfx("debuff")
 			else:
 				_burst(pos, Color("#ffe08a") if good else Color("#b07cff"), 14, true)
 				_play_sfx("buff" if Eng.st_neg(d.k, d.n) == is_p else "debuff")
@@ -993,16 +1005,22 @@ func _fx(type: String, d: Dictionary) -> void:
 		"orbEvoke":
 			_play_sfx("orbEvoke")
 			var pe := _orb_pos(0)
-			_ring(pe, Color("#e8f6ff"), 14.0, 90.0, 0.4, 6.0)
-			_burst(pe, Color("#cfe9ff"), 18)
+			var ocol := Color(ORB_COL.get(d.o.t, "#9fd8ff")).lightened(0.35) if d.has("o") and d.o is Dictionary else Color("#cfe9ff")
+			_ring(pe, Color("#e8f6ff"), 14.0, 96.0, 0.4, 6.0)
+			_ring(pe, ocol, 24.0, 125.0, 0.45, 4.0)
+			_burst(pe, ocol, 20)
 			_update_orbs()
 		"orbTick":
 			_update_orbs()
 		"replay":
+			# Irene: firma visual y sonora al repetir Engranaje con Cuerda / Mecanismo Maestro
 			_popup(_player_center() + Vector2(0, -50), tr("REPETIR ×2"), "txt")
-			_play_sfx("buff")
+			_ring(_player_center(), Color("#ffd466"), 24.0, 124.0, 0.36, 5.0)
+			_burst(_player_center(), Color("#ffcf5a"), 16, true)
+			_play_sfx("relic", 0.75)
 		"ostyDown":
-			Main.I.toast(tr("Osty está caído: volverá solo al inicio de tu próximo turno."))
+			var left := Eng.osty_revive_left(C)
+			Main.I.toast(tr("Osty está caído: volverá solo al inicio de tu próximo turno.") if left == 1 else tr("Osty está caído: volverá solo en %d turnos.") % left)
 			_play_sfx("error")
 		"ostyRevive":
 			_popup(osty_box.global_position + Vector2(45, 40), tr("Osty regresa"), "heal")
@@ -1235,9 +1253,12 @@ func _update_osty() -> void:
 		return
 	var o: Dictionary = C.osty
 	osty_hp.set_values(o.hp, o.max)
-	var max_rev: int = 9999 if not DB.extra else int(DB.bal.get("osty_revives", 1))
-	var can_rev: bool = int(C.get("ostyRevives", 0)) < max_rev
-	var pow_txt: String = (tr("Poder %d") % o.pow) if o.hp > 0 else (tr("Caído · vuelve en tu turno") if can_rev else tr("Caído"))
+	var pow_txt: String
+	if o.hp > 0:
+		pow_txt = tr("Poder %d") % o.pow
+	else:
+		var left := Eng.osty_revive_left(C)
+		pow_txt = tr("Caído · vuelve en tu turno") if left == 1 else tr("Caído · vuelve en %d turnos") % left
 	if osty_pow.text != pow_txt:
 		osty_pow.text = pow_txt
 		UIK.fit_label(osty_pow, 11)
@@ -1285,6 +1306,7 @@ func _update_orbs() -> void:
 			vl.text = str(val)
 		if style_changed or val_changed:
 			p.set_meta("slot", {"t": t, "v": val, "empty": not has, "first": i == 0})
+	_update_orb_preview()
 
 
 ## Un hueco de orbe (panel vacío listo para repintarse).
@@ -1602,7 +1624,32 @@ func _on_card_hover(v: CardView, on: bool) -> void:
 		_play_sfx("select_soft", 0.5)
 	elif hover_uid == uid:
 		hover_uid = -1
+	_update_orb_preview()
 	_layout_hand(true)
+
+
+## Selene: al pasar el ratón o seleccionar una carta que evoca (o canaliza con huecos llenos), resalta el orbe frontal.
+func _update_orb_preview() -> void:
+	if C.is_empty() or orb_bar == null or not orb_bar.visible or orb_bar.get_child_count() == 0:
+		return
+	var p0: Panel = orb_bar.get_child(0) as Panel
+	if p0 == null:
+		return
+	var hl := false
+	if C.orbs.size() > 0:
+		var uid := hover_uid if hover_uid >= 0 else sel_uid
+		if uid >= 0:
+			for inst in C.hand:
+				if inst.uid == uid:
+					var d := Eng.card_def(inst)
+					var f: Dictionary = d.fx
+					var evokes: bool = bool(f.get("evoke", 0)) or bool(f.get("evokeX", false)) or bool(f.get("evokeAll", false))
+					var overflows: bool = f.has("ch") and C.orbs.size() >= C.orbMax
+					hl = evokes or overflows
+					break
+	p0.pivot_offset = p0.size / 2.0
+	p0.scale = Vector2(1.2, 1.2) if hl else Vector2.ONE
+	p0.modulate = Color(1.4, 1.5, 1.75) if hl else Color.WHITE
 
 
 # ============================== entrada ==============================

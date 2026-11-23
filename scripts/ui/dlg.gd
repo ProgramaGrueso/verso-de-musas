@@ -1147,7 +1147,7 @@ static func tutorial(id: String) -> void:
 				["tex", "res://assets/enemies/osty.webp", Loc.t("2. Osty cubre\nel daño restante")],
 				["intent", "attack", Loc.t("3. Fin de turno:\nataca con su Poder")],
 			]
-			body = Loc.t("• Cuando un ataque atraviesa tu Bloqueo, [b]Osty[/b] recibe el golpe antes que tus PV.\n• Al final de tu turno, Osty ataca automáticamente al enemigo frontal con su [b]Poder[/b].\n• La [b]primera vez[/b] que Osty cae en cada combate vuelve solo con 1 PV al empezar tu siguiente turno. Si vuelve a caer, solo una carta de resurrección lo levanta (las curas normales no lo reviven).")
+			body = Loc.t("• Cuando un ataque atraviesa tu Bloqueo, [b]Osty[/b] recibe el golpe antes que tus PV.\n• Al final de tu turno, Osty ataca automáticamente al enemigo frontal con su [b]Poder[/b].\n• Si Osty cae, vuelve solo con 1 PV tras [b]2 turnos[/b] (o al instante con una carta de resurrección; las curas normales no lo reviven).")
 		"calor":
 			title = Loc.t("Mecánica de Aurora: Calor y Resplandor")
 			sub = Loc.t("Combina Danzas para acumular Calor y ciega a los enemigos con Resplandor.")
