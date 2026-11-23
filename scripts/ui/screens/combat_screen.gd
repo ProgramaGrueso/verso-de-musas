@@ -398,7 +398,14 @@ func _build_player() -> void:
 	osty_pow.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	UIK.outlined(osty_pow, 4)
 	osty_box.add_child(osty_pow)
-	UIK.tip(osty_img, func(): return tr("[b][color=#f0cf7a]Osty[/color][/b]\n%s\nPV %d/%d · Poder %d") % [DB.glos["Osty"], C.osty.hp, C.osty.max, C.osty.pow] if C.has("osty") and C.osty != null else "")
+	UIK.tip(osty_img, func():
+		if not C.has("osty") or C.osty == null:
+			return ""
+		var max_rev: int = 9999 if not DB.extra else int(DB.bal.get("osty_revives", 1))
+		var rev_left: bool = int(C.get("ostyRevives", 0)) < max_rev
+		var rev_note: String = tr("Resurrección automática disponible (1 por combate).") if (max_rev == 1 and rev_left) else (tr("Ya usó su resurrección automática en este combate.") if max_rev == 1 else "")
+		var base := tr("[b][color=#f0cf7a]Osty[/color][/b]\n%s\nPV %d/%d · Poder %d") % [DB.glos["Osty"], C.osty.hp, C.osty.max, C.osty.pow]
+		return base + ("\n[color=#caa5ff]%s[/color]" % rev_note if rev_note != "" else ""))
 	# orbes (Selene)
 	orb_bar = HBoxContainer.new()
 	orb_bar.position = Vector2(70, 46)
@@ -1228,7 +1235,9 @@ func _update_osty() -> void:
 		return
 	var o: Dictionary = C.osty
 	osty_hp.set_values(o.hp, o.max)
-	var pow_txt: String = (tr("Poder %d") % o.pow) if o.hp > 0 else tr("Caído · vuelve en tu turno")
+	var max_rev: int = 9999 if not DB.extra else int(DB.bal.get("osty_revives", 1))
+	var can_rev: bool = int(C.get("ostyRevives", 0)) < max_rev
+	var pow_txt: String = (tr("Poder %d") % o.pow) if o.hp > 0 else (tr("Caído · vuelve en tu turno") if can_rev else tr("Caído"))
 	if osty_pow.text != pow_txt:
 		osty_pow.text = pow_txt
 		UIK.fit_label(osty_pow, 11)
