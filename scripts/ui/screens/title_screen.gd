@@ -2,7 +2,7 @@ class_name TitleScreen
 extends Control
 ## Menú principal.
 
-const COL_W := 500.0   # ancho de la columna del menú (logo, subtítulo y botones comparten eje)
+const COL_W := 360.0   # columna estilizada: deja respirar el arte de la musa
 const FIT_MARGIN := 6.0  # aire mínimo arriba y abajo de la columna cuando no cabe holgada
 
 static var last_char := ""
@@ -39,74 +39,82 @@ func _ready() -> void:
 	add_child(sh2)
 	add_child(UIK.embers(glow))
 	var save := Meta.has_save()
-	# columna del menú: limpia y con aire (solo los modos de juego principales + Salir; el resto en la tuerca)
+	# columna del menú: minimalista, tipografía limpia y acento lateral fino para que respire el arte
 	var col := VBoxContainer.new()
 	col.name = "Menu"
-	col.position = Vector2(70, 0)
+	col.position = Vector2(72, 0)
 	col.size = Vector2(COL_W, 720)
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.add_theme_constant_override("separation", 14)
+	col.add_theme_constant_override("separation", 12)
 	add_child(col)
-	var logo_fs := 82 if save else 88
+	var logo_fs := 76 if save else 82
 	var logo := UIK.label("VERSO\nDE MUSAS", logo_fs, UIK.GOLD, "title")   # noloc: marca (logo), igual en todos los idiomas
 	logo.add_theme_constant_override("line_spacing", -14)
-	logo.add_theme_color_override("font_shadow_color", Color(glow, 0.8))
+	logo.add_theme_color_override("font_shadow_color", Color(glow, 0.7))
 	logo.add_theme_constant_override("shadow_offset_x", 0)
-	logo.add_theme_constant_override("shadow_offset_y", 5)
-	UIK.outlined(logo, 8, Color(0.1, 0.05, 0.0))
+	logo.add_theme_constant_override("shadow_offset_y", 4)
+	UIK.outlined(logo, 7, Color(0.08, 0.04, 0.02))
 	logo.set_meta("logo", true)
 	col.add_child(logo)
-	var sub := UIK.label(tr("MUSAS MÁGICAS DEL VERSO"), 19, Color.WHITE, "bold")
-	UIK.outlined(sub, 5)
+	var sub := UIK.label(tr("MUSAS MÁGICAS DEL VERSO"), 15, Color("#e8dff5", 0.88), "bold")
+	UIK.outlined(sub, 4)
 	col.add_child(sub)
+	# filete fino dorado que separa el título del menú
+	var sep := TextureRect.new()
+	sep.texture = UIK.grad_tex([[0.0, Color(UIK.GOLD, 0.85)], [0.7, Color(UIK.GOLD, 0.25)], [1.0, Color(UIK.GOLD, 0.0)]], true)
+	sep.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	sep.stretch_mode = TextureRect.STRETCH_SCALE
+	sep.custom_minimum_size = Vector2(220, 2)
+	sep.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	sep.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	col.add_child(sep)
 	var menu := VBoxContainer.new()
-	menu.add_theme_constant_override("separation", 10)
+	menu.add_theme_constant_override("separation", 6)
 	menu.custom_minimum_size = Vector2(COL_W, 0)
 	col.add_child(menu)
 	var main_btns := []
-	var add := func(t: String, kind: String, fn: Callable) -> Button:
-		var b := UIK.button(t, kind, 22)
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	var add := func(t: String, tier: String, fn: Callable) -> Button:
+		var b := _title_btn(t, tier, glow)
 		b.pressed.connect(fn)
 		menu.add_child(b)
 		main_btns.append(b)
 		return b
 	var first: Button = null
 	if save:
-		first = add.call(tr("Continuar"), "big green", func():
+		first = add.call(tr("Continuar"), "primary_green", func():
 			var g = Meta.load_run()
 			if g != null:
 				Meta.run = g
 				Nav.map()
 			else:
 				Main.I.toast(tr("No se pudo cargar la partida.")))
-	var nueva: Button = add.call(tr("Nueva partida"), "" if save else "big", func(): Nav.select())
+	var nueva: Button = add.call(tr("Nueva partida"), "normal" if save else "primary", func(): Nav.select())
 	if first == null:
 		first = nueva
 	var dkey := Daily.key_today()
 	var dres := Meta.daily_result(dkey)
 	var stk := Meta.daily_streak()
-	add.call(tr("Reto diario") + ("  ✔" if dres.get("win", false) else "") + (("  · " + tr("racha %d") % stk.cur) if stk.cur > 1 else ""), "", func(): Nav.daily())
-	add.call(tr("Salir"), "", func(): get_tree().quit())
+	add.call(tr("Reto diario") + ("  ✔" if dres.get("win", false) else "") + (("  · " + tr("racha %d") % stk.cur) if stk.cur > 1 else ""), "normal", func(): Nav.daily())
+	add.call(tr("Salir"), "subtle", func(): get_tree().quit())
 	# botón discreto de tuerca en la esquina superior derecha (Opciones, Cómo jugar, Logros, Historial, Galería)
 	var gear := Button.new()
 	gear.name = "ExtrasBtn"
-	gear.custom_minimum_size = Vector2(58, 58)
-	gear.size = Vector2(58, 58)
-	gear.position = Vector2(1280 - 58 - 22, 20)
-	gear.pivot_offset = Vector2(29, 29)
+	gear.custom_minimum_size = Vector2(48, 48)
+	gear.size = Vector2(48, 48)
+	gear.position = Vector2(1280 - 48 - 22, 20)
+	gear.pivot_offset = Vector2(24, 24)
 	gear.focus_mode = Control.FOCUS_ALL
-	var gn := UIK.stylebox(Color("#120d1d", 0.72), Color(UIK.GOLD, 0.55), 2, 29, 6)
-	var gh := UIK.stylebox(Color("#241a38", 0.92), UIK.GOLD, 2, 29, 10)
+	var gn := UIK.stylebox(Color("#0d0916", 0.45), Color(UIK.GOLD, 0.35), 1, 24, 0)
+	var gh := UIK.stylebox(Color("#1e1630", 0.85), Color(UIK.GOLD, 0.9), 1, 24, 6)
 	for st in ["normal", "disabled"]:
 		gear.add_theme_stylebox_override(st, gn)
 	for st in ["hover", "pressed", "focus"]:
 		gear.add_theme_stylebox_override(st, gh)
-	var gic := Icons.frame("ui", "gear", 42, UIK.GOLD, true, 2)
-	gic.position = Vector2(8, 8)
+	var gic := Icons.frame("ui", "gear", 30, UIK.GOLD, true, 1)
+	gic.position = Vector2(9, 9)
 	gear.add_child(gic)
 	gear.mouse_entered.connect(func():
-		gear.create_tween().tween_property(gear, "scale", Vector2(1.1, 1.1), 0.1)
+		gear.create_tween().tween_property(gear, "scale", Vector2(1.08, 1.08), 0.1)
 		Sfx.play("select_soft", 0.4))
 	gear.mouse_exited.connect(func(): gear.create_tween().tween_property(gear, "scale", Vector2.ONE, 0.1))
 	gear.pressed.connect(func():
@@ -145,6 +153,59 @@ func _ready() -> void:
 	Sfx.music("menu", 1, ch)
 	first.grab_focus.call_deferred()
 	UIK.fade_in(self, 0.4)
+
+
+## Botón minimalista de portada: cristal oscuro sutil con filete lateral que brilla en hover/foco.
+func _title_btn(text: String, tier: String, glow: Color) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.focus_mode = Control.FOCUS_ALL
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.set_meta("uik", {"kind": tier})
+	b.set_meta("fit_min0", 0.0)
+	var is_prim := tier.begins_with("primary")
+	var is_green := tier == "primary_green"
+	var is_subtle := tier == "subtle"
+	var fs := 23 if is_prim else (18 if is_subtle else 20)
+	var accent := Color("#7ee8a8") if is_green else (glow.lightened(0.25) if is_prim else UIK.GOLD)
+	var fc := Color("#e9fff0") if is_green else (Color("#f6ecd0") if is_prim else (Color("#b8b0cc") if is_subtle else Color("#e6dff2")))
+	b.add_theme_font_override("font", UIK.font("title" if is_prim else "bold"))
+	b.add_theme_font_size_override("font_size", UIK.ts(fs))
+	b.add_theme_color_override("font_color", fc)
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_color_override("font_focus_color", Color.WHITE)
+	b.add_theme_color_override("font_pressed_color", accent)
+	b.add_theme_constant_override("outline_size", 4)
+	b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.72))
+	var mk := func(bg: Color, bar: Color, bw: int, pad_l: int) -> StyleBoxFlat:
+		var s := StyleBoxFlat.new()
+		s.bg_color = bg
+		s.border_color = bar
+		s.border_width_left = bw
+		s.border_width_right = 0; s.border_width_top = 0; s.border_width_bottom = 0
+		s.corner_radius_top_right = 6; s.corner_radius_bottom_right = 6
+		s.corner_radius_top_left = 2; s.corner_radius_bottom_left = 2
+		s.content_margin_left = pad_l
+		s.content_margin_right = 18
+		s.content_margin_top = 10 if is_prim else 8
+		s.content_margin_bottom = 10 if is_prim else 8
+		return s
+	var bg_n := Color("#12261c", 0.58) if is_green else (Color("#130e20", 0.52) if is_prim else (Color(0, 0, 0, 0.0) if is_subtle else Color("#0e0a18", 0.34)))
+	var bg_h := Color("#1b3f2b", 0.86) if is_green else Color("#1e1633", 0.82)
+	var bg_p := Color("#10291b", 0.92) if is_green else Color("#140e24", 0.92)
+	var bar_n := Color(accent, 0.85) if is_prim else (Color(accent, 0.0) if is_subtle else Color(accent, 0.32))
+	var sn: StyleBoxFlat = mk.call(bg_n, bar_n, 3 if is_prim else 2, 18)
+	var sh: StyleBoxFlat = mk.call(bg_h, accent, 4, 24)
+	var sp: StyleBoxFlat = mk.call(bg_p, accent, 4, 22)
+	b.add_theme_stylebox_override("normal", sn)
+	b.add_theme_stylebox_override("hover", sh)
+	b.add_theme_stylebox_override("focus", sh)
+	b.add_theme_stylebox_override("pressed", sp)
+	b.add_theme_stylebox_override("disabled", sn)
+	b.mouse_entered.connect(func(): Sfx.play("select_soft", 0.38))
+	b.pressed.connect(func(): Sfx.play("click"))
+	UIK._auto_fit(b)
+	return b
 
 
 ## Panel de la tuerca en portada: Opciones, Cómo jugar, Logros, Historial y Galería.
