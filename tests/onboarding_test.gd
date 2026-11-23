@@ -118,5 +118,17 @@ func _ready() -> void:
 
 	Loc.set_lang("es", Meta.settings)
 	CombatScreen.tutorial_force = false
+	# 7) Regresión: Dlg.upgrade_note nunca debe dejar rutas res:// ni etiquetas [img] en ninguna carta
+	var bad_notes := []
+	for id in DB.cards.keys():
+		var inst := {"id": id, "up": false}
+		if not Eng.can_upgrade(inst):
+			continue
+		var note := Dlg.upgrade_note(inst)
+		if note.contains("res://") or note.contains(".webp") or note.contains("[img"):
+			bad_notes.append("%s: %s" % [id, note])
+	_check(bad_notes.is_empty(), "upgrade_note: 0 rutas res:// en todas las cartas (%d fallan)" % bad_notes.size())
+	var ext_note := Dlg.upgrade_note({"id": "aurora_transcendence", "up": false})
+	_check(ext_note.contains("⚡") and not ext_note.contains("res://"), "upgrade_note(Éxtasis Solar): '%s'" % ext_note)
 	print("RESULTADO: %d ok, %d fallan" % [_ok, _fail])
 	get_tree().quit(0 if _fail == 0 else 1)

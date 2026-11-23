@@ -648,9 +648,15 @@ static func _find_cards(n: Node) -> Array:
 
 
 static func _strip(t: String) -> String:
+	var rx_e := RegEx.new()
+	rx_e.compile("\\[img[^\\]]*\\][^\\[]*ui_energy\\.webp\\[/img\\]")
+	t = rx_e.sub(t, "⚡", true)
+	var rx_img := RegEx.new()
+	rx_img.compile("\\[img[^\\]]*\\][^\\[]*\\[/img\\]")
+	t = rx_img.sub(t, "", true)
 	var rx := RegEx.new()
 	rx.compile("\\[[^\\]]*\\]")
-	return rx.sub(t, "", true)
+	return rx.sub(t, "", true).strip_edges()
 
 
 ## Qué cambia al mejorar una carta, en una línea («Coste 2 ➜ 1 · Inflige 9 de daño»).
