@@ -1,0 +1,272 @@
+[
+ {
+  "id": "zafiro_hungry_blade",
+  "name": "Hoja Sedienta",
+  "cls": "zafiro",
+  "type": "attack",
+  "rarity": "common",
+  "archivo_destino": "assets/cards/card_zafiro_hungry_blade.webp",
+  "descripcion_visual": "Heroine in frame, a greatsword biting deep into a monster while a thread of crimson light flows from the wound back into her armored chest, red cape snapping, torn battlefield at dusk. No text in the image."
+ },
+ {
+  "id": "zafiro_wall_breaker",
+  "name": "Derribo de Muralla",
+  "cls": "zafiro",
+  "type": "attack",
+  "rarity": "uncommon",
+  "archivo_destino": "assets/cards/card_zafiro_wall_breaker.webp",
+  "descripcion_visual": "Heroine in frame, bracing behind a huge tower shield and then hurling its whole weight forward in a shockwave that topples a line of soldiers, dust and flying splinters. No text in the image."
+ },
+ {
+  "id": "zafiro_crimson_roar",
+  "name": "Rugido Escarlata",
+  "cls": "zafiro",
+  "type": "skill",
+  "rarity": "uncommon",
+  "archivo_destino": "assets/cards/card_zafiro_crimson_roar.webp",
+  "descripcion_visual": "Heroine in frame, roaring with a bleeding gash on her forearm while a crimson shockwave makes a crowd of enemies shrink back, eyes blazing, ash falling. No text in the image."
+ },
+ {
+  "id": "zafiro_colossus_wrath",
+  "name": "Ira del Coloso",
+  "cls": "zafiro",
+  "type": "attack",
+  "rarity": "rare",
+  "archivo_destino": "assets/cards/card_zafiro_colossus_wrath.webp",
+  "descripcion_visual": "Heroine in frame, three huge sweeping slashes of her greatsword leaving triple red arcs that cut through an entire army, ground splitting, a giant's shadow looming behind her. No text in the image."
+ },
+ {
+  "id": "lia_sow_blades",
+  "name": "Siembra de Cuchillas",
+  "cls": "lia",
+  "type": "attack",
+  "rarity": "common",
+  "archivo_destino": "assets/cards/card_lia_sow_blades.webp",
+  "descripcion_visual": "Heroine in frame, stabbing a dagger into a guard while her other hand scatters small silver knives that sink into the dark earth like seeds, moonlit garden wall. No text in the image."
+ },
+ {
+  "id": "lia_melt_arms",
+  "name": "Fundir Armas",
+  "cls": "lia",
+  "type": "skill",
+  "rarity": "uncommon",
+  "archivo_destino": "assets/cards/card_lia_melt_arms.webp",
+  "descripcion_visual": "Heroine in frame, at a glowing forge she melts down a broken sword and a rusty axe and hammers them into a fan of fresh thin daggers, orange sparks, dark smithy. No text in the image."
+ },
+ {
+  "id": "lia_chain_edges",
+  "name": "Encadenar Filos",
+  "cls": "lia",
+  "type": "skill",
+  "rarity": "uncommon",
+  "archivo_destino": "assets/cards/card_lia_chain_edges.webp",
+  "descripcion_visual": "Heroine in frame, catching a thrown dagger mid-air and flicking it onward in one fluid motion, a chain of silver blades linked by streaks of motion, rooftop at night. No text in the image."
+ },
+ {
+  "id": "lia_armory",
+  "name": "Sala de Armas",
+  "cls": "lia",
+  "type": "power",
+  "rarity": "rare",
+  "archivo_destino": "assets/cards/card_lia_armory.webp",
+  "descripcion_visual": "Heroine in frame, standing in a secret armory walled with hundreds of gleaming daggers on racks, whetting one blade with a smile, lantern light on steel. No text in the image."
+ },
+ {
+  "id": "claudia_last_breath",
+  "name": "Último Suspiro",
+  "cls": "claudia",
+  "type": "attack",
+  "rarity": "common",
+  "archivo_destino": "assets/cards/card_claudia_last_breath.webp",
+  "descripcion_visual": "Heroine in frame, a pale ghostly exhalation streaming from her lips and striking a monster as a violet wisp, a candle going out beside her, crypt. No text in the image."
+ },
+ {
+  "id": "claudia_paper_offering",
+  "name": "Ofrenda de Papel",
+  "cls": "claudia",
+  "type": "skill",
+  "rarity": "uncommon",
+  "archivo_destino": "assets/cards/card_claudia_paper_offering.webp",
+  "descripcion_visual": "Heroine in frame, feeding old blank unmarked parchment sheets, with no writing or letters on them, into a black brazier where they burn with violet fire, the ghostly skeletal hand gathering the ashes, dim archive. No text in the image."
+ },
+ {
+  "id": "claudia_somber_feast",
+  "name": "Banquete Sombrío",
+  "cls": "claudia",
+  "type": "skill",
+  "rarity": "uncommon",
+  "archivo_destino": "assets/cards/card_claudia_somber_feast.webp",
+  "descripcion_visual": "Heroine in frame, seated at a long candlelit table laid with bones and black wine while pale wisps drift into her chalice, the skeletal hand lifting a plate, gothic hall. No text in the image."
+ },
+ {
+  "id": "claudia_living_crypt",
+  "name": "Cripta Viviente",
+  "cls": "claudia",
+  "type": "power",
+  "rarity": "rare",
+  "archivo_destino": "assets/cards/card_claudia_living_crypt.webp",
+  "descripcion_visual": "Heroine in frame, a vast crypt opening around her as stone coffins swing wide and spirits stream out to circle her in violet light, the ghostly hand cupped beneath them. No text in the image."
+ },
+ {
+  "id": "aurora_fleeting_glint",
+  "name": "Reflejo Fugaz",
+  "cls": "aurora",
+  "type": "skill",
+  "rarity": "common",
+  "archivo_destino": "assets/cards/card_aurora_fleeting_glint.webp",
+  "descripcion_visual": "Heroine in frame, snapping a mirror fan shut with a flash of reflected sunlight that stings an enemy's eyes, golden sparks, sunlit courtyard. No text in the image."
+ },
+ {
+  "id": "aurora_solar_dome",
+  "name": "Cúpula Solar",
+  "cls": "aurora",
+  "type": "skill",
+  "rarity": "uncommon",
+  "archivo_destino": "assets/cards/card_aurora_solar_dome.webp",
+  "descripcion_visual": "Heroine in frame, a translucent dome of golden light blooming around her as she spins with fans spread, enemies outside recoiling from the glare, marble plaza at noon. No text in the image."
+ },
+ {
+  "id": "aurora_broken_prism",
+  "name": "Prisma Quebrado",
+  "cls": "aurora",
+  "type": "attack",
+  "rarity": "uncommon",
+  "archivo_destino": "assets/cards/card_aurora_broken_prism.webp",
+  "descripcion_visual": "Heroine in frame, shattering a great crystal prism with a fan strike so shards scatter rainbow beams of light that slash across a crowd of enemies, temple hall. No text in the image."
+ },
+ {
+  "id": "aurora_sun_verdict",
+  "name": "Veredicto del Sol",
+  "cls": "aurora",
+  "type": "attack",
+  "rarity": "rare",
+  "archivo_destino": "assets/cards/card_aurora_sun_verdict.webp",
+  "descripcion_visual": "Heroine in frame, arms raised as a column of white-gold sunlight pours from a broken dome onto the enemy host, fans open like a halo, blinding radiance, dust of gold. No text in the image."
+ },
+ {
+  "id": "irene_brass_gag",
+  "name": "Mordaza de Latón",
+  "cls": "irene",
+  "type": "skill",
+  "rarity": "common",
+  "archivo_destino": "assets/cards/card_irene_brass_gag.webp",
+  "descripcion_visual": "Heroine in frame, snapping a brass clamp and spring-loaded plate over a snarling creature's jaws with a clack, steam venting, clockwork workshop. No text in the image."
+ },
+ {
+  "id": "irene_bench_tuning",
+  "name": "Ajuste de Banco",
+  "cls": "irene",
+  "type": "power",
+  "rarity": "uncommon",
+  "archivo_destino": "assets/cards/card_irene_bench_tuning.webp",
+  "descripcion_visual": "Heroine in frame, at a lamplit workbench winding her own brass key with one hand while the other tightens a tiny screw in her wrist, springs and cogs laid out in rows. No text in the image."
+ },
+ {
+  "id": "irene_mechanical_det",
+  "name": "Detonación Mecánica",
+  "cls": "irene",
+  "type": "attack",
+  "rarity": "uncommon",
+  "archivo_destino": "assets/cards/card_irene_mechanical_det.webp",
+  "descripcion_visual": "Heroine in frame, her overwound spring snapping with a burst of loose cogs and steam that tears through a crowd of enemies, a hairline crack across her porcelain cheek, brass cathedral. No text in the image."
+ },
+ {
+  "id": "irene_chain_mechanism",
+  "name": "Mecanismo de Cadena",
+  "cls": "irene",
+  "type": "power",
+  "rarity": "rare",
+  "archivo_destino": "assets/cards/card_irene_chain_mechanism.webp",
+  "descripcion_visual": "Heroine in frame, behind her a vast machine of interlocking gears and hanging chains ticking in rhythm while she rests one hand on a great lever, golden light between the teeth of the cogs. No text in the image."
+ },
+ {
+  "id": "selene_tide_relay",
+  "name": "Relevo de Mareas",
+  "cls": "selene",
+  "type": "attack",
+  "rarity": "common",
+  "archivo_destino": "assets/cards/card_selene_tide_relay.webp",
+  "descripcion_visual": "Heroine in frame, releasing a glowing orb of water that crashes into an enemy while a new blue orb forms in her palm, relay of waves in a moonlit cave pool. No text in the image."
+ },
+ {
+  "id": "selene_sunken_hollow",
+  "name": "Sima Cavada",
+  "cls": "selene",
+  "type": "skill",
+  "rarity": "uncommon",
+  "archivo_destino": "assets/cards/card_selene_sunken_hollow.webp",
+  "descripcion_visual": "Heroine in frame, kneeling at the edge of a black circular pit in a sea floor ruin, a dark glowing orb rising from it while the water around her bends inward, bioluminescent depths. No text in the image."
+ },
+ {
+  "id": "selene_burst_pearl",
+  "name": "Perla Reventada",
+  "cls": "selene",
+  "type": "skill",
+  "rarity": "uncommon",
+  "archivo_destino": "assets/cards/card_selene_burst_pearl.webp",
+  "descripcion_visual": "Heroine in frame, cracking a large white pearl between her fingers so it bursts into a ring of light and spray, pearls scattering, teal twilight beach. No text in the image."
+ },
+ {
+  "id": "selene_final_torrent",
+  "name": "Torrente Final",
+  "cls": "selene",
+  "type": "attack",
+  "rarity": "rare",
+  "archivo_destino": "assets/cards/card_selene_final_torrent.webp",
+  "descripcion_visual": "Heroine in frame, all her orbs bursting at once into a roaring column of seawater that thunders across a battlefield, she stands calm in the centre, storm light on spray. No text in the image."
+ },
+ {
+  "id": "neu_chained_strike",
+  "name": "Golpe Encadenado",
+  "cls": "neutral",
+  "type": "attack",
+  "rarity": "common",
+  "archivo_destino": "assets/cards/card_neu_chained_strike.webp",
+  "descripcion_visual": "A second sword stroke landing right behind the first, two sparks linked by a streak of light on an iron shield, forge floor. No text in the image."
+ },
+ {
+  "id": "neu_bramble",
+  "name": "Zarzal",
+  "cls": "neutral",
+  "type": "skill",
+  "rarity": "common",
+  "archivo_destino": "assets/cards/card_neu_bramble.webp",
+  "descripcion_visual": "A wall of thick thorned brambles erupting from a muddy road, red thorns glistening, torn banners in the thicket. No text in the image."
+ },
+ {
+  "id": "neu_fencing_step",
+  "name": "Paso de Esgrima",
+  "cls": "neutral",
+  "type": "skill",
+  "rarity": "uncommon",
+  "archivo_destino": "assets/cards/card_neu_fencing_step.webp",
+  "descripcion_visual": "A gloved hand thrusting a thin rapier forward in a quick lunge, the blade tip leaving a bright trail of light, cobbled courtyard at dawn, no face visible. No text in the image."
+ },
+ {
+  "id": "neu_red_iron",
+  "name": "Hierro al Rojo",
+  "cls": "neutral",
+  "type": "attack",
+  "rarity": "uncommon",
+  "archivo_destino": "assets/cards/card_neu_red_iron.webp",
+  "descripcion_visual": "A glowing red-hot sword blade lifted from a forge coals, drops of molten metal and a scorched glove, smoke curling. No text in the image."
+ },
+ {
+  "id": "neu_slow_sap",
+  "name": "Savia Lenta",
+  "cls": "neutral",
+  "type": "power",
+  "rarity": "uncommon",
+  "archivo_destino": "assets/cards/card_neu_slow_sap.webp",
+  "descripcion_visual": "Golden sap slowly beading from a cracked ancient tree trunk and dripping into a mossy hollow, tiny green shoots growing, soft forest light. No text in the image."
+ },
+ {
+  "id": "neu_war_harvest",
+  "name": "Cosecha de Guerra",
+  "cls": "neutral",
+  "type": "attack",
+  "rarity": "rare",
+  "archivo_destino": "assets/cards/card_neu_war_harvest.webp",
+  "descripcion_visual": "A great curved war scythe resting in a field of broken spears and banners at sunset, one golden sprout growing through the blade. No text in the image."
+ }
+]
