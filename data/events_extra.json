@@ -129,6 +129,7 @@
    "act": 1,
    "once": true,
    "weight": 0.22,
+   "bg": "naufragio",
    "text": "Una campana verde oscilante cuelga de un mástil sin barco. No la mueve el viento. Dentro del bronce, una luz parpadea al ritmo de tus pasos."
   },
   {
@@ -138,6 +139,7 @@
    "act": 2,
    "once": true,
    "weight": 0.22,
+   "bg": "susurros",
    "text": "En el tronco de un roble abierto late un corazón de madera. Sus raíces se apartan con suavidad; saben que has venido a elegir qué llevarte."
   },
   {
@@ -147,6 +149,7 @@
    "act": 3,
    "once": true,
    "weight": 0.22,
+   "bg": "panal",
    "text": "Un banco de cera tibia conserva la forma de las cartas que tocas. Las figuras cambian bajo tus dedos como si el panal recordara otra versión de tu viaje."
   },
   {

@@ -75,7 +75,7 @@ static func lines(d: Dictionary, C = null, target = null) -> Dictionary:
 		L.append(_f("Obtén {n} de {kw} por cada {orb}{extra}.", {"n": f.blockPerOrb, "kw": _kw(kws, "Bloqueo"), "orb": _kw(kws, "Orbe"), "extra": extra}))
 	if f.get("wind", 0): L.append(_f("Obtén {n} de {kw}.", {"n": f.wind, "kw": _kw(kws, "Cuerda")}))
 	if f.get("windDouble", false): L.append(_f("Duplica tu {kw}.", {"kw": _kw(kws, "Cuerda")}))
-	if f.get("slots", 0): L.append(_fn("+{n} huecos de {kw}.", "+{n} huecos de {kw}.", f.slots, {"n": f.slots, "kw": _kw(kws, "Orbe")}))
+	if f.get("slots", 0): L.append(_fn("+{n} hueco de {kw}.", "+{n} huecos de {kw}.", f.slots, {"n": f.slots, "kw": _kw(kws, "Orbe")}))
 	if f.get("focus", 0): L.append(_f("Obtén {n} de {kw}.", {"n": f.focus, "kw": _kw(kws, "Resonancia")}))
 	if f.has("ch"):
 		var cnt := {}

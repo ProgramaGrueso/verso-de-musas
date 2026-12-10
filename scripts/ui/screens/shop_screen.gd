@@ -97,16 +97,28 @@ func _render() -> void:
 	# centrado en la pantalla; si la fila de reliquias de la barra (varias filas de iconos, hasta 20+) llega bajo
 	# el rótulo, este se desplaza a su derecha (nunca la pisa) y encoge si hace falta; a la derecha respeta «Acto I · …»
 	var m := maxf(0.0, Main.I.relics_end() + 16.0 - _root.position.x)
+	# a la derecha: el texto real de «Acto I · …» (crece con el tamaño de texto), no un margen fijo
+	var al: Label = Main.I._tb_act
+	var rm := 0.0
+	if al != null and al.text != "":
+		var asz := al.get_theme_font("font").get_string_size(al.text.get_slice("\n", 0), HORIZONTAL_ALIGNMENT_LEFT, -1, al.get_theme_font_size("font_size"))
+		rm = maxf(0.0, _root.position.x + _root.size.x - (1280.0 - 18.0 - asz.x - 16.0))
 	var tm := MarginContainer.new()
-	if m * 2.0 <= _root.size.x - 470.0:
-		tm.add_theme_constant_override("margin_left", int(m))
-		tm.add_theme_constant_override("margin_right", int(m))
-		_title_w = _root.size.x - 2.0 * m
+	var sym := maxf(m, rm)
+	if sym * 2.0 <= _root.size.x - 470.0:
+		tm.add_theme_constant_override("margin_left", int(sym))
+		tm.add_theme_constant_override("margin_right", int(sym))
+		_title_w = _root.size.x - 2.0 * sym
 	else:
 		tm.add_theme_constant_override("margin_left", int(m))
-		tm.add_theme_constant_override("margin_right", 170)
-		_title_w = _root.size.x - m - 170.0
+		tm.add_theme_constant_override("margin_right", int(rm))
+		_title_w = _root.size.x - m - rm
 	tm.add_child(t)
+	# las cartas empiezan bajo la fila de reliquias de la barra (con el texto grande el rótulo mide más/menos y
+	# sin esto la fila las rozaba)
+	if Main.I.relics_end() > 0.0:
+		var rb: float = Main.I._tb_relics.position.y + Main.I._tb_relics.size.y
+		tm.custom_minimum_size.y = maxf(tm.custom_minimum_size.y, rb + 6.0 - _root.position.y - 10.0)
 	_root.add_child(tm)
 	var cards := HBoxContainer.new()
 	cards.alignment = BoxContainer.ALIGNMENT_CENTER

@@ -496,13 +496,13 @@ EVENTS = [
      "text": "Una poza de agua inmóvil refleja una luna que no está en el cielo. Al acercarte, el agua empieza a cantar.",
      "ap": "a still moonlit pool in a dark grotto reflecting a full moon that is not in the sky, glowing pearls at the bottom, silver mist"},
     # --- Fase 4B: hallazgos raros, una sola vez por partida (usan el fondo general como fallback)
-    {"id": "campana_bruma", "title": "Campana de la Bruma", "img": "🔔", "act": 1, "once": True, "weight": 0.22,
+    {"id": "campana_bruma", "title": "Campana de la Bruma", "img": "🔔", "act": 1, "once": True, "weight": 0.22, "bg": "naufragio",
      "text": "Una campana verde oscilante cuelga de un mástil sin barco. No la mueve el viento. Dentro del bronce, una luz parpadea al ritmo de tus pasos.",
      "ap": "an ancient verdigris ship bell hanging from a single mast surrounded by spectral fog, mysterious soft light inside the bell, abandoned docks"},
-    {"id": "corazon_hueco", "title": "El Corazón Hueco", "img": "💚", "act": 2, "once": True, "weight": 0.22,
+    {"id": "corazon_hueco", "title": "El Corazón Hueco", "img": "💚", "act": 2, "once": True, "weight": 0.22, "bg": "susurros",
      "text": "En el tronco de un roble abierto late un corazón de madera. Sus raíces se apartan con suavidad; saben que has venido a elegir qué llevarte.",
      "ap": "a hollow ancient oak with a glowing wooden heart inside, gentle roots opening like hands, emerald sap and drifting leaves"},
-    {"id": "cera_memoria", "title": "La Cera Recuerda", "img": "🕯️", "act": 3, "once": True, "weight": 0.22,
+    {"id": "cera_memoria", "title": "La Cera Recuerda", "img": "🕯️", "act": 3, "once": True, "weight": 0.22, "bg": "panal",
      "text": "Un banco de cera tibia conserva la forma de las cartas que tocas. Las figuras cambian bajo tus dedos como si el panal recordara otra versión de tu viaje.",
      "ap": "a warm beeswax worktable holding luminous card shaped impressions, gentle golden steam, amber workshop inside a giant hive"},
     # --- Rejuego: raros con consecuencia posterior (scripts/engine/pacts.gd). «bg»: fondo ya existente que reutilizan.

@@ -62,6 +62,7 @@ var end_btn: Button
 var undo_btn: Button
 var incoming_lbl: RichTextLabel
 var tipbar: Label
+const TIP_MIN_FS := 13   # tamaño mínimo legible de la pista de controles; si no cabe, se oculta
 var vignette: TextureRect
 var target_line: TargetLine
 var lethal_box: PanelContainer
@@ -1480,17 +1481,34 @@ func _update_tip() -> void:
 				var rr: Rect2 = (r as Control).get_global_rect()
 				if rr.end.y > tipbar.position.y and rr.position.y < tipbar.position.y + tipbar.size.y:
 					left = maxf(left, rr.end.x + 10.0)
-	if not is_equal_approx(tipbar.position.x, left):
+	# a la derecha, hasta el texto real de «Acto…» (crece con el tamaño de texto)
+	var right := 940.0
+	var al: Label = Main.I._tb_act if Main.I != null else null
+	if al != null and al.text != "":
+		var aw := 0.0
+		for ln in al.text.split("\n"):
+			aw = maxf(aw, al.get_theme_font("font").get_string_size(ln, HORIZONTAL_ALIGNMENT_LEFT, -1, al.get_theme_font_size("font_size")).x)
+		right = minf(right, al.global_position.x + al.size.x - aw - 12.0)
+	var avail := right - left
+	if not is_equal_approx(tipbar.position.x, left) or not is_equal_approx(tipbar.size.x, avail):
 		tipbar.position.x = left
-		tipbar.size.x = 940.0 - left
+		tipbar.size.x = avail
 		tipbar.text = ""   # fuerza el reajuste de la fuente
+	# es solo una ayuda: si no cabe con una fuente legible (mín. 13), se oculta; nunca más pequeña ni sobre otro elemento
+	var fit := t != ""
+	if fit:
+		var tf := tipbar.get_theme_font("font")
+		fit = tf.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, TIP_MIN_FS).x <= avail - 10.0
+	if not fit:
+		tipbar.text = ""
+		tipbar.visible = false
+		return
 	if tipbar.text != t:
 		tipbar.text = t
-		if t != "":
-			tipbar.remove_theme_font_size_override("font_size")   # fit_title solo baja: el texto largo anterior no debe dejarlo pequeño
-			UIK.fit_title(tipbar, 940.0 - left - 10.0, 11)
-		tipbar.size.x = 940.0 - left   # la etiqueta crece con el texto largo antes de bajar la fuente
-	tipbar.visible = t != ""
+		tipbar.remove_theme_font_size_override("font_size")   # fit_title solo baja: el texto largo anterior no debe dejarlo pequeño
+		UIK.fit_title(tipbar, avail - 10.0, TIP_MIN_FS)
+		tipbar.size.x = avail   # la etiqueta crece con el texto largo antes de bajar la fuente
+	tipbar.visible = true
 
 
 # ============================== mano ==============================
