@@ -33,6 +33,7 @@ static func pick_entity(G) -> int:
 
 
 var _skip: Button
+var _done := false   # ya se eligió (o se rechazó): ignora clics repetidos
 
 
 func _ready() -> void:
@@ -95,6 +96,9 @@ func _ready() -> void:
 	for id in opts:
 		var b := _card(id)
 		b.pressed.connect(func():
+			if _done:
+				return   # doble clic: el favor ya está elegido
+			_done = true
 			for x in btns:
 				x.disabled = true
 			_skip.disabled = true   # un clic en «Rechazar» durante la pausa repetiría la navegación
@@ -109,7 +113,12 @@ func _ready() -> void:
 	var skip := UIK.button(tr("Rechazar los favores"), "", 18)
 	_skip = skip
 	skip.custom_minimum_size = Vector2(300, 0)
-	skip.pressed.connect(func(): Nav.map(true))
+	skip.pressed.connect(func():
+		if _done or not is_inside_tree():
+			return
+		_done = true
+		skip.disabled = true
+		Nav.map(true))
 	add_child(skip)
 	# centrado y con su alto natural (texto + márgenes, medido ya en el árbol), siempre dentro de los 720 px
 	# con 10 de margen; si el autoajuste de UIK le cambia el alto, se recoloca

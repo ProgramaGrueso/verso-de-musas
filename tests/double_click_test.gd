@@ -95,5 +95,50 @@ func _ready() -> void:
 		await wait(0.3)
 	await wait(0.6)
 	check(G.relics.size() == rel0 + 1, "recompensa: el doble clic da una sola reliquia (%d -> %d)" % [rel0, G.relics.size()])
+	# --- «Salir de la tienda»: doble clic = una sola navegación ---
+	var maps := [0]
+	var counter := func(n: Node): if n is MapScreen: maps[0] += 1
+	Main.I.screen_host.child_entered_tree.connect(counter)
+	Nav.shop()
+	await wait(0.8)
+	var leave: Button = null
+	all = []
+	_walk(Main.I.screen, all)
+	for n in all:
+		if n is Button and n.text.begins_with(tr("Salir de la tienda")):
+			leave = n
+	check(leave != null, "tienda: existe «Salir de la tienda»")
+	maps[0] = 0
+	leave.pressed.emit()
+	leave.pressed.emit()
+	await wait(0.8)
+	check(maps[0] == 1, "tienda: doble clic en «Salir» navega una vez (%d mapas)" % maps[0])
+	# --- favor: doble clic en «Rechazar los favores» y en un favor ---
+	Nav.favor()
+	await wait(0.8)
+	var fs: FavorScreen = Main.I.screen
+	var skip: Button = fs._skip
+	maps[0] = 0
+	skip.pressed.emit()
+	skip.pressed.emit()
+	await wait(0.8)
+	check(maps[0] == 1, "favor: doble clic en «Rechazar» navega una vez (%d mapas)" % maps[0])
+	Nav.favor()
+	await wait(0.8)
+	fs = Main.I.screen
+	var fb: Button = null
+	all = []
+	_walk(fs, all)
+	for n in all:
+		if n is Button and n != fs._skip and n.focus_mode == Control.FOCUS_ALL:
+			fb = n
+			break
+	maps[0] = 0
+	var hp0: int = G.maxHp
+	var gold1: int = G.gold
+	fb.pressed.emit()
+	fb.pressed.emit()
+	await wait(1.2)
+	check(maps[0] == 1, "favor: doble clic en un favor navega una vez (%d mapas)" % maps[0])
 	print("RESULTADO: %d ok, %d fallan" % [ok, fail])
 	get_tree().quit(1 if fail > 0 else 0)

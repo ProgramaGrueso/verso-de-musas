@@ -47,6 +47,7 @@ var _tb_potions: HBoxContainer
 var _tb_relics: HFlowContainer
 var _tb_who_key := ""             # se reconstruye solo si cambia musa/bendiciones/reto diario
 var _tb_potions_key := "-"        # se reconstruyen solo si cambian las pociones
+var _tb_relics_end := 0.0           # borde derecho de la fila de reliquias (0 = sin reliquias): las pantallas lo respetan
 var _tb_relics_key := "-"         # se reconstruyen solo si cambia la lista (así el pulso de una reliquia no se corta)
 var _relic_last := {}             # id -> ms del último pulso
 var _relic_tags := 0              # rótulos de reliquia visibles a la vez (se apilan)
@@ -626,6 +627,11 @@ func set_screen(node: Control, name: String) -> void:
 	update_top()
 
 
+## Borde derecho (x) de la fila de reliquias de la barra superior; 0 si no hay ninguna.
+func relics_end() -> float:
+	return _tb_relics_end
+
+
 func update_top() -> void:
 	var _pt := UIK.prof_t()
 	var G = Meta.run
@@ -682,12 +688,22 @@ func update_top() -> void:
 		_tb_relics_key = rkey
 		for c in _tb_relics.get_children():
 			c.queue_free()
+		# hasta 7 reliquias: iconos de 44 px en una fila de 380 px; con más, iconos de 32 px en una sola fila
+		# (hasta 21) para que la fila no baje a pisar el contenido de la pantalla
+		var nr: int = G.relics.size()
+		var isz := 44 if nr <= 7 else 32
+		var rsep := 6 if nr <= 7 else 3
+		var rw := 380.0 if nr <= 7 else minf(float(nr * (isz + rsep)), 21.0 * (isz + rsep))
+		_tb_relics.add_theme_constant_override("h_separation", rsep)
+		_tb_relics.custom_minimum_size = Vector2(rw, 0)
+		_tb_relics.size = Vector2(rw, isz)
+		_tb_relics_end = _tb_relics.position.x + minf(float(nr * (isz + rsep)), rw) if nr > 0 else 0.0
 		for id in G.relics:
 			var r: Dictionary = DB.relics[id]
-			var l: Control = Icons.frame("relic", id, 44, Color("#c9a24a"), true) if Icons.has("relic", id) else UIK.label(r.i, 26, Color.WHITE, "sans", HORIZONTAL_ALIGNMENT_CENTER)
-			l.custom_minimum_size = Vector2(44, 44)   # tamaño fijo: la columna de reliquias no mete empujones
+			var l: Control = Icons.frame("relic", id, isz, Color("#c9a24a"), true) if Icons.has("relic", id) else UIK.label(r.i, int(isz * 0.6), Color.WHITE, "sans", HORIZONTAL_ALIGNMENT_CENTER)
+			l.custom_minimum_size = Vector2(isz, isz)   # tamaño fijo: la columna de reliquias no mete empujones
 			if l is Label:
-				(l as Label).size = Vector2(44, 44)
+				(l as Label).size = Vector2(isz, isz)
 				(l as Label).vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			UIK.tip(l, "[b][color=#f0cf7a]%s[/color][/b]\n%s\n[i][color=#a79fc0]%s[/color][/i]" % [r.n, r.d, tr("Clic o A (con R3): ficha y origen.")])
 			l.set_meta("relic_id", id)
@@ -797,7 +813,7 @@ func _build_top() -> void:
 	tray.add_child(_tb_potions)
 	left.add_child(tray)
 	_tb_relics = HFlowContainer.new()
-	_tb_relics.position = Vector2(14, 76)
+	_tb_relics.position = Vector2(14, 72)
 	_tb_relics.custom_minimum_size = Vector2(380, 0)
 	_tb_relics.size = Vector2(380, 44)
 	_tb_relics.add_theme_constant_override("h_separation", 6)

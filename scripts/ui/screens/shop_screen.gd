@@ -5,6 +5,7 @@ extends Control
 var _shop: Dictionary
 var _root: VBoxContainer          # contenido que se reconstruye en cada compra
 var _title_w := 860.0
+var _leaving := false
 var _deferred_grab: Control       # control que se queda con el foco en el siguiente proceso (o null)
 
 
@@ -91,18 +92,22 @@ func _render() -> void:
 	Main.I.update_top()
 	for c in _root.get_children():
 		c.queue_free()
-	var t := UIK.label(tr("La Tienda del Mercader · tienes %d de oro") % G.gold, 32, UIK.GOLD, "title", HORIZONTAL_ALIGNMENT_CENTER)
+	var t := UIK.label(tr("La Tienda del Mercader"), 32, UIK.GOLD, "title", HORIZONTAL_ALIGNMENT_CENTER)
 	UIK.outlined(t, 8)
-	if G.relics.size() >= 5:
-		# con 5 o más reliquias la fila de la barra superior llega bajo el rótulo: este se centra a la derecha de ella
-		var tm := MarginContainer.new()
-		tm.add_theme_constant_override("margin_left", 300)
-		tm.add_theme_constant_override("margin_right", 205)   # y sin pisar «Acto I · …» de la esquina derecha
-		_title_w = 770.0
-		tm.add_child(t)
-		_root.add_child(tm)
+	# centrado en la pantalla; si la fila de reliquias de la barra (varias filas de iconos, hasta 20+) llega bajo
+	# el rótulo, este se desplaza a su derecha (nunca la pisa) y encoge si hace falta; a la derecha respeta «Acto I · …»
+	var m := maxf(0.0, Main.I.relics_end() + 16.0 - _root.position.x)
+	var tm := MarginContainer.new()
+	if m * 2.0 <= _root.size.x - 470.0:
+		tm.add_theme_constant_override("margin_left", int(m))
+		tm.add_theme_constant_override("margin_right", int(m))
+		_title_w = _root.size.x - 2.0 * m
 	else:
-		_root.add_child(t)
+		tm.add_theme_constant_override("margin_left", int(m))
+		tm.add_theme_constant_override("margin_right", 170)
+		_title_w = _root.size.x - m - 170.0
+	tm.add_child(t)
+	_root.add_child(tm)
 	var cards := HBoxContainer.new()
 	cards.alignment = BoxContainer.ALIGNMENT_CENTER
 	cards.add_theme_constant_override("separation", 18)
@@ -128,7 +133,7 @@ func _render() -> void:
 	_render_service(mid)
 	var leave := UIK.button(tr("Salir de la tienda ➜"), "big")
 	leave.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	leave.pressed.connect(func(): Nav.node_done(false))
+	leave.pressed.connect(_leave)
 	_root.add_child(leave)
 	_fit_root(t, leave)
 	# Al terminar, el foco vuelve al primer artículo en venta (o a «Salir de la tienda»): tras vender algo
@@ -243,8 +248,16 @@ func _render_service(mid: Control) -> void:
 	mid.add_child(_box_wrap(sv))
 
 
-func on_escape() -> void:
+## Salir una sola vez: un doble clic (o clic + Esc) no navega dos veces.
+func _leave() -> void:
+	if _leaving or not is_inside_tree():
+		return
+	_leaving = true
 	Nav.node_done(false)
+
+
+func on_escape() -> void:
+	_leave()
 
 
 func _box_wrap(inner: Control) -> Control:

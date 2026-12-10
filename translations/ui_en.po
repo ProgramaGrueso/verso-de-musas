@@ -1878,8 +1878,8 @@ msgid "Semilla: %s"
 msgstr "Seed: %s"
 
 #: scripts/ui/screens/shop_screen.gd:93
-msgid "La Tienda del Mercader · tienes %d de oro"
-msgstr "The Merchant's Shop · you have %d gold"
+msgid "La Tienda del Mercader"
+msgstr "The Merchant's Shop"
 
 #: scripts/ui/screens/shop_screen.gd:113
 msgid "Cartas neutrales"

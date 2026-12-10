@@ -6,6 +6,10 @@ signal pressed(view)
 signal hovered(view, on)
 
 const BASE_W := 168.0
+const NAME_MIN_FS := 9      # tamaño mínimo legible del nombre (px)
+const NAME_MIN_FS_NARROW := 8   # en las cartas más estrechas que NARROW_W (neutrales de la tienda: 112 px)
+const NARROW_W := 130.0
+const NAME_LEFT := 37.0     # el nombre empieza a la derecha del círculo del coste (en unidades de s)
 const TYPE_COL := {"attack": "#8e2430", "skill": "#25598f", "power": "#7a4bc0", "status": "#555555", "curse": "#555555"}
 const RAR_COL := {"uncommon": "#6cb8ff", "rare": "#ffd166", "common": "#9a94ad", "starter": "#9a94ad", "token": "#9a94ad", "special": "#9a94ad"}
 
@@ -25,6 +29,7 @@ var _ph: Label
 var _cost: Label
 var _cost_bg: Panel
 var _name: Label
+var _name_band: TextureRect   # banda oscura tras el nombre
 var _type_band: Panel
 var _type_lbl: Label
 var _txt: RichTextLabel
@@ -170,13 +175,23 @@ func _build() -> void:
 	_type_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_type_lbl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)   # la banda manda: nunca se sale de ella
 	_type_band.add_child(_type_lbl)
-	# nombre
-	_name = UIK.label("", maxi(11, int(15 * s)), Color("#f1ecff"), "title", HORIZONTAL_ALIGNMENT_CENTER)
-	_name.position = Vector2(30 * s, 5 * s)
-	_name.size = Vector2(w - 58 * s, title_h)
+	# nombre: sobre una banda oscura (contraste sobre cualquier arte) y solo en el espacio a la derecha del
+	# círculo del coste (que llega hasta 36·s); la fuente encoge hasta NAME_MIN_FS y admite dos líneas
+	var name_h := maxf(title_h, 2.0 * UIK.font("title").get_height(name_min_fs()) + 6.0)
+	_name_band = TextureRect.new()
+	_name_band.texture = _grad([[0.0, Color(0.03, 0.02, 0.07, 0.82)], [0.78, Color(0.03, 0.02, 0.07, 0.68)], [1.0, Color(0.03, 0.02, 0.07, 0.0)]])
+	_name_band.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_name_band.stretch_mode = TextureRect.STRETCH_SCALE
+	_name_band.position = Vector2.ZERO
+	_name_band.size = Vector2(w, name_h + 4 * s)
+	_name_band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clip.add_child(_name_band)
+	_name = UIK.label("", maxi(name_min_fs(), int(15 * s)), Color("#f1ecff"), "title", HORIZONTAL_ALIGNMENT_CENTER)
+	_name.position = Vector2(NAME_LEFT * s, 2 * s)
+	_name.size = Vector2(w - (NAME_LEFT + 3) * s, name_h - 2 * s)
 	_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_name.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-	UIK.outlined(_name, int(4 * s))
+	_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	UIK.outlined(_name, maxi(2, int(3 * s)))
 	clip.add_child(_name)
 	# coste
 	_cost_bg = Panel.new()
@@ -399,12 +414,16 @@ func set_selected(on: bool) -> void:
 	UIK.prof_add("CardView.set_selected", _pt)
 
 
+func name_min_fs() -> int:
+	return NAME_MIN_FS_NARROW if w < NARROW_W else NAME_MIN_FS
+
+
 func _fit_name() -> void:
 	# reduce la fuente hasta que el nombre quepa en las dos líneas de la cabecera (sin partirse por letras)
 	var avail := _name.size.x
 	var f := _name.get_theme_font("font")
-	var base := maxi(9, int(15 * s))
-	var lo := 9
+	var base := maxi(name_min_fs(), int(15 * s))
+	var lo := name_min_fs()
 	var fs := base
 	while fs > lo and not _name_fits(f, fs, avail):
 		fs -= 1
