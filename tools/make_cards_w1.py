@@ -162,7 +162,7 @@ W4 = {
  "claudia": [
   ("last_breath", "Último Suspiro", A, 0, "common", {"dmg": 5, "draw": 1}, {"fx": {"dmg": 8}}, {"exhaust": True}, "a pale ghostly exhalation streaming from her lips and striking a monster as a violet wisp, a candle going out beside her, crypt"),
   ("paper_offering", "Ofrenda de Papel", S, 0, "uncommon", {"energy": 1, "exhaustPick": 1}, {"fx": {"draw": 1}}, {"exhaust": True}, "feeding old spell pages into a black brazier where they burn with violet fire, the ghostly skeletal hand gathering the ashes, dim archive"),
-  ("somber_feast", "Banquete Sombrío", S, 1, "uncommon", {"block": 5, "heal": 3, "exhaustPick": 1}, {"fx": {"block": 8, "heal": 5}}, {}, "seated at a long candlelit table laid with bones and black wine while pale wisps drift into her chalice, the skeletal hand lifting a plate, gothic hall"),
+  ("somber_feast", "Banquete Sombrío", S, 1, "uncommon", {"block": 4, "heal": 2, "exhaustPick": 1}, {"fx": {"block": 7, "heal": 4}}, {}, "seated at a long candlelit table laid with bones and black wine while pale wisps drift into her chalice, the skeletal hand lifting a plate, gothic hall"),
   ("living_crypt", "Cripta Viviente", P, 1, "rare", {"pw": {"darkEmbrace": 1, "boneDance": 3}}, {"fx": {"pw": {"darkEmbrace": 1, "boneDance": 5}}}, {}, "a vast crypt opening around her as stone coffins swing wide and spirits stream out to circle her in violet light, the ghostly hand cupped beneath them"),
  ],
  "aurora": [

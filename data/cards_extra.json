@@ -1897,14 +1897,14 @@
    "rarity": "uncommon",
    "cost": 1,
    "fx": {
-    "block": 5,
-    "heal": 3,
+    "block": 4,
+    "heal": 2,
     "exhaustPick": 1
    },
    "up": {
     "fx": {
-     "block": 8,
-     "heal": 5
+     "block": 7,
+     "heal": 4
     }
    },
    "flags": {},
