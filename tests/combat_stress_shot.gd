@@ -192,6 +192,11 @@ func _scenario(tag: String, nm: int, ids: Array, hand_n: int, ch: String, potion
 	await wait(0.3)
 
 
+func txt_rect_of(tb: Label, tw: float) -> Rect2:
+	var box := tb.get_global_rect()
+	return Rect2(box.position.x + (box.size.x - tw) / 2.0, box.position.y, tw, box.size.y)
+
+
 func _tip_checks(cs: CombatScreen, tag: String) -> void:
 	## la pista de controles (los 4 textos posibles) no pisa ninguna reliquia ni se sale de su caja
 	var relics := []
@@ -217,6 +222,15 @@ func _tip_checks(cs: CombatScreen, tag: String) -> void:
 		var fs := tb.get_theme_font_size("font_size")
 		var tw := f.get_string_size(tb.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		var box: Rect2 = tb.get_global_rect()
+		if not tb.visible:
+			continue   # es solo una ayuda: si no cabe con letra legible se oculta (nada que pisar)
+		_check(fs >= CombatScreen.TIP_MIN_FS, "%s: pista %d con fuente legible (%d, mín. %d)" % [tag, variant, fs, CombatScreen.TIP_MIN_FS])
+		var al: Label = Main.I._tb_act
+		var aw := 0.0
+		for ln in al.text.split("\n"):
+			aw = maxf(aw, al.get_theme_font("font").get_string_size(ln, HORIZONTAL_ALIGNMENT_LEFT, -1, al.get_theme_font_size("font_size")).x)
+		var arect := Rect2(al.global_position.x + al.size.x - aw, al.global_position.y, aw, al.size.y)
+		_check(not txt_rect_of(tb, tw).intersects(arect), "%s: pista %d no pisa «Acto…»" % [tag, variant])
 		var txt := Rect2(box.position.x + (box.size.x - tw) / 2.0, box.position.y, tw, box.size.y)
 		for rr in relics:
 			if txt.intersects(rr):
@@ -351,7 +365,7 @@ func _ready() -> void:
 	await _scenario("100_5en_nombres_largos", 8, longest, 10, "claudia", 1, 4, 5)
 	for ps in [1, 4, 6, 10]:
 		await _scenario("100_pl%dest" % ps, 8, ["wasp", "drone"], 7, "claudia", 2, ps, 2)
-	for rn in [7, 10, 15]:
+	for rn in [1, 7, 8, 15, 21]:
 		await _scenario("100_%drel_pista" % rn, 8, ["wasp", "drone"], 7, "claudia", 2, 2, 2, rn)
 	for hn in [5, 7, 10]:
 		await _scenario("100_mano%d_4en_5est" % hn, 8, ["wasp", "drone", "drone", "nurse"], hn, "claudia", 2, 4, 5)
@@ -364,7 +378,7 @@ func _ready() -> void:
 		await _scenario("130_%dx%d_5en_nombres_largos" % [w.x, w.y], 8, longest, 10, "claudia", 1, 4, 5)
 		for ps in [1, 4, 6, 10]:
 			await _scenario("130_%dx%d_pl%dest" % [w.x, w.y, ps], 8, ["wasp", "drone"], 7, "claudia", 2, ps, 2)
-		for rn in [7, 10, 15]:
+		for rn in [1, 7, 8, 15, 21]:
 			await _scenario("130_%dx%d_%drel_pista" % [w.x, w.y, rn], 8, ["wasp", "drone"], 7, "claudia", 2, 2, 2, rn)
 		await _scenario("130_%dx%d_5en_5est_mano10" % [w.x, w.y], 8, ["wasp", "drone", "drone", "nurse", "drone"], 10, "irene", 2, 4, 5)
 	await _set_scale(1.0, Vector2i(1280, 720))

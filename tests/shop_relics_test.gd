@@ -32,11 +32,17 @@ func _grect(c: Control) -> Rect2:
 func _ready() -> void:
 	Meta.settings.music = 0.0
 	Meta.settings.sfx = 0.0
+	var args := OS.get_cmdline_user_args()
+	if args.size() >= 1:
+		UIK.text_scale = float(args[0])   # tamaño de texto (1, 1.15, 1.3)
+		Meta.settings["text_scale"] = UIK.text_scale
 	var main: Control = load("res://scenes/main.tscn").instantiate()
 	add_child(main)
 	await wait(0.5)
-	for n in [0, 7, 14, 20]:
+	for combo in [[0, 1], [7, 1], [14, 2], [15, 1], [20, 3], [21, 2], [15, 3]]:
+		var n: int = combo[0]
 		var G := Eng.new_run("zafiro", {"seed": 42})
+		G.act = combo[1]
 		G.gold = 999
 		G.map = RunGen.gen_map_game(G)
 		G.relics = DB.relics.keys().slice(0, n)

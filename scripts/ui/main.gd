@@ -881,7 +881,7 @@ func _build_top() -> void:
 	tray.add_child(_tb_potions)
 	left.add_child(tray)
 	_tb_relics = HFlowContainer.new()
-	_tb_relics.position = Vector2(14, 72)
+	_tb_relics.position = Vector2(14, 70)
 	_tb_relics.custom_minimum_size = Vector2(380, 0)
 	_tb_relics.size = Vector2(380, 44)
 	_tb_relics.add_theme_constant_override("h_separation", 6)

@@ -63,7 +63,7 @@ func _ready() -> void:
 	add_child(fade)
 	var title := UIK.label(tr("Favor de las Musas"), 30, UIK.GOLD, "title", HORIZONTAL_ALIGNMENT_LEFT)
 	UIK.outlined(title, 8)
-	title.position = Vector2(50, 96)
+	title.position = Vector2(50, 124)   # bajo la fila de reliquias de la barra (llega a y≈116 con 7; 21 caben en una fila)
 	title.size = Vector2(500, 44)
 	add_child(title)
 	var who := UIK.label(tr(ent.name), 24, ent.color, "title", HORIZONTAL_ALIGNMENT_CENTER)

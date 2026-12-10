@@ -5265,7 +5265,7 @@ msgid "Obtén {n} de {kw} por cada {orb}{extra}."
 msgstr "Gain {n} {kw} for each {orb}{extra}."
 
 #: scripts/ui/card_text.gd:78
-msgid "+{n} huecos de {kw}."
+msgid "+{n} hueco de {kw}."
 msgid_plural "+{n} huecos de {kw}."
 msgstr[0] "+{n} {kw} slot."
 msgstr[1] "+{n} {kw} slots."
