@@ -1647,6 +1647,689 @@
    },
    "flags": {},
    "ap": ""
+  },
+  "zafiro_hungry_blade": {
+   "id": "zafiro_hungry_blade",
+   "name": "Hoja Sedienta",
+   "cls": "zafiro",
+   "type": "attack",
+   "rarity": "common",
+   "cost": 1,
+   "fx": {
+    "dmg": 7,
+    "lifesteal": true
+   },
+   "up": {
+    "fx": {
+     "dmg": 10
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "zafiro_wall_breaker": {
+   "id": "zafiro_wall_breaker",
+   "name": "Derribo de Muralla",
+   "cls": "zafiro",
+   "type": "attack",
+   "rarity": "uncommon",
+   "cost": 2,
+   "fx": {
+    "block": 6,
+    "dmgBlock": true,
+    "all": true,
+    "loseBlock": true
+   },
+   "up": {
+    "fx": {
+     "block": 9
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "zafiro_crimson_roar": {
+   "id": "zafiro_crimson_roar",
+   "name": "Rugido Escarlata",
+   "cls": "zafiro",
+   "type": "skill",
+   "rarity": "uncommon",
+   "cost": 1,
+   "fx": {
+    "selfdmg": 3,
+    "str": 1,
+    "weak": 1,
+    "all": true
+   },
+   "up": {
+    "fx": {
+     "str": 2
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "zafiro_colossus_wrath": {
+   "id": "zafiro_colossus_wrath",
+   "name": "Ira del Coloso",
+   "cls": "zafiro",
+   "type": "attack",
+   "rarity": "rare",
+   "cost": 3,
+   "fx": {
+    "dmg": 8,
+    "hits": 3,
+    "strMul": 2,
+    "all": true
+   },
+   "up": {
+    "fx": {
+     "dmg": 10
+    }
+   },
+   "flags": {
+    "exhaust": true
+   },
+   "ap": ""
+  },
+  "lia_sow_blades": {
+   "id": "lia_sow_blades",
+   "name": "Siembra de Cuchillas",
+   "cls": "lia",
+   "type": "attack",
+   "rarity": "common",
+   "cost": 1,
+   "fx": {
+    "dmg": 8,
+    "add": {
+     "id": "lia_shiv",
+     "n": 2,
+     "to": "draw"
+    }
+   },
+   "up": {
+    "fx": {
+     "dmg": 10,
+     "add": {
+      "id": "lia_shiv",
+      "n": 3,
+      "to": "draw"
+     }
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "lia_melt_arms": {
+   "id": "lia_melt_arms",
+   "name": "Fundir Armas",
+   "cls": "lia",
+   "type": "skill",
+   "rarity": "uncommon",
+   "cost": 1,
+   "fx": {
+    "discard": 1,
+    "draw": 2,
+    "add": {
+     "id": "lia_shiv",
+     "n": 3,
+     "to": "draw"
+    }
+   },
+   "up": {
+    "fx": {
+     "add": {
+      "id": "lia_shiv",
+      "n": 4,
+      "to": "draw"
+     }
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "lia_chain_edges": {
+   "id": "lia_chain_edges",
+   "name": "Encadenar Filos",
+   "cls": "lia",
+   "type": "skill",
+   "rarity": "uncommon",
+   "cost": 0,
+   "fx": {
+    "energyIfAttack": 1,
+    "add": {
+     "id": "lia_shiv",
+     "n": 1,
+     "to": "hand"
+    }
+   },
+   "up": {
+    "fx": {
+     "add": {
+      "id": "lia_shiv",
+      "n": 2,
+      "to": "hand"
+     }
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "lia_armory": {
+   "id": "lia_armory",
+   "name": "Sala de Armas",
+   "cls": "lia",
+   "type": "power",
+   "rarity": "rare",
+   "cost": 2,
+   "fx": {
+    "add": {
+     "id": "lia_shiv",
+     "n": 4,
+     "to": "hand"
+    },
+    "pw": {
+     "accuracy": 3
+    }
+   },
+   "up": {
+    "fx": {
+     "add": {
+      "id": "lia_shiv",
+      "n": 5,
+      "to": "hand"
+     },
+     "pw": {
+      "accuracy": 4
+     }
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "claudia_last_breath": {
+   "id": "claudia_last_breath",
+   "name": "Último Suspiro",
+   "cls": "claudia",
+   "type": "attack",
+   "rarity": "common",
+   "cost": 0,
+   "fx": {
+    "dmg": 5,
+    "draw": 1
+   },
+   "up": {
+    "fx": {
+     "dmg": 8
+    }
+   },
+   "flags": {
+    "exhaust": true
+   },
+   "ap": ""
+  },
+  "claudia_paper_offering": {
+   "id": "claudia_paper_offering",
+   "name": "Ofrenda de Papel",
+   "cls": "claudia",
+   "type": "skill",
+   "rarity": "uncommon",
+   "cost": 0,
+   "fx": {
+    "energy": 1,
+    "exhaustPick": 1
+   },
+   "up": {
+    "fx": {
+     "draw": 1
+    }
+   },
+   "flags": {
+    "exhaust": true
+   },
+   "ap": ""
+  },
+  "claudia_somber_feast": {
+   "id": "claudia_somber_feast",
+   "name": "Banquete Sombrío",
+   "cls": "claudia",
+   "type": "skill",
+   "rarity": "uncommon",
+   "cost": 1,
+   "fx": {
+    "block": 6,
+    "heal": 4,
+    "exhaustPick": 1
+   },
+   "up": {
+    "fx": {
+     "block": 9,
+     "heal": 6
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "claudia_living_crypt": {
+   "id": "claudia_living_crypt",
+   "name": "Cripta Viviente",
+   "cls": "claudia",
+   "type": "power",
+   "rarity": "rare",
+   "cost": 1,
+   "fx": {
+    "pw": {
+     "darkEmbrace": 1,
+     "boneDance": 3
+    }
+   },
+   "up": {
+    "fx": {
+     "pw": {
+      "darkEmbrace": 1,
+      "boneDance": 5
+     }
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "aurora_fleeting_glint": {
+   "id": "aurora_fleeting_glint",
+   "name": "Reflejo Fugaz",
+   "cls": "aurora",
+   "type": "skill",
+   "rarity": "common",
+   "cost": 0,
+   "fx": {
+    "block": 2,
+    "glow": 1,
+    "draw": 1
+   },
+   "up": {
+    "fx": {
+     "block": 4,
+     "glow": 2
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "aurora_solar_dome": {
+   "id": "aurora_solar_dome",
+   "name": "Cúpula Solar",
+   "cls": "aurora",
+   "type": "skill",
+   "rarity": "uncommon",
+   "cost": 2,
+   "fx": {
+    "block": 9,
+    "glow": 2,
+    "all": true,
+    "mirage": 4
+   },
+   "up": {
+    "fx": {
+     "block": 12,
+     "mirage": 6
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "aurora_broken_prism": {
+   "id": "aurora_broken_prism",
+   "name": "Prisma Quebrado",
+   "cls": "aurora",
+   "type": "attack",
+   "rarity": "uncommon",
+   "cost": 2,
+   "fx": {
+    "dmg": 5,
+    "hits": 2,
+    "all": true,
+    "glow": 1
+   },
+   "up": {
+    "fx": {
+     "dmg": 7
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "aurora_sun_verdict": {
+   "id": "aurora_sun_verdict",
+   "name": "Veredicto del Sol",
+   "cls": "aurora",
+   "type": "attack",
+   "rarity": "rare",
+   "cost": 3,
+   "fx": {
+    "dmg": 11,
+    "all": true,
+    "glow": 3,
+    "vuln": 1
+   },
+   "up": {
+    "fx": {
+     "dmg": 15,
+     "glow": 4
+    }
+   },
+   "flags": {
+    "exhaust": true
+   },
+   "ap": ""
+  },
+  "irene_brass_gag": {
+   "id": "irene_brass_gag",
+   "name": "Mordaza de Latón",
+   "cls": "irene",
+   "type": "skill",
+   "rarity": "common",
+   "cost": 1,
+   "fx": {
+    "block": 5,
+    "weak": 1
+   },
+   "up": {
+    "fx": {
+     "block": 7,
+     "weak": 2
+    }
+   },
+   "flags": {},
+   "ap": "",
+   "gear": true
+  },
+  "irene_bench_tuning": {
+   "id": "irene_bench_tuning",
+   "name": "Ajuste de Banco",
+   "cls": "irene",
+   "type": "power",
+   "rarity": "uncommon",
+   "cost": 1,
+   "fx": {
+    "wind": 4,
+    "pw": {
+     "precision": 1
+    }
+   },
+   "up": {
+    "fx": {
+     "wind": 5,
+     "pw": {
+      "precision": 2
+     }
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "irene_mechanical_det": {
+   "id": "irene_mechanical_det",
+   "name": "Detonación Mecánica",
+   "cls": "irene",
+   "type": "attack",
+   "rarity": "uncommon",
+   "cost": 2,
+   "fx": {
+    "dmg": 4,
+    "windSpend": 4,
+    "all": true,
+    "selfdmg": 2
+   },
+   "up": {
+    "fx": {
+     "windSpend": 5
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "irene_chain_mechanism": {
+   "id": "irene_chain_mechanism",
+   "name": "Mecanismo de Cadena",
+   "cls": "irene",
+   "type": "power",
+   "rarity": "rare",
+   "cost": 2,
+   "fx": {
+    "pw": {
+     "tictac": 3,
+     "resorte": 1
+    }
+   },
+   "up": {
+    "fx": {
+     "pw": {
+      "tictac": 4,
+      "resorte": 2
+     }
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "selene_tide_relay": {
+   "id": "selene_tide_relay",
+   "name": "Relevo de Mareas",
+   "cls": "selene",
+   "type": "attack",
+   "rarity": "common",
+   "cost": 1,
+   "fx": {
+    "dmg": 4,
+    "ch": [
+     "ola"
+    ],
+    "evoke": 1
+   },
+   "up": {
+    "fx": {
+     "dmg": 7
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "selene_sunken_hollow": {
+   "id": "selene_sunken_hollow",
+   "name": "Sima Cavada",
+   "cls": "selene",
+   "type": "skill",
+   "rarity": "uncommon",
+   "cost": 1,
+   "fx": {
+    "slots": 1,
+    "ch": [
+     "abismo"
+    ]
+   },
+   "up": {
+    "fx": {
+     "slots": 2
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "selene_burst_pearl": {
+   "id": "selene_burst_pearl",
+   "name": "Perla Reventada",
+   "cls": "selene",
+   "type": "skill",
+   "rarity": "uncommon",
+   "cost": 0,
+   "fx": {
+    "ch": [
+     "perla"
+    ],
+    "evoke": 1
+   },
+   "up": {
+    "fx": {
+     "draw": 1
+    }
+   },
+   "flags": {
+    "exhaust": true
+   },
+   "ap": ""
+  },
+  "selene_final_torrent": {
+   "id": "selene_final_torrent",
+   "name": "Torrente Final",
+   "cls": "selene",
+   "type": "attack",
+   "rarity": "rare",
+   "cost": "X",
+   "fx": {
+    "dmg": 5,
+    "all": true,
+    "x": true,
+    "evokeX": true
+   },
+   "up": {
+    "fx": {
+     "dmg": 7
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "neu_chained_strike": {
+   "id": "neu_chained_strike",
+   "name": "Golpe Encadenado",
+   "cls": "neutral",
+   "type": "attack",
+   "rarity": "common",
+   "cost": 1,
+   "fx": {
+    "dmg": 6,
+    "energyIfAttack": 1
+   },
+   "up": {
+    "fx": {
+     "dmg": 9
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "neu_bramble": {
+   "id": "neu_bramble",
+   "name": "Zarzal",
+   "cls": "neutral",
+   "type": "skill",
+   "rarity": "common",
+   "cost": 1,
+   "fx": {
+    "block": 6,
+    "pw": {
+     "tthorns": 4
+    }
+   },
+   "up": {
+    "fx": {
+     "block": 9,
+     "pw": {
+      "tthorns": 6
+     }
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "neu_fencing_step": {
+   "id": "neu_fencing_step",
+   "name": "Paso de Esgrima",
+   "cls": "neutral",
+   "type": "skill",
+   "rarity": "uncommon",
+   "cost": 0,
+   "fx": {
+    "block": 4,
+    "draw": 1,
+    "energyIfAttack": 1
+   },
+   "up": {
+    "fx": {
+     "block": 7
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "neu_red_iron": {
+   "id": "neu_red_iron",
+   "name": "Hierro al Rojo",
+   "cls": "neutral",
+   "type": "attack",
+   "rarity": "uncommon",
+   "cost": 1,
+   "fx": {
+    "dmg": 13,
+    "add": {
+     "id": "burn",
+     "n": 1,
+     "to": "discard"
+    }
+   },
+   "up": {
+    "fx": {
+     "dmg": 17
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "neu_slow_sap": {
+   "id": "neu_slow_sap",
+   "name": "Savia Lenta",
+   "cls": "neutral",
+   "type": "power",
+   "rarity": "uncommon",
+   "cost": 1,
+   "fx": {
+    "pw": {
+     "regen": 4
+    }
+   },
+   "up": {
+    "fx": {
+     "pw": {
+      "regen": 6
+     }
+    }
+   },
+   "flags": {},
+   "ap": ""
+  },
+  "neu_war_harvest": {
+   "id": "neu_war_harvest",
+   "name": "Cosecha de Guerra",
+   "cls": "neutral",
+   "type": "attack",
+   "rarity": "rare",
+   "cost": 2,
+   "fx": {
+    "dmg": 9,
+    "all": true,
+    "vuln": 1,
+    "block": 6
+   },
+   "up": {
+    "fx": {
+     "dmg": 13,
+     "block": 9
+    }
+   },
+   "flags": {
+    "exhaust": true
+   },
+   "ap": ""
   }
  },
  "pool": {
@@ -1659,7 +2342,11 @@
    "zafiro_quake",
    "zafiro_living_wall",
    "zafiro_ember_armor",
-   "zafiro_guillotine"
+   "zafiro_guillotine",
+   "zafiro_hungry_blade",
+   "zafiro_wall_breaker",
+   "zafiro_crimson_roar",
+   "zafiro_colossus_wrath"
   ],
   "lia": [
    "lia_hidden_knife",
@@ -1670,7 +2357,11 @@
    "lia_paralysis",
    "lia_shadow_agile",
    "lia_plague",
-   "lia_blade_waltz"
+   "lia_blade_waltz",
+   "lia_sow_blades",
+   "lia_melt_arms",
+   "lia_chain_edges",
+   "lia_armory"
   ],
   "claudia": [
    "claudia_osty_claw",
@@ -1681,7 +2372,11 @@
    "claudia_requiem",
    "claudia_blood_ritual",
    "claudia_bone_throne",
-   "claudia_violet_eclipse"
+   "claudia_violet_eclipse",
+   "claudia_last_breath",
+   "claudia_paper_offering",
+   "claudia_somber_feast",
+   "claudia_living_crypt"
   ],
   "aurora": [
    "aurora_ember_petal",
@@ -1692,7 +2387,11 @@
    "aurora_ray_rain",
    "aurora_burning_mirror",
    "aurora_golden_eclipse",
-   "aurora_sun_hymn"
+   "aurora_sun_hymn",
+   "aurora_fleeting_glint",
+   "aurora_solar_dome",
+   "aurora_broken_prism",
+   "aurora_sun_verdict"
   ],
   "irene": [
    "irene_loose_gear",
@@ -1704,7 +2403,11 @@
    "irene_spring_discharge",
    "irene_fine_clockwork",
    "irene_colossal_automaton",
-   "irene_clock_heart"
+   "irene_clock_heart",
+   "irene_brass_gag",
+   "irene_bench_tuning",
+   "irene_mechanical_det",
+   "irene_chain_mechanism"
   ],
   "selene": [
    "selene_stray_drop",
@@ -1716,7 +2419,11 @@
    "selene_silver_current",
    "selene_siren_song",
    "selene_colossal_wave",
-   "selene_endless_tide"
+   "selene_endless_tide",
+   "selene_tide_relay",
+   "selene_sunken_hollow",
+   "selene_burst_pearl",
+   "selene_final_torrent"
   ],
   "neutral": [
    "neu_second_wind",
@@ -1739,7 +2446,13 @@
    "neu_second_chance",
    "neu_destiny_blow",
    "neu_vigil",
-   "neu_resolve"
+   "neu_resolve",
+   "neu_chained_strike",
+   "neu_bramble",
+   "neu_fencing_step",
+   "neu_red_iron",
+   "neu_slow_sap",
+   "neu_war_harvest"
   ]
  }
 }
