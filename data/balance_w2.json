@@ -94,8 +94,8 @@
   },
   "chainwarden": {
    "hp": [
-    78,
-    82
+    72,
+    76
    ],
    "moves": {
     "chain": {
@@ -708,17 +708,22 @@
     }
    }
   },
-  "lia_accuracy": {
+  "lia_ambush": {
    "fx": {
-    "pw": {
-     "accuracy": 5
-    }
+    "dmg": 10
    },
    "up": {
     "fx": {
-     "pw": {
-      "accuracy": 7
-     }
+     "dmg": 13,
+     "vuln": 2
+    }
+   }
+  },
+  "claudia_pact": {
+   "up": {
+    "fx": {
+     "draw": 3,
+     "selfdmg": 1
     }
    }
   },
@@ -839,12 +844,6 @@
   },
   "zafiro_shatter": {
    "cost": 1
-  },
-  "zafiro_entrench": {
-   "cost": 1,
-   "up": {
-    "cost": 0
-   }
   },
   "zafiro_dragon_breath": {
    "fx": {

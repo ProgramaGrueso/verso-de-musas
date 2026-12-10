@@ -171,7 +171,7 @@ BALANCE = {
         # Élites base: hoy son gratis (0-6%); se suben a la banda 8-12%.
         # Fase 4 (Agente E, ronda 5): con el pool podado los élites bajaron a 7 % de derrotas; +8 % PV a los 6 más flojos
         # (ronda 6: treant y royalguard +5 %).
-        "chainwarden": {"hp": [78, 82], "moves": {"chain": {"dmg": 11}, "lash": {"dmg": 6}}},
+        "chainwarden": {"hp": [72, 76], "moves": {"chain": {"dmg": 11}, "lash": {"dmg": 6}}},
         "tentacle": {"hp": [96, 100], "moves": {"whip": {"dmg": 18}, "drain": {"dmg": 11}, "drown": {"dmg": 9}}},
         "treant": {"hp": [125, 129], "moves": {"slam": {"dmg": 23}, "splinter": {"dmg": 9}}},
         "stag": {"hp": [123, 127], "moves": {"gore": {"dmg": 22}, "gallop": {"dmg": 13}}},
@@ -333,7 +333,9 @@ CARD_TUNING = {
     "lia_blade_dance": {"fx": {"dmg": 4}, "up": {"fx": {"dmg": 5}}},
     # Ronda 6 (Cuchilla base se queda en 4: cards_w4_test lo exige): más Cuchillas y más Precisión.
     "lia_blade": {"fx": {"add": {"id": "lia_shiv", "n": 4, "to": "hand"}}, "up": {"fx": {"add": {"id": "lia_shiv", "n": 5, "to": "hand"}}}},
-    "lia_accuracy": {"fx": {"pw": {"accuracy": 5}}, "up": {"fx": {"pw": {"accuracy": 7}}}},
+    "lia_ambush": {"fx": {"dmg": 10}, "up": {"fx": {"dmg": 13, "vuln": 2}}},
+    # Revisión: Puntería se queda en 4/6 (con Cuchillas, 2 Puntería+ + Cuchillo Escondido+ ya rozaban los 160 de daño en un turno).
+    "claudia_pact": {"up": {"fx": {"draw": 3, "selfdmg": 1}}},
     "lia_steel_burst": {"fx": {"add": {"id": "lia_shiv", "n": 3, "to": "hand"}}, "up": {"fx": {"add": {"id": "lia_shiv", "n": 4, "to": "hand"}, "block": 8}}},
     # Ronda 2: Osty escala con el poder (cada golpe suma ostyPow): bajan los golpes grandes; Selene evocar sube.
     "claudia_charge": {"fx": {"ostyHit": 4}, "up": {"fx": {"ostyHit": 6}}},
@@ -348,7 +350,6 @@ CARD_TUNING = {
     # Ronda 4: Zafiro (Δ negativo: Torbellino, Sacudida, Atrincherarse, Aliento) sube; Toque y Guardián de Claudia bajan.
     "zafiro_whirl": {"fx": {"dmg": 6}, "up": {"fx": {"dmg": 9}}},
     "zafiro_shatter": {"cost": 1},
-    "zafiro_entrench": {"cost": 1, "up": {"cost": 0}},
     "zafiro_dragon_breath": {"fx": {"selfdmg": 1}},
     "claudia_touch": {"fx": {"dmg": 6}, "up": {"fx": {"dmg": 9, "weak": 2}}},
     "claudia_skeletal_guard": {"fx": {"summon": 7, "block": 7}, "up": {"fx": {"summon": 9, "block": 10}}},
