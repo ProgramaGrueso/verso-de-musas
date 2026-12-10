@@ -4,6 +4,7 @@ extends Control
 
 var _shop: Dictionary
 var _root: VBoxContainer          # contenido que se reconstruye en cada compra
+var _title_w := 860.0
 var _deferred_grab: Control       # control que se queda con el foco en el siguiente proceso (o null)
 
 
@@ -92,7 +93,16 @@ func _render() -> void:
 		c.queue_free()
 	var t := UIK.label(tr("La Tienda del Mercader · tienes %d de oro") % G.gold, 32, UIK.GOLD, "title", HORIZONTAL_ALIGNMENT_CENTER)
 	UIK.outlined(t, 8)
-	_root.add_child(t)
+	if G.relics.size() >= 5:
+		# con 5 o más reliquias la fila de la barra superior llega bajo el rótulo: este se centra a la derecha de ella
+		var tm := MarginContainer.new()
+		tm.add_theme_constant_override("margin_left", 300)
+		tm.add_theme_constant_override("margin_right", 205)   # y sin pisar «Acto I · …» de la esquina derecha
+		_title_w = 770.0
+		tm.add_child(t)
+		_root.add_child(tm)
+	else:
+		_root.add_child(t)
 	var cards := HBoxContainer.new()
 	cards.alignment = BoxContainer.ALIGNMENT_CENTER
 	cards.add_theme_constant_override("separation", 18)
@@ -136,7 +146,7 @@ func _render() -> void:
 const ROOT_BOTTOM := 712.0
 
 func _fit_root(title: Label, leave: Button) -> void:
-	UIK.fit_title(title, 860.0, 22)
+	UIK.fit_title(title, _title_w, 22)
 	for step in 3:
 		await get_tree().process_frame
 		if not is_instance_valid(title) or not is_instance_valid(leave) or leave.is_queued_for_deletion():

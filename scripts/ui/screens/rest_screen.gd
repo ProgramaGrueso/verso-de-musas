@@ -109,6 +109,11 @@ static func _big_opt(icon: String, title: String, sub: String, note: String = ""
 	v.add_child(s)
 	if note != "":
 		v.add_child(_note_row(note))
+	else:
+		var sp := Control.new()   # misma altura que la fila de nota: los iconos y títulos de las dos opciones quedan alineados
+		sp.custom_minimum_size = Vector2(0, 36)
+		sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_child(sp)
 	b.add_child(v)
 	return b
 
