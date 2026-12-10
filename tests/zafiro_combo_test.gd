@@ -2,11 +2,17 @@ extends SceneTree
 ## Zafiro · límite de daño en un turno con cartas de coraza. Prueba todas las manos de 6 cartas tomadas de
 ## {Escudo, Barrera de Llamas, Encogerse, Espaldarazo, Metalizar, Atrincherarse, Sacudida de Coraza}, normales y
 ## mejoradas, con 3 de Energía, sin robar y sin Bloqueo inicial, jugando cada mano en varios órdenes (el mejor cuenta;
-## también se puede dejar cartas sin jugar). Ninguna debe pasar de LIMITE de daño a un enemigo en un turno.
+## también se puede dejar cartas sin jugar). Ninguna debe pasar del límite de cada caso (LIM_BASE + 25 %) de daño a un enemigo en un turno.
 ## Uso: godot --headless --path . --script tests/zafiro_combo_test.gd [-- <límite>]
-const LIMITE := 70
+## Límites de coraza por caso [Energía, Bloqueo inicial]: LIM_BASE es el daño máximo medido con este mismo test en el
+## commit 3847d60 (antes de los ajustes de fase 2); el límite aplicado es ese valor + 25 %. Revisor: 8cf2779 (Sacudida a
+## coste 1) daba 36/63/120 sin Bloqueo inicial y hasta 220 con 10 → el test falla con esa versión.
+const LIM_CASOS := [[3, 0], [4, 0], [5, 0], [3, 10], [4, 10], [5, 10]]
+var LIM_BASE := {[3, 0]: 24, [4, 0]: 32, [5, 0]: 48, [3, 10]: 26, [4, 10]: 44, [5, 10]: 84}
 const BASE := ["zafiro_defend", "zafiro_flamebarrier", "zafiro_shrug", "zafiro_shoulder", "zafiro_metal", "zafiro_entrench", "zafiro_shatter"]
 var types: Array = []
+var energy := 3
+var init_block := 0
 var best_dmg := 0
 var best_hand := ""
 var combos := 0
@@ -24,14 +30,14 @@ func _run(G, hand: Array, order: Array) -> int:
 	var C := Eng.start_combat(G, ["crabking"])
 	C.draw = []
 	C.discard = []
-	C.pl.block = 0
+	C.pl.block = init_block
 	var e = C.enemies[0]
 	e.hp = 100000
 	e.maxHp = 100000
 	C.hand = []
 	for t in hand:
 		C.hand.append(Eng.make_card(G, t[0], t[1]))
-	C.energy = 3
+	C.energy = energy
 	var insts: Array = C.hand.duplicate()
 	for idx in order:
 		var inst = insts[idx]
@@ -67,6 +73,7 @@ const GRUPOS := {
 	"zafiro": ["zafiro_inflame", "zafiro_flex", "zafiro_warcry", "zafiro_old_blood", "zafiro_crimson_roar", "zafiro_whirl", "zafiro_quake", "zafiro_guillotine", "zafiro_colossus_wrath"],
 	"claudia": ["claudia_moon", "claudia_might", "claudia_blood_ritual", "claudia_charge", "claudia_twin_bite", "claudia_osty_claw", "claudia_double", "claudia_violet_eclipse", "claudia_osty"],
 }
+## OJO: este límite de los grupos (Lia, Zafiro Fuerza, Claudia) vale solo para 3 de Energía y manos de 5 cartas.
 const LIMITE_JEFE := 160   # = lo que ya permitía 3847d60 (180 con Puntería 5/7 se descartó)
 
 func _score(C, inst) -> float:
@@ -122,18 +129,24 @@ func _init() -> void:
 	Eng.meta_see_relic = Callable()
 	DB.extra = true
 	DB.load_all()
-	var args := OS.get_cmdline_user_args()
-	var lim: int = int(args[0]) if args.size() > 0 else LIMITE
 	for b in BASE:
 		types.append([b, false])
 		types.append([b, true])
 	var G := Eng.new_run("zafiro", {"seed": 777, "nm": 0})
 	G.deck = []
-	_rec(0, 6, [], G)
-	print("%d manos de 6 cartas; daño máximo en un turno: %d con [%s]" % [combos, best_dmg, best_hand])
-	if best_dmg > lim:
-		fails += 1
-		print("FALLA: %d > límite %d" % [best_dmg, lim])
+	for caso in LIM_CASOS:
+		energy = caso[0]
+		init_block = caso[1]
+		best_dmg = 0
+		combos = 0
+		_rec(0, 6, [], G)
+		var lim_c: int = int(ceil(LIM_BASE[caso] * 1.25))
+		print("Energía %d, Bloqueo inicial %d: %d manos; daño máximo %d (límite %d = %d de 3847d60 + 25 %%) con [%s]" % [energy, init_block, combos, best_dmg, lim_c, LIM_BASE[caso], best_hand])
+		if best_dmg > lim_c:
+			fails += 1
+			print("FALLA: %d > límite %d" % [best_dmg, lim_c])
+	energy = 3
+	init_block = 0
 	for ch in GRUPOS:
 		var G2 := Eng.new_run(ch, {"seed": 777, "nm": 0})
 		G2.deck = []

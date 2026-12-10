@@ -349,7 +349,6 @@ CARD_TUNING = {
     "claudia_double": {"fx": {"ostyHit": 2}, "up": {"fx": {"ostyHit": 3}}},
     # Ronda 4: Zafiro (Δ negativo: Torbellino, Sacudida, Atrincherarse, Aliento) sube; Toque y Guardián de Claudia bajan.
     "zafiro_whirl": {"fx": {"dmg": 6}, "up": {"fx": {"dmg": 9}}},
-    "zafiro_shatter": {"cost": 1},
     "zafiro_dragon_breath": {"fx": {"selfdmg": 1}},
     "claudia_touch": {"fx": {"dmg": 6}, "up": {"fx": {"dmg": 9, "weak": 2}}},
     "claudia_skeletal_guard": {"fx": {"summon": 7, "block": 7}, "up": {"fx": {"summon": 9, "block": 10}}},

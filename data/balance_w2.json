@@ -842,9 +842,6 @@
     }
    }
   },
-  "zafiro_shatter": {
-   "cost": 1
-  },
   "zafiro_dragon_breath": {
    "fx": {
     "selfdmg": 1
