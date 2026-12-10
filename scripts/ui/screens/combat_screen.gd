@@ -358,7 +358,7 @@ func _build_player() -> void:
 	ltw.tween_property(lethal_box, "modulate", Color(1.35, 1.15, 1.15), 0.45).set_trans(Tween.TRANS_SINE)
 	ltw.tween_property(lethal_box, "modulate", Color(0.85, 0.85, 0.85), 0.45).set_trans(Tween.TRANS_SINE)
 	player_status = HFlowContainer.new()
-	player_status.position = Vector2(-5, 386)   # más ancha que la barra de PV: 6 fichas por fila, 12 estados caben en 2 filas sobre la mano
+	player_status.position = Vector2(-5, 380)   # más ancha que la barra de PV: 6 fichas por fila, 12 estados caben en 2 filas sobre la mano
 	player_status.size = Vector2(350, 34)
 	player_status.alignment = FlowContainer.ALIGNMENT_CENTER
 	player_status.add_theme_constant_override("h_separation", 4)
@@ -484,8 +484,8 @@ func _build_hud() -> void:
 	ui_layer.add_child(undo_btn)
 	var tip_h := roundf(34.0 * UIK.text_scale)
 	tipbar = UIK.label("", 18, Color.WHITE, "bold", HORIZONTAL_ALIGNMENT_CENTER)
-	tipbar.position = Vector2(160, 62)
-	tipbar.size = Vector2(960, tip_h)
+	tipbar.position = Vector2(160, 62)   # 160..940: deja libre la esquina derecha para «Acto…» y la línea «Reto: …»
+	tipbar.size = Vector2(780, tip_h)
 	UIK.outlined(tipbar, 6)
 	ui_layer.add_child(tipbar)
 
@@ -1194,19 +1194,9 @@ func _update_player() -> void:
 	UIK.prof_add("CS._update_player", _pt)
 
 
-## Con más de 8 estados las fichas se encogen y la caja se ensancha (mismo centro) para que sigan en 2 filas
-## y no se metan bajo la mano.
+## Fichas de estado de la jugadora: 2 filas como mucho (escala mínima 0,8); lo que no cabe pasa a «+N».
 func _fit_player_status() -> void:
-	var n := 0
-	for k in C.pl.status.keys():
-		if C.pl.status[k] != 0 and DB.st.has(k):
-			n += 1
-	var sc := 1.0 if n <= 8 else (0.8 if n <= 14 else 0.65)
-	var w := 350.0 / sc
-	player_status.scale = Vector2(sc, sc)
-	player_status.size = Vector2(w, 34)
-	player_status.pivot_offset = Vector2(w / 2.0, 0.0)
-	player_status.position = Vector2(170.0 - w / 2.0, 386)
+	EnemyView.fit_status_box(player_status, 350.0, 170.0, 2, 0.8)
 
 
 ## Vista previa: daño total anunciado por los enemigos y cuánto llegaría a tus PV con el Bloqueo actual.
@@ -1483,7 +1473,8 @@ func _update_tip() -> void:
 	if tipbar.text != t:
 		tipbar.text = t
 		if t != "":
-			UIK.fit_title(tipbar, 940.0, 12)
+			tipbar.remove_theme_font_size_override("font_size")   # fit_title solo baja: el texto largo anterior no debe dejarlo pequeño
+			UIK.fit_title(tipbar, 770.0, 11)
 	tipbar.visible = t != ""
 
 

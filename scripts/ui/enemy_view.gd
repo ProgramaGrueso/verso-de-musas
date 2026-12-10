@@ -267,18 +267,56 @@ func _rebuild_status() -> void:
 	UIK.prof_add("EnemyView._rebuild_status", _pt)
 
 
-## Con 7 o más estados las fichas se encogen (misma caja, más por fila) para que sigan en 2 filas sobre la mano
-## sin invadir a los enemigos vecinos.
+## Fichas de estado del enemigo: una sola fila (dos con texto al 100 %) para que nunca queden bajo la mano ni el
+## botón de fin de turno. Se encogen hasta 0,7; lo que aun así no cabe pasa a una ficha «+N» con su tooltip.
 func _fit_status() -> void:
-	var n := 0
-	for k in e.status.keys():
-		if e.status[k] != 0 and DB.st.has(k):
-			n += 1
-	var sc := 1.0 if n <= 6 else (0.7 if n <= 10 else 0.55)
-	status_box.scale = Vector2(sc, sc)
-	status_box.size = Vector2(status_box.size.x if sc == 1.0 else _box_w / sc, 34)
-	status_box.pivot_offset = Vector2(status_box.size.x / 2.0, 0.0)
-	status_box.position.x = _box_w / 2.0 - status_box.size.x / 2.0
+	var rows := 2 if is_equal_approx(UIK.text_scale, 1.0) else 1
+	fit_status_box(status_box, _box_w, _box_w / 2.0, rows, 0.7)
+
+
+## Ajusta una caja de fichas (HFlowContainer) a `rows` filas: elige la mayor escala (1 ➜ min_sc) en la que caben todas;
+## si ni con min_sc, muestra cap-1 fichas y un «+N». `cx` es el centro horizontal, `w` el ancho de diseño.
+static func fit_status_box(box: Control, w: float, cx: float, rows: int, min_sc: float) -> void:
+	var chips := []
+	for c in box.get_children():
+		if c.has_meta("st_more"):
+			box.remove_child(c)
+			c.queue_free()
+		elif c.has_meta("st_key") and not c.is_queued_for_deletion():
+			c.visible = true
+			chips.append(c)
+	var n := chips.size()
+	var sc := 1.0
+	var cap := n
+	if n > 0:
+		var cw := 0.0
+		for c in chips:
+			cw = maxf(cw, (c as Control).get_combined_minimum_size().x)
+		var chosen := false
+		for cand in [1.0, 0.85, 0.7, 0.55]:
+			if cand < min_sc - 0.001:
+				continue
+			sc = cand
+			cap = int(floorf((w / sc + 4.0) / (cw + 4.0))) * rows
+			if n <= cap:
+				chosen = true
+				break
+		if not chosen:
+			var hidden := []
+			for i in range(maxi(cap - 1, 0), n):
+				chips[i].visible = false
+				hidden.append("%s %d" % [Eng.st_name(chips[i].get_meta("st_key")), chips[i].get_meta("st_val")])
+			var more := UIK.label("+%d" % hidden.size(), 15, Color("#f0cf7a"), "bold")
+			var p := PanelContainer.new()
+			p.add_theme_stylebox_override("panel", _chip_style(false))
+			p.add_child(more)
+			p.set_meta("st_more", true)
+			UIK.tip(p, "\n".join(hidden))
+			box.add_child(p)
+	box.scale = Vector2(sc, sc)
+	box.size = Vector2(w / sc, 34)
+	box.pivot_offset = Vector2(w / sc / 2.0, 0.0)
+	box.position.x = cx - w / sc / 2.0
 
 
 ## Firma de lo que pintan las fichas de estado (las que se ven: valor distinto de 0 y estado conocido, en orden).

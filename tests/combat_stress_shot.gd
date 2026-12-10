@@ -79,19 +79,30 @@ func _scenario(tag: String, nm: int, ids: Array, hand_n: int, ch: String, potion
 	await wait(1.0)
 	await shot(tag)
 	_check(cs.card_views.size() == C.hand.size(), "%s: vistas == mano (%d/%d)" % [tag, cs.card_views.size(), C.hand.size()])
-	# geometría: las fichas de estado visibles no pueden quedar tapadas por la mano (la mano empieza hacia y=495 en los extremos)
-	var lim := 495.0
-	var pb := cs.player_status
-	for c in pb.get_children():
-		if not c.is_queued_for_deletion():
-			var r: Rect2 = c.get_global_rect()
-			_check(r.end.y <= lim + 1.0, "%s: ficha de estado del jugador por debajo de la mano (y=%.0f)" % [tag, r.end.y])
+	# geometría: ninguna ficha de estado visible puede tocar el botón de fin de turno ni las cartas de la mano
+	var boxes := [["jugadora", cs.player_status]]
 	for e in C.enemies:
 		var ev: EnemyView = cs._enemy_view(e)
 		if ev != null:
-			for c in ev.status_box.get_children():
-				if not c.is_queued_for_deletion():
-					_check(c.get_global_rect().end.y <= lim + 1.0, "%s: ficha de estado de %s por debajo de la mano (y=%.0f)" % [tag, e.name, c.get_global_rect().end.y])
+			boxes.append([e.name, ev.status_box])
+	var blockers := [["botón fin de turno", cs.end_btn.get_global_rect()]]
+	for uid in cs.card_views.keys():
+		var cv: CardView = cs.card_views[uid]
+		if is_instance_valid(cv):
+			var r0: Rect2 = cv.get_global_rect()
+			blockers.append(["carta", Rect2(r0.position + Vector2(16, 16), r0.size - Vector2(32, 32))])
+	var n_chips := 0
+	for bx in boxes:
+		for c in bx[1].get_children():
+			if c.is_queued_for_deletion() or not (c as Control).visible:
+				continue
+			n_chips += 1
+			var r: Rect2 = (c as Control).get_global_rect()
+			for bl in blockers:
+				if r.intersects(bl[1]):
+					_check(false, "%s: ficha de %s solapa con %s (%s vs %s)" % [tag, bx[0], bl[0], str(r), str(bl[1])])
+					break
+	_check(n_chips > 0, "%s: hay fichas que medir" % tag)
 	Nav.title()
 	await wait(0.3)
 
@@ -162,10 +173,10 @@ func _ready() -> void:
 	await _scenario("pot3_3en_mano7", 0, ["dockrat", "jelly", "crab"], 7, "irene", 3, 8, 3)
 	await _scenario("pot2_5en_mano10", 5, ["dockrat", "jelly", "crab", "ghostpirate", "minicrab"], 10, "irene", 2, 12, 3)
 	await _pause_checks()
-	await _set_scale(1.3, Vector2i(1600, 900))
-	await _scenario("pot1_12est_130_1600", 8, ["wasp", "drone", "drone", "nurse"], 10, "claudia", 1, 12, 7)
-	await _set_scale(1.3, Vector2i(2560, 1440))
-	await _scenario("pot1_12est_130_2560", 8, ["wasp", "drone", "drone", "nurse"], 10, "claudia", 1, 12, 7)
+	for w in [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(2560, 1440)]:
+		await _set_scale(1.3, w)
+		await _scenario("130_%dx%d_4en_4est" % [w.x, w.y], 8, ["wasp", "drone", "drone", "nurse"], 10, "claudia", 1, 12, 4)
+		await _scenario("130_%dx%d_enemigo12est" % [w.x, w.y], 8, ["wasp", "drone", "drone", "nurse"], 10, "claudia", 1, 12, 12)
 	await _set_scale(1.0, Vector2i(1280, 720))
 	print("RESULTADO: %d ok, %d fallan" % [_ok, _fail])
 	get_tree().quit(0 if _fail == 0 else 1)
