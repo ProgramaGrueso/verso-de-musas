@@ -320,6 +320,7 @@ func scr(tag: String, build: Callable, hold: bool = false) -> void:
 	bug = tag
 	build.call()
 	await _settle(14 if hold else 12)
+	_land_cards(Main.I.screen)
 	if hold:
 		await _frames(30)   # deja terminar fundidos y tweens de vuelta al tamaño normal
 	n_screens += 1
@@ -327,6 +328,21 @@ func scr(tag: String, build: Callable, hold: bool = false) -> void:
 	if Main.I.top != null and Main.I.top.visible:
 		_measure_now(Main.I.top)
 	await _shot_now(tag)
+
+
+## La mano de combate entra con tweens de 0,2 s (retraso 0,06 s por carta) y en abanico (rotación). Medir tras
+## N fotogramas dependía del reloj: en una máquina rápida (o sin carga) la última carta seguía transparente o a
+## escala <0,95 y no se medía (2062 comprobaciones); con carga sí (2066 o más). Se terminan los tweens a mano
+## y se miden las cartas derechas: la caja alineada a los ejes de una carta girada se sale de su padre 2-5 px
+## sin que haya ningún defecto (el contenido gira con la carta).
+func _land_cards(n: Node) -> void:
+	if n is CardView:
+		var tw = n.get_meta("lay_tw") if n.has_meta("lay_tw") else null
+		if tw is Tween and tw.is_valid():
+			tw.custom_step(10.0)
+		(n as CardView).rotation = 0.0
+	for ch in n.get_children():
+		_land_cards(ch)
 
 
 func _measure(root: Node) -> void:
