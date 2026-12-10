@@ -340,6 +340,7 @@ static func start_combat(G, ids: Array, opts: Dictionary = {}) -> Dictionary:
 	relic_hook(C, "onCombatStart")
 	Favors.on_combat_start(C)
 	apply_perm(C)
+	Pacts.on_combat_start(C)
 	if (G.nm or DB.extra) and nmods(G).wound:
 		add_cards(C, "wound", int(nmods(G).wound), "draw")
 	for e in C.enemies:
@@ -1446,6 +1447,7 @@ static func combat_reward(G, tier: String) -> Dictionary:
 	var roll := rnd(G) < (0.4 if tier == "normal" else 0.6)
 	if roll and G.potions.has(null):
 		rew.potion = pick(G, DB.potions.keys())
+	Pacts.on_reward(G, tier, rew)
 	return rew
 
 static func _relic_candidates(G, rarity: String) -> Array:

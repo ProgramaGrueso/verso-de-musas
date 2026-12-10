@@ -454,6 +454,19 @@ EVENTS = [
     {"id": "cera_memoria", "title": "La Cera Recuerda", "img": "🕯️", "act": 3, "once": True, "weight": 0.22,
      "text": "Un banco de cera tibia conserva la forma de las cartas que tocas. Las figuras cambian bajo tus dedos como si el panal recordara otra versión de tu viaje.",
      "ap": "a warm beeswax worktable holding luminous card shaped impressions, gentle golden steam, amber workshop inside a giant hive"},
+    # --- Rejuego: raros con consecuencia posterior (scripts/engine/pacts.gd). «bg»: fondo ya existente que reutilizan.
+    {"id": "faro_sumergido", "title": "El Faro Sumergido", "img": "🗼", "act": 1, "once": True, "weight": 0.3, "bg": "kraken",
+     "text": "Bajo el muelle, la torre de un faro sigue en pie con la lámpara apagada. La escalera está seca. El mecanismo gira sin hacer ruido, como si alguien lo engrasara cada noche."},
+    {"id": "prestamista", "title": "Prestamista de las Mareas", "img": "📜", "act": 1, "once": True, "weight": 0.3, "bg": "jugador",
+     "text": "Una voz amable te llama por tu nombre desde una mesa llena de contratos. \"Todo el mundo me debe algo. Es lo más parecido que tengo a una familia.\""},
+    {"id": "semilla_dormida", "title": "La Semilla Dormida", "img": "🌰", "act": 2, "once": True, "weight": 0.3, "bg": "hadas",
+     "text": "En el centro de un claro, una semilla del tamaño de un puño respira. Está tibia. Cabe un bosque entero dentro, si alguien le presta tiempo y un poco de sangre."},
+    {"id": "cazador_sin_sombra", "title": "El Cazador sin Sombra", "img": "🏹", "act": 2, "once": True, "weight": 0.3, "bg": "duelo",
+     "text": "El sol cae de lleno sobre el cazador y el suelo a sus pies sigue claro. \"La perdí apostando. Puedes cazar por mí o prestarme la tuya. Pago bien en ambos casos.\""},
+    {"id": "ultima_vela", "title": "La Última Vela", "img": "🕯️", "act": 3, "once": True, "weight": 0.3, "bg": "altar",
+     "text": "Miles de velas apagadas cubren una galería de cera. Solo queda una encendida y su llama se inclina hacia ti, aunque no hay corriente."},
+    {"id": "heredera_dormida", "title": "La Heredera Dormida", "img": "🐝", "act": 3, "once": True, "weight": 0.3, "bg": "panal",
+     "text": "En una celda sellada duerme una larva con una corona diminuta. La rodea la jalea más pura de la colmena. Al acercarte, mueve los labios: pide un cuento."},
 ]
 
 # Descripciones para los iconos (se copian a tools/gen_icons.py).

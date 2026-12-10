@@ -541,6 +541,7 @@ func _build_run(G):
 	var perm = G.get("perm")
 	if perm != null and not (perm is Dictionary):
 		G.erase("perm")
+	Pacts.sanitize(G)
 	return G
 
 
