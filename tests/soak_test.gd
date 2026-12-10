@@ -5,6 +5,15 @@ extends Node
 ##
 ## Uso: godot --headless --path . res://tests/soak_test.tscn -- [n_partidas=50]
 
+## Límite absoluto de memoria estática (MB) en la partida 10 y al final: el delta solo no vio que be72bc5 retenía
+## 955 MB desde la primera partida. 3177c2e midió 92,6 MB en la partida 10 y 103,5 / 111,1 MB al final con
+## 50 / 200 partidas; el límite es eso +15 % (el contenido nuevo de la oleada 4 suma ~10 %).
+const MEM_ABS_MAX_MB := 110.0
+## El final depende del nº de partidas porque el contenido de la oleada 4 crece despacio con ellas: 3177c2e da
+## 103,5 MB (50 partidas) y 111-114 MB (200); con +15 % y el contenido nuevo, 128 MB hasta 50 y 140 MB con 200.
+static func mem_end_max(n_runs: int) -> float:
+	return 128.0 if n_runs <= 50 else 140.0
+
 var _ok := 0
 var _fail := 0
 
@@ -179,6 +188,8 @@ func _ready() -> void:
 	_check(total_combats >= n_runs, "soak: se jugaron >= %d combates (%d)" % [n_runs, total_combats])
 	_check(save_ok == n_runs, "soak: guardado/carga integro en %d/%d partidas" % [save_ok, n_runs])
 	_check(obj_10 == 0 or obj_delta < 800, "soak: sin fuga acumulada de objetos (delta=%+d)" % obj_delta)
+	_check(mem_10 == 0.0 or mem_10 < MEM_ABS_MAX_MB, "soak: memoria estatica absoluta en la partida 10 < %.0f MB (%.1f)" % [MEM_ABS_MAX_MB, mem_10])
+	_check(mem_end < mem_end_max(n_runs), "soak: memoria estatica absoluta al final < %.0f MB (%.1f)" % [mem_end_max(n_runs), mem_end])
 	_check(mem_10 == 0.0 or mem_delta < 40.0, "soak: sin fuga acumulada de memoria estatica (delta=%+.1f MB)" % mem_delta)
 
 	Meta.clear_save()
