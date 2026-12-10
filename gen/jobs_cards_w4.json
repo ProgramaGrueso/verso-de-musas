@@ -1,0 +1,302 @@
+[
+ {
+  "kind": "image",
+  "name": "card_zafiro_hungry_blade",
+  "lora": "miranda_capurro_krea2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41001,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. a greatsword biting deep into a monster while a thread of crimson light flows from the wound back into her armored chest, red cape snapping, torn battlefield at dusk. The heroine: a single young woman, miranda_capurro, with a photorealistic sharply defined real human face, intense dark eyes, dark brown hair pulled back, wearing dark ornate plate armor with a long torn red cape and wielding a big greatsword. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_zafiro_wall_breaker",
+  "lora": "miranda_capurro_krea2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41002,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. bracing behind a huge tower shield and then hurling its whole weight forward in a shockwave that topples a line of soldiers, dust and flying splinters. The heroine: a single young woman, miranda_capurro, with a photorealistic sharply defined real human face, intense dark eyes, dark brown hair pulled back, wearing dark ornate plate armor with a long torn red cape and wielding a big greatsword. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_zafiro_crimson_roar",
+  "lora": "miranda_capurro_krea2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41003,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. roaring with a bleeding gash on her forearm while a crimson shockwave makes a crowd of enemies shrink back, eyes blazing, ash falling. The heroine: a single young woman, miranda_capurro, with a photorealistic sharply defined real human face, intense dark eyes, dark brown hair pulled back, wearing dark ornate plate armor with a long torn red cape and wielding a big greatsword. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_zafiro_colossus_wrath",
+  "lora": "miranda_capurro_krea2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41004,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. three huge sweeping slashes of her greatsword leaving triple red arcs that cut through an entire army, ground splitting, a giant's shadow looming behind her. The heroine: a single young woman, miranda_capurro, with a photorealistic sharply defined real human face, intense dark eyes, dark brown hair pulled back, wearing dark ornate plate armor with a long torn red cape and wielding a big greatsword. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_lia_sow_blades",
+  "lora": "staryuuki_krea2_v2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41005,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. stabbing a dagger into a guard while her other hand scatters small silver knives that sink into the dark earth like seeds, moonlit garden wall. The heroine: a single young woman, staryuuki, with a photorealistic sharply defined real human face, grey-green eyes, black hair with straight bangs, wearing a black hooded jacket with leather straps and carrying curved daggers. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_lia_melt_arms",
+  "lora": "staryuuki_krea2_v2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41006,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. at a glowing forge she melts down a broken sword and a rusty axe and hammers them into a fan of fresh thin daggers, orange sparks, dark smithy. The heroine: a single young woman, staryuuki, with a photorealistic sharply defined real human face, grey-green eyes, black hair with straight bangs, wearing a black hooded jacket with leather straps and carrying curved daggers. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_lia_chain_edges",
+  "lora": "staryuuki_krea2_v2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41007,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. catching a thrown dagger mid-air and flicking it onward in one fluid motion, a chain of silver blades linked by streaks of motion, rooftop at night. The heroine: a single young woman, staryuuki, with a photorealistic sharply defined real human face, grey-green eyes, black hair with straight bangs, wearing a black hooded jacket with leather straps and carrying curved daggers. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_lia_armory",
+  "lora": "staryuuki_krea2_v2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41008,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. standing in a secret armory walled with hundreds of gleaming daggers on racks, whetting one blade with a smile, lantern light on steel. The heroine: a single young woman, staryuuki, with a photorealistic sharply defined real human face, grey-green eyes, black hair with straight bangs, wearing a black hooded jacket with leather straps and carrying curved daggers. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_claudia_last_breath",
+  "lora": "karen_krea2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41009,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. a pale ghostly exhalation streaming from her lips and striking a monster as a violet wisp, a candle going out beside her, crypt. The heroine: a single pale gothic young woman, karen_character, with a photorealistic sharply defined real human face, long straight black hair with bangs, wearing a black coat with a fur collar, gold trim and red lining, accompanied by a ghostly skeletal left hand. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_claudia_paper_offering",
+  "lora": "karen_krea2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41010,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. feeding old spell pages into a black brazier where they burn with violet fire, the ghostly skeletal hand gathering the ashes, dim archive. The heroine: a single pale gothic young woman, karen_character, with a photorealistic sharply defined real human face, long straight black hair with bangs, wearing a black coat with a fur collar, gold trim and red lining, accompanied by a ghostly skeletal left hand. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_claudia_somber_feast",
+  "lora": "karen_krea2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41011,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. seated at a long candlelit table laid with bones and black wine while pale wisps drift into her chalice, the skeletal hand lifting a plate, gothic hall. The heroine: a single pale gothic young woman, karen_character, with a photorealistic sharply defined real human face, long straight black hair with bangs, wearing a black coat with a fur collar, gold trim and red lining, accompanied by a ghostly skeletal left hand. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_claudia_living_crypt",
+  "lora": "karen_krea2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41012,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. a vast crypt opening around her as stone coffins swing wide and spirits stream out to circle her in violet light, the ghostly hand cupped beneath them. The heroine: a single pale gothic young woman, karen_character, with a photorealistic sharply defined real human face, long straight black hair with bangs, wearing a black coat with a fur collar, gold trim and red lining, accompanied by a ghostly skeletal left hand. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_aurora_fleeting_glint",
+  "lora": "SadieS_SoloLoRA_Kr2v1.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41013,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. snapping a mirror fan shut with a flash of reflected sunlight that stings an enemy's eyes, golden sparks, sunlit courtyard. The heroine: a single young woman with a photorealistic, sharply defined real human face, symmetrical honey-amber eyes, bronze tan skin, wavy chestnut hair with golden combs, saffron and gold silk dancer outfit, gold jewelry, holding large gold filigree folding hand fans with mirror facets. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_aurora_solar_dome",
+  "lora": "SadieS_SoloLoRA_Kr2v1.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41014,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. a translucent dome of golden light blooming around her as she spins with fans spread, enemies outside recoiling from the glare, marble plaza at noon. The heroine: a single young woman with a photorealistic, sharply defined real human face, symmetrical honey-amber eyes, bronze tan skin, wavy chestnut hair with golden combs, saffron and gold silk dancer outfit, gold jewelry, holding large gold filigree folding hand fans with mirror facets. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_aurora_broken_prism",
+  "lora": "SadieS_SoloLoRA_Kr2v1.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41015,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. shattering a great crystal prism with a fan strike so shards scatter rainbow beams of light that slash across a crowd of enemies, temple hall. The heroine: a single young woman with a photorealistic, sharply defined real human face, symmetrical honey-amber eyes, bronze tan skin, wavy chestnut hair with golden combs, saffron and gold silk dancer outfit, gold jewelry, holding large gold filigree folding hand fans with mirror facets. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_aurora_sun_verdict",
+  "lora": "SadieS_SoloLoRA_Kr2v1.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41016,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. arms raised as a column of white-gold sunlight pours from a broken dome onto the enemy host, fans open like a halo, blinding radiance, dust of gold. The heroine: a single young woman with a photorealistic, sharply defined real human face, symmetrical honey-amber eyes, bronze tan skin, wavy chestnut hair with golden combs, saffron and gold silk dancer outfit, gold jewelry, holding large gold filigree folding hand fans with mirror facets. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_irene_brass_gag",
+  "lora": "RLY-thot_shot-KREA2-irena-v1.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41017,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. snapping a brass clamp and spring-loaded plate over a snarling creature's jaws with a clack, steam venting, clockwork workshop. The heroine: a single young clockwork doll woman, rlyirena, with a photorealistic sharply defined real human face, symmetrical light blue-grey eyes, long wavy blonde hair, dusty rose pink Victorian lace dress, white lace-up boots and a large brass winding key on her back. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_irene_bench_tuning",
+  "lora": "RLY-thot_shot-KREA2-irena-v1.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41018,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. at a lamplit workbench winding her own brass key with one hand while the other tightens a tiny screw in her wrist, springs and cogs laid out in rows. The heroine: a single young clockwork doll woman, rlyirena, with a photorealistic sharply defined real human face, symmetrical light blue-grey eyes, long wavy blonde hair, dusty rose pink Victorian lace dress, white lace-up boots and a large brass winding key on her back. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_irene_mechanical_det",
+  "lora": "RLY-thot_shot-KREA2-irena-v1.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41019,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. her overwound spring snapping with a burst of loose cogs and steam that tears through a crowd of enemies, a hairline crack across her porcelain cheek, brass cathedral. The heroine: a single young clockwork doll woman, rlyirena, with a photorealistic sharply defined real human face, symmetrical light blue-grey eyes, long wavy blonde hair, dusty rose pink Victorian lace dress, white lace-up boots and a large brass winding key on her back. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_irene_chain_mechanism",
+  "lora": "RLY-thot_shot-KREA2-irena-v1.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41020,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. behind her a vast machine of interlocking gears and hanging chains ticking in rhythm while she rests one hand on a great lever, golden light between the teeth of the cogs. The heroine: a single young clockwork doll woman, rlyirena, with a photorealistic sharply defined real human face, symmetrical light blue-grey eyes, long wavy blonde hair, dusty rose pink Victorian lace dress, white lace-up boots and a large brass winding key on her back. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_selene_tide_relay",
+  "lora": "RLY-thot_shot-KREA2-jada-v11-trigger-rlyjada.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41021,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. releasing a glowing orb of water that crashes into an enemy while a new blue orb forms in her palm, relay of waves in a moonlit cave pool. The heroine: a single young woman, rlyjada, with a photorealistic sharply defined real human face, dark brown eyes, long wavy dark brown hair, a flowing deep teal-blue silk gown with white-silver trim and a necklace of large white pearls, barefoot. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_selene_sunken_hollow",
+  "lora": "RLY-thot_shot-KREA2-jada-v11-trigger-rlyjada.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41022,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. kneeling at the edge of a black circular pit in a sea floor ruin, a dark glowing orb rising from it while the water around her bends inward, bioluminescent depths. The heroine: a single young woman, rlyjada, with a photorealistic sharply defined real human face, dark brown eyes, long wavy dark brown hair, a flowing deep teal-blue silk gown with white-silver trim and a necklace of large white pearls, barefoot. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_selene_burst_pearl",
+  "lora": "RLY-thot_shot-KREA2-jada-v11-trigger-rlyjada.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41023,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. cracking a large white pearl between her fingers so it bursts into a ring of light and spray, pearls scattering, teal twilight beach. The heroine: a single young woman, rlyjada, with a photorealistic sharply defined real human face, dark brown eyes, long wavy dark brown hair, a flowing deep teal-blue silk gown with white-silver trim and a necklace of large white pearls, barefoot. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_selene_final_torrent",
+  "lora": "RLY-thot_shot-KREA2-jada-v11-trigger-rlyjada.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41024,
+  "strength": 0.85,
+  "prompt": "Painterly fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, stylized painted environment and effects (not a photograph), only her face and skin are realistic and sharply defined. all her orbs bursting at once into a roaring column of seawater that thunders across a battlefield, she stands calm in the centre, storm light on spray. The heroine: a single young woman, rlyjada, with a photorealistic sharply defined real human face, dark brown eyes, long wavy dark brown hair, a flowing deep teal-blue silk gown with white-silver trim and a necklace of large white pearls, barefoot. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_neu_chained_strike",
+  "lora": "karen_krea2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41025,
+  "strength": 0,
+  "prompt": "Painterly dark fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, dramatic lighting, no people facing the camera, a second sword stroke landing right behind the first, two sparks linked by a streak of light on an iron shield, forge floor. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_neu_bramble",
+  "lora": "karen_krea2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41026,
+  "strength": 0,
+  "prompt": "Painterly dark fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, dramatic lighting, no people facing the camera, a wall of thick thorned brambles erupting from a muddy road, red thorns glistening, torn banners in the thicket. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_neu_fencing_step",
+  "lora": "karen_krea2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41027,
+  "strength": 0,
+  "prompt": "Painterly dark fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, dramatic lighting, no people facing the camera, a gloved hand thrusting a thin rapier forward in a quick lunge, the blade tip leaving a bright trail of light, cobbled courtyard at dawn, no face visible. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_neu_red_iron",
+  "lora": "karen_krea2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41028,
+  "strength": 0,
+  "prompt": "Painterly dark fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, dramatic lighting, no people facing the camera, a glowing red-hot sword blade lifted from a forge coals, drops of molten metal and a scorched glove, smoke curling. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_neu_slow_sap",
+  "lora": "karen_krea2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41029,
+  "strength": 0,
+  "prompt": "Painterly dark fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, dramatic lighting, no people facing the camera, golden sap slowly beading from a cracked ancient tree trunk and dripping into a mossy hollow, tiny green shoots growing, soft forest light. No text, no watermark."
+ },
+ {
+  "kind": "image",
+  "name": "card_neu_war_harvest",
+  "lora": "karen_krea2.safetensors",
+  "w": 512,
+  "h": 384,
+  "seed": 41030,
+  "strength": 0,
+  "prompt": "Painterly dark fantasy digital illustration, concept art for a card game, visible brush strokes, rich saturated colors, dramatic lighting, no people facing the camera, a great curved war scythe resting in a field of broken spears and banners at sunset, one golden sprout growing through the blade. No text, no watermark."
+ }
+]
