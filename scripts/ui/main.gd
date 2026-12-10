@@ -22,9 +22,9 @@ const KEY_ACTIONS := [
 	["agotadas", "Agotadas", KEY_X],   # loc
 	["deshacer", "Deshacer la última carta", KEY_Z],   # loc
 ]
-## No se pueden asignar: navegación, confirmar/cancelar, 1–9 (elegir carta), F1, F11 y modificadores.
+## No se pueden asignar: navegación, confirmar/cancelar, 0–9 (elegir carta), F1, F11 y modificadores.
 const KEYS_RESERVED := [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_TAB, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE,
-	KEY_ESCAPE, KEY_F1, KEY_F11, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9,
+	KEY_ESCAPE, KEY_F1, KEY_F11, KEY_0, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9,
 	KEY_SHIFT, KEY_CTRL, KEY_ALT, KEY_META, KEY_CAPSLOCK, KEY_NUMLOCK, KEY_BACKSPACE, KEY_UNKNOWN]
 ## Tope del tamaño del texto al construir ciertas pantallas (vacío: combate, eventos y el resto escalan hasta 130 %).
 const SCREEN_MAX_TEXT_SCALE := {}
@@ -486,7 +486,7 @@ static func key_default(id: String) -> int:
 ## Tecla que usa ahora la acción `id` (la elegida en Opciones o la de defecto).
 static func key_of(id: String) -> int:
 	var m = Meta.settings.get("keys", {})
-	if m is Dictionary and m.has(id):
+	if m is Dictionary and m.has(id) and not (int(m[id]) in KEYS_RESERVED):   # un perfil antiguo con una tecla hoy reservada (0) vuelve a la de defecto
 		return int(m[id])
 	return key_default(id)
 

@@ -545,6 +545,11 @@ func _sleep(secs: float) -> void:
 		await get_tree().process_frame
 
 
+## La pantalla se cerró (o el combate se vació) mientras una corrutina esperaba.
+func _gone() -> bool:
+	return not _running or C.is_empty()
+
+
 func _pause_open() -> bool:
 	if Main.I == null or Main.I.overlay_host == null:
 		return false
@@ -1933,6 +1938,8 @@ func _use_potion_now(slot: int, target) -> void:
 	Eng.use_potion(C, slot, target)
 	_render_all()
 	await _sleep(0.35)
+	if _gone():
+		return
 	if await _check_end():
 		return
 	busy = false
@@ -2218,6 +2225,8 @@ func _play_now(inst: Dictionary, target) -> void:
 	sprite.play(_anim_for(d))
 	if d.type == "attack" or d.fx.get("ostyHit", 0):
 		await _sleep(0.26 if (not Eng.is_x(d.cost) and d.cost >= 2) else 0.18)
+		if _gone():
+			return
 	if not Eng.play_card(C, inst.uid, target):
 		busy = false
 		_undo = {}
@@ -2232,8 +2241,12 @@ func _play_now(inst: Dictionary, target) -> void:
 		_play_sfx("buff")
 	_render_all()
 	await _sleep(0.26)
+	if _gone():
+		return
 	if C.prompt != null:
 		await _handle_prompt()
+		if _gone():
+			return
 	if await _check_end():
 		return
 	busy = false
@@ -2272,7 +2285,7 @@ func _end_turn() -> void:
 	_play_sfx("enemyTurn")
 	await _sleep(0.8)
 	for e in C.enemies.duplicate():
-		if C.is_empty():
+		if _gone():
 			return
 		if e.hp <= 0 or C.over != "":
 			continue
@@ -2285,9 +2298,13 @@ func _end_turn() -> void:
 			else:
 				ev.act_buff()
 		await _sleep(0.28 if atk else 0.2)
+		if _gone():
+			return   # «Guardar y salir» desde la pausa a mitad del turno enemigo: la pantalla ya no existe
 		Eng.run_enemy_turn(C, e)
 		_render_all()
 		await _sleep((it.get("hits", 1) * 0.26 + 0.28) if atk else 0.38)
+		if _gone():
+			return
 		if C.over != "":
 			break
 	if C.is_empty():
@@ -2317,6 +2334,8 @@ func _check_end() -> bool:
 		_play_sfx("win")
 		_banner(tr("¡Victoria!"))
 		await _sleep(1.1)
+		if _gone():
+			return true
 		_finish_win()
 	else:
 		# ids, no nombres: el historial se lee luego en el idioma activo (DB.death_by_text)
@@ -2341,6 +2360,8 @@ func _check_end() -> bool:
 			if _running:
 				_play_sfx("lose"))
 		await _sleep(2.3)
+		if _gone():
+			return true
 		Nav.game_over()
 	return true
 

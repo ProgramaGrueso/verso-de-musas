@@ -1,15 +1,21 @@
 extends Node
-## Combate en situaciones límite (ranuras de poción 1/2/3, 4-5 enemigos, muchos estados, mano de 10) con
-## capturas y comprobaciones de que el drag/fin de turno/pausa no dejan el combate colgado.
-## Uso: godot --path . res://tests/combat_stress_shot.tscn -- <dir_salida> [lang]
-## (con ventana para las capturas; en headless solo corre las comprobaciones.)
+## Combate en situaciones límite: ranuras de poción, 4-5 enemigos, muchos estados, mano de 10, texto al 130 %
+## y resoluciones grandes (capturas), más comprobaciones deterministas de arrastre, fin de turno y pausa:
+##  · fin de turno con una carta en arrastre la suelta;
+##  · con la pausa abierta a mitad del turno enemigo ni los PV ni el turno cambian (mucho más que el turno enemigo);
+##    al cerrarla el turno avanza y el enemigo pega;
+##  · «Guardar y salir» desde la pausa a mitad del turno enemigo no deja corrutinas sobre una pantalla liberada.
+## Uso: godot --path . res://tests/combat_stress_shot.tscn -- <dir_salida> [lang]   (ventana: capturas + comprobaciones)
+##      godot --headless --path . res://tests/combat_stress_shot.tscn               (solo comprobaciones)
 
 var out := "/tmp/combat_stress"
 var _ok := 0
 var _fail := 0
+var headless := DisplayServer.get_name() == "headless"
 
 
 func _check(c: bool, m: String) -> void:
+	print("  ", "ok " if c else "FALLA ", m) if OS.get_environment("VERBOSE") != "" else null
 	if c:
 		_ok += 1
 	else:
@@ -23,55 +29,119 @@ func wait(s: float) -> void:
 
 func shot(tag: String) -> void:
 	await wait(0.8)
+	if headless:
+		return   # frame_post_draw no se emite sin render
 	await RenderingServer.frame_post_draw
-	if DisplayServer.get_name() != "headless":
-		get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out, tag])
+	get_viewport().get_texture().get_image().save_png("%s/%s.png" % [out, tag])
 
 
-func _scenario(tag: String, nm: int, ids: Array, hand_n: int, ch: String = "irene") -> void:
+func _set_scale(s: float, w: Vector2i) -> void:
+	UIK.text_scale = s
+	Meta.settings["text_scale"] = s
+	if not headless:
+		get_window().size = w
+	await wait(0.4)
+
+
+func _start(ch: String, nm: int, ids: Array, potions: int) -> CombatScreen:
 	var G := Eng.new_run(ch, {"seed": 11, "nm": nm})
 	Meta.run = G
 	G.map = RunGen.gen_map_game(G)
+	while G.potions.size() > potions:
+		G.potions.pop_back()
 	for p in G.potions.size():
 		G.potions[p] = DB.potions.keys()[p % DB.potions.size()]
 	Nav.combat(ids, "normal")
 	await wait(1.2)
-	var cs: CombatScreen = Main.I.screen
+	return Main.I.screen
+
+
+func _scenario(tag: String, nm: int, ids: Array, hand_n: int, ch: String, potions: int, pl_states: int, en_states: int) -> void:
+	var cs: CombatScreen = await _start(ch, nm, ids, potions)
+	var G = Meta.run
 	var C: Dictionary = cs.C
-	for k in ["strength", "dexterity", "weak", "vulnerable", "frail", "poison", "thorns", "metallicize", "barricade", "demon", "combust", "noxious", "accuracy", "cuts", "glow", "heat", "mirage", "cuerda", "resorte", "tictac", "precision", "maestro", "resonancia", "marea_alta"]:
-		if DB.st.has(k):
+	var pks := ["strength", "dexterity", "weak", "vulnerable", "frail", "poison", "thorns", "metallicize", "barricade", "demon", "combust", "noxious", "accuracy", "cuts", "glow", "heat", "mirage", "cuerda", "resorte", "tictac", "precision", "maestro", "resonancia", "marea_alta"]
+	var n := 0
+	for k in pks:
+		if DB.st.has(k) and n < pl_states:
 			C.pl.status[k] = 3
+			n += 1
 	for e in C.enemies:
-		for k in ["vulnerable", "weak", "poison", "strength", "thorns", "glow", "frail"]:
-			e.status[k] = 2
-	var ids_c := DB.cards.keys().filter(func(i): return DB.cards[i].cls == DB.characters[ch].get("cls", ch) or true)
+		n = 0
+		for k in pks:
+			if DB.st.has(k) and n < en_states:
+				e.status[k] = 2
+				n += 1
+	var ids_c := DB.cards.keys()
 	while C.hand.size() < hand_n:
 		C.hand.append(Eng.make_card(G, ids_c[(C.hand.size() * 7) % ids_c.size()], C.hand.size() % 2 == 0))
 	cs._render_all()
 	await wait(1.0)
 	await shot(tag)
-	_check(is_instance_valid(cs) and cs.card_views.size() == C.hand.size(), "%s: vistas == mano (%d/%d)" % [tag, cs.card_views.size(), C.hand.size()])
-	# arrastre + fin de turno por teclado/mando: no debe quedar el gesto colgado
-	if hand_n >= 1 and not C.hand.is_empty():
-		var v: CardView = cs.card_views[C.hand[0].uid]
-		cs._press_card = v
-		cs._dragging = true
-		cs._drag_view = v
-		cs._end_turn()
-		_check(not cs._dragging and cs._press_card == null, "%s: fin de turno suelta la carta arrastrada" % tag)
-		await wait(0.3)
-		# pausa a mitad del turno enemigo: el combate no avanza mientras el menú está abierto
-		Dlg.pause_menu()
-		await wait(0.1)
-		_check(cs._pause_open(), "%s: _pause_open detecta el menú" % tag)
-		var hp0: int = C.pl_hp if C.has("pl_hp") else G.hp
-		var t0: int = C.turn
-		await wait(6.0)
-		_check(C.turn == t0 and G.hp == hp0, "%s: con pausa el turno enemigo no avanza (turno %d->%d, PV %d->%d)" % [tag, t0, C.turn, hp0, G.hp])
-		var o = Main.I.overlay_host.get_child(Main.I.overlay_host.get_child_count() - 1)
-		o.close(null)
-		await wait(6.0)
-		_check(C.over != "" or C.turn > t0 or not cs.busy, "%s: tras cerrar la pausa el combate sigue" % tag)
+	_check(cs.card_views.size() == C.hand.size(), "%s: vistas == mano (%d/%d)" % [tag, cs.card_views.size(), C.hand.size()])
+	# geometría: las fichas de estado visibles no pueden quedar tapadas por la mano (la mano empieza hacia y=495 en los extremos)
+	var lim := 495.0
+	var pb := cs.player_status
+	for c in pb.get_children():
+		if not c.is_queued_for_deletion():
+			var r: Rect2 = c.get_global_rect()
+			_check(r.end.y <= lim + 1.0, "%s: ficha de estado del jugador por debajo de la mano (y=%.0f)" % [tag, r.end.y])
+	for e in C.enemies:
+		var ev: EnemyView = cs._enemy_view(e)
+		if ev != null:
+			for c in ev.status_box.get_children():
+				if not c.is_queued_for_deletion():
+					_check(c.get_global_rect().end.y <= lim + 1.0, "%s: ficha de estado de %s por debajo de la mano (y=%.0f)" % [tag, e.name, c.get_global_rect().end.y])
+					break
+	Nav.title()
+	await wait(0.3)
+
+
+## Estado fijo: 1 Cangrejito (ataque fijo de 4, sin bloqueo posible), mano con cartas, jugadora sin bloqueo.
+func _pause_checks() -> void:
+	var cs: CombatScreen = await _start("irene", 0, ["minicrab"], 3)
+	var G = Meta.run
+	var C: Dictionary = cs.C
+	C.pl.block = 0
+	G.hp = 50
+	# arrastre colgado + fin de turno
+	var v: CardView = cs.card_views[C.hand[0].uid]
+	cs._press_card = v
+	cs._dragging = true
+	cs._drag_view = v
+	var t0: int = C.turn
+	cs._end_turn()
+	_check(not cs._dragging and cs._press_card == null, "pausa: fin de turno suelta la carta arrastrada")
+	# pausa abierta justo al empezar el turno enemigo (antes de su primer golpe)
+	Dlg.pause_menu()
+	await wait(0.1)
+	var ov = Main.I.overlay_host.get_child(Main.I.overlay_host.get_child_count() - 1)
+	_check(cs._pause_open() and ov.has_meta("pause"), "pausa: el menú está abierto")
+	var hp0: int = G.hp
+	await wait(5.0)   # el turno enemigo entero dura ~1,5 s (0,7 s con «rápido»)
+	_check(G.hp == hp0 and C.turn == t0 and cs.busy, "pausa abierta: PV %d->%d, turno %d->%d (deben quedar igual)" % [hp0, G.hp, t0, C.turn])
+	ov.close(null)
+	await wait(4.0)
+	_check(G.hp == hp0 - 4, "pausa cerrada: el Cangrejito pega 4 (PV %d->%d)" % [hp0, G.hp])
+	_check(C.turn == t0 + 1 and not cs.busy, "pausa cerrada: el turno avanza (turno %d->%d, busy=%s)" % [t0, C.turn, str(cs.busy)])
+	# Guardar y salir a mitad del turno enemigo
+	cs.queue_free()
+	await wait(0.2)
+	cs = await _start("irene", 0, ["minicrab"], 3)
+	G = Meta.run
+	C = cs.C
+	G.hp = 50
+	cs._end_turn()
+	Dlg.pause_menu()
+	await wait(0.1)
+	ov = Main.I.overlay_host.get_child(Main.I.overlay_host.get_child_count() - 1)
+	ov.close(null)   # lo que hace «Guardar y salir»: cerrar, abandonar la partida y volver al título
+	Nav.leave_run()
+	Meta.run = null
+	Nav.title()
+	await wait(4.0)   # las corrutinas de _end_turn despiertan sobre la pantalla liberada
+	_check(Main.I.current == "title" and not is_instance_valid(cs) or not cs.is_inside_tree(), "salir a mitad del turno enemigo: sigue el título, sin pantalla de combate")
+	_check(G.hp == 50, "salir a mitad del turno enemigo: nadie pegó a una partida abandonada (PV %d)" % G.hp)
 
 
 func _ready() -> void:
@@ -83,15 +153,20 @@ func _ready() -> void:
 	DirAccess.make_dir_recursive_absolute(out)
 	Meta.settings.music = 0.0
 	Meta.settings.sfx = 0.0
+	Meta.settings["fast"] = false
 	CombatScreen.test_mode = true
 	CombatScreen.tutorial_force = false
 	var m: Node = (load("res://scenes/main.tscn") as PackedScene).instantiate()
 	add_child(m)
 	await wait(0.6)
-	get_window().size = Vector2i(1280, 720)
-	await wait(0.4)
-	await _scenario("pot3_3en_mano7", 0, ["dockrat", "jelly", "crab"], 7)
-	await _scenario("pot2_5en_mano10", 5, ["dockrat", "jelly", "crab", "ghostpirate", "minicrab"], 10)
-	await _scenario("pot1_4en_mano10", 8, ["wasp", "drone", "drone", "nurse"], 10, "claudia")
+	await _set_scale(1.0, Vector2i(1280, 720))
+	await _scenario("pot3_3en_mano7", 0, ["dockrat", "jelly", "crab"], 7, "irene", 3, 8, 3)
+	await _scenario("pot2_5en_mano10", 5, ["dockrat", "jelly", "crab", "ghostpirate", "minicrab"], 10, "irene", 2, 12, 3)
+	await _pause_checks()
+	await _set_scale(1.3, Vector2i(1600, 900))
+	await _scenario("pot1_12est_130_1600", 8, ["wasp", "drone", "drone", "nurse"], 10, "claudia", 1, 12, 7)
+	await _set_scale(1.3, Vector2i(2560, 1440))
+	await _scenario("pot1_12est_130_2560", 8, ["wasp", "drone", "drone", "nurse"], 10, "claudia", 1, 12, 7)
+	await _set_scale(1.0, Vector2i(1280, 720))
 	print("RESULTADO: %d ok, %d fallan" % [_ok, _fail])
 	get_tree().quit(0 if _fail == 0 else 1)
