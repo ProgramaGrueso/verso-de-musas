@@ -1,6 +1,6 @@
 # ENTREGA · Verso de Musas · oleada 4 (2026-12-10)
 
-Rama local `mejoras-w4`, sin push. Punto de partida: `3177c2e`.
+Rama `mejoras-w4`, subida a GitHub y fusionada en `ccr-a7209c0c-soukyo`. Punto de partida: `3177c2e`.
 
 **Versiones medidas:** la suite de pruebas es de `e183508`; el balance y los guardados son de `be72bc5`; el tamaño del
 `.pck` es de `da42290` (merge de `w4-peso3`, `3467926`); ui_layout, run_traces y muse_mem son de `4d5c1fc` (merge de
@@ -8,7 +8,7 @@ Rama local `mejoras-w4`, sin push. Punto de partida: `3177c2e`.
 la documentación.
 
 **Para jugar:** `./jugar.sh`, o el juego ya construido en `export/linux/VersoDeMusas.x86_64`.
-**Para volver atrás:** `git switch ccr-a7209c0c-soukyo` (la rama original no se ha tocado).
+**Para volver atrás:** `git switch --detach 3177c2e` (la versión anterior a esta oleada, ya fusionada en `ccr-a7209c0c-soukyo`).
 
 ## Qué hay de nuevo
 

@@ -1,6 +1,6 @@
 # ESTADO DE LA OLEADA 4 (2026-12-10, terminada)
 
-Todo integrado en `mejoras-w4` (local, **sin push**: Juan no lo ha autorizado). Resultado, medidas, dudas y decisiones
+Todo integrado en `mejoras-w4`, subida y fusionada en `ccr-a7209c0c-soukyo`. `master` es solo la web construida (GitHub Pages). Resultado, medidas, dudas y decisiones
 pendientes: `ENTREGA.md`. Medidas de partida: `LINEA_BASE.md`.
 
 **Estado actual:** `mejoras-w4` está integrada con `w4-peso3` (`da42290`) y `w4-uilayout` (`4d5c1fc`). El último commit
@@ -8,7 +8,7 @@ de la rama es el de documentación de esta fecha (`git log -1`). El `.pck` mide 
 de la meta de 90 MB. ui_layout en `4d5c1fc`: ES 100 % 2251, ES 130 % 2231, EN 100 % 2244, EN 130 % 2224, sin fallos.
 Detalle y auditoría en `ENTREGA.md`.
 
-**Pendiente:** que Juan juegue y evalúe; sus decisiones (lista en `ENTREGA.md`); con su permiso, push y limpieza de los
+**Pendiente:** que Juan juegue y evalúe; sus decisiones (lista en `ENTREGA.md`); con su permiso, publicar la web nueva y limpiar los
 worktrees de `.worktrees/` y las ramas `w4-*`. `w4-peso` (sin el 3) está descartada: no integrar. `w4-peso3` ya está integrada.
 
 **Comandos:**
