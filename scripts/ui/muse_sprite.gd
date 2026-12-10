@@ -26,6 +26,7 @@ var h_px := 300.0
 const IDLE_FPS := 3.0      # el idle de las hojas tiene 72 fotogramas y es un vaivén: a 24 fps era un temblor
 const IDLE_TICK := 0.25    # reloj del idle: no hace falta un _process por fotograma para un vaivén lento
 const _CLOCK_GROUP := "muse_idle_clock"
+var _pending := {}              # hojas pedidas en segundo plano: anim -> ruta
 
 
 func _init(p_muse: String = "zafiro", height: float = 300.0) -> void:
@@ -61,13 +62,27 @@ func _init(p_muse: String = "zafiro", height: float = 300.0) -> void:
 
 func _sheet(a: String) -> Texture2D:
 	if not _sheets.has(a):
-		_sheets[a] = load("res://assets/sprites/%s_%s.webp" % [muse, a])
+		var path := "res://assets/sprites/%s_%s.webp" % [muse, a]
+		if _pending.has(a):
+			_pending.erase(a)
+			_sheets[a] = ResourceLoader.load_threaded_get(path)   # espera si aún no terminó: nunca devuelve una hoja a medias
+			if _sheets[a] == null:
+				_sheets[a] = load(path)
+		else:
+			_sheets[a] = load(path)
 	return _sheets[a]
 
 
+## Carga las hojas en segundo plano (la del idle, ya en pantalla, se lee ahora): la primera vez que
+## se lanza un golpe la hoja ya está lista y no hay tirón por decodificar 10000+ px de ancho.
 func preload_all() -> void:
+	_sheet("idle")
 	for a in m.anims.keys():
-		_sheet(a)
+		if a == "idle" or _sheets.has(a) or _pending.has(a):
+			continue
+		var path := "res://assets/sprites/%s_%s.webp" % [muse, a]
+		if ResourceLoader.load_threaded_request(path) == OK:
+			_pending[a] = path
 
 
 func _notification(what: int) -> void:
