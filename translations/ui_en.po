@@ -1968,6 +1968,39 @@ msgstr "Quit the game?"
 
 # ---- ya no están en el código (se conservan por si vuelven) ----
 
+
+#: scripts/ui/challenge_dlg.gd:14
+msgid "Elige un reto"
+msgstr "Choose a challenge"
+
+#: scripts/ui/challenge_dlg.gd:15
+msgid "Un reto cambia las reglas de toda la partida. En modo fácil no cuenta como superado."
+msgstr "A challenge changes the rules of the whole run. On easy mode it does not count as cleared."
+
+#: scripts/ui/challenge_dlg.gd:58
+msgid "Sin reto"
+msgstr "No challenge"
+
+#: scripts/ui/challenge_dlg.gd:58
+msgid "Las reglas de siempre."
+msgstr "The usual rules."
+
+#: scripts/ui/challenge_dlg.gd:64
+msgid "Superado con: %s"
+msgstr "Cleared with: %s"
+
+#: scripts/ui/challenge_dlg.gd:86
+msgid "Reto: %s"
+msgstr "Challenge: %s"
+
+#: scripts/ui/challenge_dlg.gd:86
+msgid "ninguno"
+msgstr "none"
+
+#: scripts/ui/screens/select_screen.gd:351
+msgid "Efectos acumulados"
+msgstr "Accumulated effects"
+
 #~ msgid "• Cuando un ataque atraviesa tu Bloqueo, [b]Osty[/b] recibe el golpe antes que tus PV.\n• Al final de tu turno, Osty ataca automáticamente al enemigo frontal con su [b]Poder[/b].\n• La [b]primera vez[/b] que Osty cae en cada combate vuelve solo con 1 PV al empezar tu siguiente turno. Si vuelve a caer, solo una carta de resurrección lo levanta (las curas normales no lo reviven)."
 #~ msgstr "• When an attack gets past your Block, [b]Osty[/b] takes the hit before your HP.\n• At the end of your turn, Osty automatically attacks the front enemy using its [b]Power[/b].\n• The [b]first time[/b] Osty falls each combat, it returns on its own with 1 HP at the start of your next turn. If it falls again, only a revive card can bring it back (normal heals do not revive it)."
 
