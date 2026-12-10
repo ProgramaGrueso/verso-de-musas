@@ -182,7 +182,10 @@ func _card(id: String, up: bool) -> void:
 		ok(int(f.block) in nums, "%s: el texto no muestra el Bloqueo %d: %s" % [tag, f.block, text])
 	# energía
 	if not X and not conf.call(["energyIfAttack", "energyIfGlow"]):
-		ok(not eng or dl.get("energy", 0) == int(f.get("energy", 0)) - cost, "%s: energía %+d, se esperaba %+d (coste %d, +%d)" % [tag, dl.get("energy", 0), int(f.get("energy", 0)) - cost, cost, f.get("energy", 0)])
+		# sin orbes previos, canalizar una Perla y evocar el frontal evoca esa Perla: +2 de energía (Perla evo = 2, sin Resonancia)
+		var perl_en: int = 2 if (f.get("ch", []).has("perla") and f.get("evoke", 0) > 0 and f.ch.find("perla") == f.ch.size() - 1) else 0
+		var want_e: int = int(f.get("energy", 0)) - cost + perl_en
+		ok(not eng or dl.get("energy", 0) == want_e, "%s: energía %+d, se esperaba %+d (coste %d, +%d, Perla evocada +%d)" % [tag, dl.get("energy", 0), want_e, cost, f.get("energy", 0), perl_en])
 	# robo
 	if f.get("draw", 0) and not conf.call(["add", "discard", "exhaustPick", "stormOfSteel", "drawIfHeat"]):
 		ok(not eng or dl.get("hand", 0) == int(f.draw) - 1, "%s: el texto dice robar %d y la mano cambia %+d" % [tag, f.draw, dl.get("hand", 0) + 1])

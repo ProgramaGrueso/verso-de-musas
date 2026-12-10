@@ -900,7 +900,7 @@ static func evoke_one(C, o: Dictionary) -> int:
 	return v
 
 static func evoke_front(C, times: int) -> void:
-	if C.orbs.is_empty():
+	if C.orbs.is_empty() or (times <= 0 and DB.extra):   # con DB.extra: X=0 no quita el orbe (las trazas base conservan el comportamiento antiguo)
 		return
 	var o = C.orbs.pop_front()
 	var i := 0

@@ -155,8 +155,8 @@ W4 = {
  ],
  "lia": [
   ("sow_blades", "Siembra de Cuchillas", A, 1, "common", {"dmg": 8, "add": {"id": "lia_shiv", "n": 2, "to": "draw"}}, {"fx": {"dmg": 10, "add": {"id": "lia_shiv", "n": 3, "to": "draw"}}}, {}, "stabbing a dagger into a guard while her other hand scatters small silver knives that sink into the dark earth like seeds, moonlit garden wall"),
-  ("melt_arms", "Fundir Armas", S, 1, "uncommon", {"discard": 2, "add": {"id": "lia_shiv", "n": 4, "to": "hand"}}, {"fx": {"add": {"id": "lia_shiv", "n": 5, "to": "hand"}}}, {}, "at a glowing forge she melts down a broken sword and a rusty axe and hammers them into a fan of fresh thin daggers, orange sparks, dark smithy"),
-  ("chain_edges", "Encadenar Filos", S, 0, "uncommon", {"energyIfAttack": 1, "add": {"id": "lia_shiv", "n": 1, "to": "hand"}}, {"fx": {"draw": 1}}, {}, "catching a thrown dagger mid-air and flicking it onward in one fluid motion, a chain of silver blades linked by streaks of motion, rooftop at night"),
+  ("melt_arms", "Fundir Armas", S, 1, "uncommon", {"discard": 1, "draw": 2, "add": {"id": "lia_shiv", "n": 3, "to": "draw"}}, {"fx": {"add": {"id": "lia_shiv", "n": 4, "to": "draw"}}}, {}, "at a glowing forge she melts down a broken sword and a rusty axe and hammers them into a fan of fresh thin daggers, orange sparks, dark smithy"),
+  ("chain_edges", "Encadenar Filos", S, 0, "uncommon", {"energyIfAttack": 1, "add": {"id": "lia_shiv", "n": 1, "to": "hand"}}, {"fx": {"add": {"id": "lia_shiv", "n": 2, "to": "hand"}}}, {}, "catching a thrown dagger mid-air and flicking it onward in one fluid motion, a chain of silver blades linked by streaks of motion, rooftop at night"),
   ("armory", "Sala de Armas", P, 2, "rare", {"add": {"id": "lia_shiv", "n": 4, "to": "hand"}, "pw": {"accuracy": 3}}, {"fx": {"add": {"id": "lia_shiv", "n": 5, "to": "hand"}, "pw": {"accuracy": 4}}}, {}, "standing in a secret armory walled with hundreds of gleaming daggers on racks, whetting one blade with a smile, lantern light on steel"),
  ],
  "claudia": [
@@ -189,8 +189,8 @@ W4_NEUTRAL = [
  ("bramble", "Zarzal", S, 1, "common", {"block": 6, "pw": {"tthorns": 4}}, {"fx": {"block": 9, "pw": {"tthorns": 6}}}, {}, "a wall of thick thorned brambles erupting from a muddy road, red thorns glistening, torn banners in the thicket"),
  ("fencing_step", "Paso de Esgrima", S, 0, "uncommon", {"block": 4, "draw": 1, "energyIfAttack": 1}, {"fx": {"block": 7}}, {}, "a gloved hand thrusting a thin rapier forward in a quick lunge, the blade tip leaving a bright trail of light, cobbled courtyard at dawn, no face visible"),
  ("red_iron", "Hierro al Rojo", A, 1, "uncommon", {"dmg": 13, "add": {"id": "burn", "n": 1, "to": "discard"}}, {"fx": {"dmg": 17}}, {}, "a glowing red-hot sword blade lifted from a forge coals, drops of molten metal and a scorched glove, smoke curling"),
- ("slow_sap", "Savia Lenta", P, 1, "uncommon", {"pw": {"regen": 4}}, {"fx": {"regen": 6}}, {}, "golden sap slowly beading from a cracked ancient tree trunk and dripping into a mossy hollow, tiny green shoots growing, soft forest light"),
- ("war_harvest", "Cosecha de Guerra", A, 2, "rare", {"dmg": 18, "vuln": 1, "fatalMax": 4}, {"fx": {"dmg": 23, "fatalMax": 5}}, {"exhaust": True}, "a great curved war scythe resting in a field of broken spears and banners at sunset, one golden sprout growing through the blade"),
+ ("slow_sap", "Savia Lenta", P, 1, "uncommon", {"pw": {"regen": 4}}, {"fx": {"pw": {"regen": 6}}}, {}, "golden sap slowly beading from a cracked ancient tree trunk and dripping into a mossy hollow, tiny green shoots growing, soft forest light"),
+ ("war_harvest", "Cosecha de Guerra", A, 2, "rare", {"dmg": 9, "all": True, "vuln": 1, "block": 6}, {"fx": {"dmg": 13, "block": 9}}, {"exhaust": True}, "a great curved war scythe resting in a field of broken spears and banners at sunset, one golden sprout growing through the blade"),
 ]
 
 

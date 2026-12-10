@@ -53,7 +53,10 @@ func _init() -> void:
 			for up in [false, true]:
 				_text(id, up)
 				_engine(id, up)
+			_upgrade_effect(id)
 	_unlocks()
+	_chain_loop()
+	_evoke_zero()
 	await _art_fallback()
 	print("RESULTADO: %d comprobaciones, %d fallan" % [checks, fails])
 	quit(1 if fails else 0)
@@ -200,21 +203,7 @@ func _engine(id: String, up: bool) -> void:
 	var f: Dictionary = d.fx
 	var tag: String = d.name
 	var X := Eng.is_x(d.cost)
-	C.hand.clear()   # mano controlada (el tope de 10 cartas recorta lo añadido)
-	# preparacion de casos de orbes (Selene): un orbe de Bruma delante o un Ola
-	if id == "selene_tide_relay":
-		C.orbs = [{"t": "bruma", "v": 0}]
-	elif id == "selene_burst_pearl":
-		C.orbs = [{"t": "ola", "v": 0}]
-	elif id == "selene_final_torrent":
-		C.orbs = [{"t": "ola", "v": 0}, {"t": "ola", "v": 0}, {"t": "ola", "v": 0}]
-		C.energy = 3
-	if id == "lia_melt_arms":
-		for i in 3:
-			C.hand.append(Eng.make_card(C.G, "wound"))
-	if id == "claudia_paper_offering" or id == "claudia_somber_feast":
-		for i in 3:
-			C.hand.append(Eng.make_card(C.G, "wound"))
+	_prep(C, id)
 	C.hand.append(inst)
 	var hand0: int = C.hand.size()
 	var e0: int = _ehp(C)
@@ -346,6 +335,25 @@ func _engine(id: String, up: bool) -> void:
 		_strmul_case(id, up)
 	if f.get("pw", {}).has("accuracy") or id == "lia_armory":
 		_accuracy_case(id, up)
+
+
+## Estado de partida de cada carta (mano controlada, orbes y cartas de apoyo).
+func _prep(C, id: String) -> void:
+	C.hand.clear()   # mano controlada (el tope de 10 cartas recorta lo añadido)
+	# preparacion de casos de orbes (Selene): un orbe de Bruma delante o un Ola
+	if id == "selene_tide_relay":
+		C.orbs = [{"t": "bruma", "v": 0}]
+	elif id == "selene_burst_pearl":
+		C.orbs = [{"t": "ola", "v": 0}]
+	elif id == "selene_final_torrent":
+		C.orbs = [{"t": "ola", "v": 0}, {"t": "ola", "v": 0}, {"t": "ola", "v": 0}]
+		C.energy = 3
+	if id == "lia_melt_arms":
+		for i in 3:
+			C.hand.append(Eng.make_card(C.G, "wound"))
+	if id == "claudia_paper_offering" or id == "claudia_somber_feast":
+		for i in 3:
+			C.hand.append(Eng.make_card(C.G, "wound"))
 
 
 func _count_added_to_hand(f: Dictionary) -> int:
@@ -501,3 +509,99 @@ func _art_fallback() -> void:
 			if not has_art:
 				ok(cv._ph != null, "%s: sin arte y sin marcador de posicion" % id)
 			cv.queue_free()
+
+
+# ---------- la mejora debe cambiar el resultado REAL (no solo card_def) ----------
+## Juega la carta desde el mismo estado y devuelve metricas donde «mas es mejor».
+func _snap(id: String, up: bool) -> Dictionary:
+	var cd: Dictionary = DB.cards[id]
+	var ch: String = cd.cls if DB.characters.has(cd.cls) else "zafiro"
+	var C := _combat(ch)
+	var inst := Eng.make_card(C.G, id, up)
+	_prep(C, id)
+	if DB.cards[id].fx.has("windSpend"):
+		C.pl.status = {"cuerda": 3}   # la mejora de windSpend solo se nota con Cuerda
+	C.hand.append(inst)
+	var e0 := _ehp(C)
+	var m := {}
+	Eng.play_card(C, inst.uid, C.enemies[0])
+	if C.prompt != null:
+		var uids := []
+		for c in C.hand:
+			if c.id == "wound":
+				uids.append(c.uid)
+		Eng.resolve_prompt(C, uids)
+	m["dmg"] = e0 - _ehp(C)
+	m["block"] = C.pl.block
+	m["energy"] = C.energy
+	m["hp"] = C.G.hp
+	m["hand"] = C.hand.size()
+	m["shivs"] = _count(C.hand, "lia_shiv") + _count(C.draw, "lia_shiv") + _count(C.discard, "lia_shiv")
+	m["orbmax"] = C.orbMax
+	m["orbs"] = C.orbs.size()
+	for k in C.pl.status.keys():
+		m["pl." + k] = int(C.pl.status[k])
+	for e in C.enemies:
+		for k in e.status.keys():
+			m["en." + k] = int(m.get("en." + k, 0)) + int(e.status[k])
+	return m
+
+
+func _upgrade_effect(id: String) -> void:
+	var a := _snap(id, false)
+	var b := _snap(id, true)
+	var d0 := Eng.card_def({"id": id, "up": false})
+	var d1 := Eng.card_def({"id": id, "up": true})
+	var better: bool = d1.cost < d0.cost if (not Eng.is_x(d0.cost) and not Eng.is_x(d1.cost)) else false
+	if d0.flags.get("exhaust", false) and not d1.flags.get("exhaust", false):
+		better = true
+	var worse := ""
+	for k in a.keys() + b.keys():
+		var va: int = int(a.get(k, 0))
+		var vb: int = int(b.get(k, 0))
+		if vb > va:
+			better = true
+		elif vb < va:
+			worse = "%s %d -> %d" % [k, va, vb]
+	ok(better, "%s+: la mejora no cambia nada al jugarla (normal %s, mejorada %s)" % [d0.name, a, b])
+	ok(worse == "", "%s+: la mejora empeora al jugarla: %s" % [d0.name, worse])
+
+
+## Encadenar Filos (y la mejorada) con mazo minimo: el turno no puede alargarse sin fin.
+func _chain_loop() -> void:
+	for up in [false, true]:
+		var G := Eng.new_run("lia", {"seed": 5})
+		G.relics = []
+		G.deck = [Eng.make_card(G, "lia_chain_edges", up), Eng.make_card(G, "lia_neutralize"), Eng.make_card(G, "lia_prepare")]
+		var C := Eng.start_combat(G, ["dockrat"])
+		C.enemies[0].hp = 999999
+		C.enemies[0].maxHp = 999999
+		var plays := 0
+		var progress := true
+		while progress and plays < 400 and C.over == "":
+			progress = false
+			if C.prompt != null:
+				Eng.resolve_prompt(C, C.hand.slice(0, 1).map(func(c): return c.uid))
+			for c in C.hand.duplicate():
+				if Eng.can_play(C, c).ok:
+					Eng.play_card(C, c.uid, C.enemies[0])
+					plays += 1
+					progress = true
+					if C.prompt != null:
+						Eng.resolve_prompt(C, C.hand.slice(0, 1).map(func(c2): return c2.uid))
+					break
+		ok(plays < 400, "Encadenar Filos%s: bucle sin fin con mazo minimo (%d jugadas en un turno)" % ["+" if up else "", plays])
+
+
+## evoke_front con 0 veces no debe quitar el orbe.
+func _evoke_zero() -> void:
+	var C := _combat("selene")
+	C.orbs = [{"t": "ola", "v": 0}, {"t": "bruma", "v": 0}]
+	Eng.evoke_front(C, 0)
+	ok(C.orbs.size() == 2, "evoke_front(0) quito un orbe: quedan %d" % C.orbs.size())
+	# Torrente Final con X=0 (sin energia): no pasa nada con los orbes
+	var inst := Eng.make_card(C.G, "selene_final_torrent")
+	C.hand.append(inst)
+	C.energy = 0
+	Eng.play_card(C, inst.uid, C.enemies[0])
+	ok(C.orbs.size() == 2, "Torrente Final con X=0 quito un orbe: quedan %d" % C.orbs.size())
