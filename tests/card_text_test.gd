@@ -17,9 +17,13 @@ func ok(cond: bool, msg: String) -> void:
 
 
 ## Devuelve el problema del texto o "".
-func _problem(t: String) -> String:
+func _problem(t: String, plain_only: bool = false) -> String:
 	if t.strip_edges() == "":
 		return "vacío"
+	if plain_only and (t.contains("[") or t.contains("]")):
+		return "BBCode en un texto plano"
+	# las líneas de carta van a un RichTextLabel: un icono [img] con ruta de assets/icons es legítimo
+	t = RegEx.create_from_string("\\[img=\\d+x\\d+\\]res://assets/icons/[a-z_]+\\.webp\\[/img\\]").sub(t, "#", true)
 	for bad in ["res://", ".webp", ".png", "%s", "%d", "{", "}", "<null>", "Object", "Dictionary"]:
 		if t.contains(bad):
 			return "contiene '%s'" % bad
@@ -93,7 +97,7 @@ func _scan(lang: String) -> void:
 			ok(str(d.cost) != "" and (Eng.is_x(d.cost) or int(d.cost) >= -1), "[%s] coste de %s: %s" % [lang, id, str(d.cost)])
 		if Eng.can_upgrade({"id": id, "up": false}):
 			var note := Dlg.upgrade_note({"id": id, "up": false})
-			var p2 := _problem(note)
+			var p2 := _problem(note, true)
 			ok(p2 == "", "[%s] upgrade_note %s: %s -> %s" % [lang, id, p2, note])
 	print("[%s] %d combinaciones carta x contexto" % [lang, n])
 
