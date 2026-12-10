@@ -94,8 +94,8 @@
   },
   "chainwarden": {
    "hp": [
-    78,
-    82
+    72,
+    76
    ],
    "moves": {
     "chain": {
@@ -633,6 +633,320 @@
   },
   "claudia_omen": {
    "cost": 0
+  },
+  "claudia_twin_bite": {
+   "fx": {
+    "ostyHit": 3
+   },
+   "up": {
+    "fx": {
+     "ostyHit": 5
+    }
+   }
+  },
+  "claudia_moon": {
+   "fx": {
+    "ostyPow": 3
+   },
+   "up": {
+    "fx": {
+     "ostyPow": 5
+    }
+   }
+  },
+  "zafiro_shoulder": {
+   "fx": {
+    "dmg": 7,
+    "block": 7
+   },
+   "up": {
+    "fx": {
+     "dmg": 9,
+     "block": 9
+    }
+   }
+  },
+  "zafiro_metal": {
+   "fx": {
+    "pw": {
+     "metallicize": 4
+    }
+   },
+   "up": {
+    "fx": {
+     "pw": {
+      "metallicize": 5
+     }
+    }
+   }
+  },
+  "lia_blade_dance": {
+   "fx": {
+    "dmg": 4
+   },
+   "up": {
+    "fx": {
+     "dmg": 5
+    }
+   }
+  },
+  "lia_blade": {
+   "fx": {
+    "add": {
+     "id": "lia_shiv",
+     "n": 4,
+     "to": "hand"
+    }
+   },
+   "up": {
+    "fx": {
+     "add": {
+      "id": "lia_shiv",
+      "n": 5,
+      "to": "hand"
+     }
+    }
+   }
+  },
+  "lia_ambush": {
+   "fx": {
+    "dmg": 10
+   },
+   "up": {
+    "fx": {
+     "dmg": 13,
+     "vuln": 2
+    }
+   }
+  },
+  "claudia_pact": {
+   "up": {
+    "fx": {
+     "draw": 3,
+     "selfdmg": 1
+    }
+   }
+  },
+  "lia_steel_burst": {
+   "fx": {
+    "add": {
+     "id": "lia_shiv",
+     "n": 3,
+     "to": "hand"
+    }
+   },
+   "up": {
+    "fx": {
+     "add": {
+      "id": "lia_shiv",
+      "n": 4,
+      "to": "hand"
+     },
+     "block": 8
+    }
+   }
+  },
+  "claudia_charge": {
+   "fx": {
+    "ostyHit": 4
+   },
+   "up": {
+    "fx": {
+     "ostyHit": 6
+    }
+   }
+  },
+  "claudia_osty_claw": {
+   "fx": {
+    "ostyHit": 5
+   },
+   "up": {
+    "fx": {
+     "ostyHit": 8
+    }
+   }
+  },
+  "claudia_violet_eclipse": {
+   "fx": {
+    "ostyHit": 6
+   },
+   "up": {
+    "fx": {
+     "dmg": 26,
+     "ostyHit": 8
+    }
+   }
+  },
+  "selene_ripple": {
+   "fx": {
+    "dmg": 6
+   },
+   "up": {
+    "fx": {
+     "dmg": 9
+    }
+   }
+  },
+  "selene_frost": {
+   "fx": {
+    "dmg": 7
+   },
+   "up": {
+    "fx": {
+     "dmg": 10
+    }
+   }
+  },
+  "claudia_shade": {
+   "fx": {
+    "block": 5
+   },
+   "up": {
+    "fx": {
+     "block": 8
+    }
+   }
+  },
+  "claudia_bone_throne": {
+   "fx": {
+    "pw": {
+     "ostyRegen": 3
+    }
+   },
+   "up": {
+    "fx": {
+     "ostyPow": 3,
+     "pw": {
+      "ostyRegen": 5
+     }
+    }
+   }
+  },
+  "claudia_double": {
+   "fx": {
+    "ostyHit": 2
+   },
+   "up": {
+    "fx": {
+     "ostyHit": 3
+    }
+   }
+  },
+  "zafiro_whirl": {
+   "fx": {
+    "dmg": 6
+   },
+   "up": {
+    "fx": {
+     "dmg": 9
+    }
+   }
+  },
+  "zafiro_dragon_breath": {
+   "fx": {
+    "selfdmg": 1
+   }
+  },
+  "claudia_touch": {
+   "fx": {
+    "dmg": 6
+   },
+   "up": {
+    "fx": {
+     "dmg": 9,
+     "weak": 2
+    }
+   }
+  },
+  "claudia_skeletal_guard": {
+   "fx": {
+    "summon": 7,
+    "block": 7
+   },
+   "up": {
+    "fx": {
+     "summon": 9,
+     "block": 10
+    }
+   }
+  },
+  "claudia_necro": {
+   "fx": {
+    "pw": {
+     "ostyRegen": 2
+    }
+   },
+   "up": {
+    "fx": {
+     "pw": {
+      "ostyRegen": 4
+     }
+    }
+   }
+  },
+  "claudia_legion": {
+   "fx": {
+    "summon": 9
+   },
+   "up": {
+    "fx": {
+     "summon": 13
+    }
+   }
+  },
+  "irene_pendulum_blow": {
+   "fx": {
+    "dmg": 6
+   },
+   "up": {
+    "fx": {
+     "dmg": 8,
+     "vuln": 2
+    }
+   }
+  },
+  "irene_reinforced_spring": {
+   "fx": {
+    "block": 9
+   },
+   "up": {
+    "fx": {
+     "block": 12
+    }
+   }
+  },
+  "irene_clock_tower": {
+   "fx": {
+    "block": 11
+   },
+   "up": {
+    "fx": {
+     "block": 15
+    }
+   }
+  },
+  "zafiro_shrug": {
+   "fx": {
+    "block": 9
+   },
+   "up": {
+    "fx": {
+     "block": 12
+    }
+   }
+  },
+  "zafiro_flamebarrier": {
+   "fx": {
+    "block": 14
+   },
+   "up": {
+    "fx": {
+     "block": 18,
+     "pw": {
+      "tthorns": 6
+     }
+    }
+   }
   },
   "neu_second_chance": {
    "fx": {

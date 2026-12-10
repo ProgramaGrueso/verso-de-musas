@@ -24,27 +24,27 @@ extends SceneTree
 ## priorizar y la clasificación del mazo final (≥3 cartas de un plan y más que del otro → ese arquetipo).
 const ARCH := {
 	"zafiro": {
-		"fuerza": ["inflame", "flex", "warcry", "heavy", "quake", "guillotine", "limit", "demon", "old_blood"],
-		"coraza": ["shrug", "flamebarrier", "metal", "entrench", "barricade", "slam", "shatter", "living_wall", "ember_armor", "shoulder"],
+		"fuerza": ["inflame", "flex", "warcry", "heavy", "quake", "guillotine", "limit", "demon", "old_blood", "crimson_roar", "colossus_wrath", "hungry_blade"],
+		"coraza": ["shrug", "flamebarrier", "metal", "entrench", "barricade", "slam", "shatter", "living_wall", "ember_armor", "shoulder", "wall_breaker"],
 	},
 	"lia": {
 		"veneno": ["poison", "noxious", "catalyst", "corrosive", "bane", "tox", "toxic_dew", "paralysis", "plague"],
-		"cuchillas": ["blade", "storm", "accuracy", "cuts", "hidden_knife", "steel_burst", "shadow_agile", "blade_dance", "eviscerate", "blade_waltz"],
+		"cuchillas": ["blade", "storm", "accuracy", "cuts", "hidden_knife", "steel_burst", "shadow_agile", "blade_dance", "eviscerate", "blade_waltz", "sow_blades", "melt_arms", "chain_edges", "armory"],
 	},
 	"claudia": {
 		"osty": ["double", "legion", "might", "charge", "reviv", "army", "necro", "moon", "osty_claw", "twin_bite", "skeletal_guard", "blood_ritual", "bone_throne"],
-		"agotar": ["omen", "pyre", "minor_harvest", "harvest", "dance", "embrace", "abyss", "coven", "violet_eclipse"],
+		"agotar": ["omen", "pyre", "minor_harvest", "harvest", "dance", "embrace", "abyss", "coven", "violet_eclipse", "last_breath", "paper_offering", "somber_feast", "living_crypt"],
 	},
 	"aurora": {
 		"calor": ["warmth", "fan_slash", "climax", "pyramid", "supernova", "ember_petal", "flame_spin", "dawn_dance", "golden_eclipse", "sun_hymn"],
-		"luz": ["dazzle", "scorch", "cascade", "gilded_veil", "perpetual_noon", "incandescence", "blinding_gleam", "mirage", "refraction_wall", "burning_mirror", "prism", "corona", "veil"],
+		"luz": ["dazzle", "scorch", "cascade", "gilded_veil", "perpetual_noon", "incandescence", "blinding_gleam", "mirage", "refraction_wall", "burning_mirror", "prism", "corona", "veil", "fleeting_glint", "solar_dome", "broken_prism", "sun_verdict"],
 	},
 	"irene": {
-		"engranajes": ["cog_slap", "pendulum", "porcelain", "stitch", "oil", "whirr", "music_box", "automaton", "gearstorm", "masterwork", "precision", "maestro", "loose_gear", "reinforced_spring", "pendulum_blow", "clockwork_chain", "clock_tower", "colossal_automaton", "fine_clockwork"],
-		"descarga": ["chime", "release", "spring_discharge", "tictac", "clock_heart", "overwind", "masterkey", "overdrive", "quick_wind", "spring", "clockwork", "perpetuum"],
+		"engranajes": ["cog_slap", "pendulum", "porcelain", "stitch", "oil", "whirr", "music_box", "automaton", "gearstorm", "masterwork", "precision", "maestro", "loose_gear", "reinforced_spring", "pendulum_blow", "clockwork_chain", "clock_tower", "colossal_automaton", "fine_clockwork", "brass_gag"],
+		"descarga": ["chime", "release", "spring_discharge", "tictac", "clock_heart", "overwind", "masterkey", "overdrive", "quick_wind", "spring", "clockwork", "perpetuum", "bench_tuning", "mechanical_det", "chain_mechanism"],
 	},
 	"selene": {
-		"evocar": ["undertow", "depthcharge", "abyss", "abyssal_echo", "multitide", "maremoto", "colossal_wave", "ripple", "frost", "stray_drop"],
+		"evocar": ["undertow", "depthcharge", "abyss", "abyssal_echo", "multitide", "maremoto", "colossal_wave", "ripple", "frost", "stray_drop", "tide_relay", "sunken_hollow", "burst_pearl", "final_torrent"],
 		"marea": ["surge", "tsunami", "pearl_whirl", "deluge", "conch", "silver_current", "resonance", "high_tide", "undercurrent", "pearl_crown", "loop", "endless_tide", "tidepool", "pearl", "shining_conch"],
 	},
 }

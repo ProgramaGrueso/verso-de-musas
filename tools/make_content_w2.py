@@ -171,7 +171,7 @@ BALANCE = {
         # Élites base: hoy son gratis (0-6%); se suben a la banda 8-12%.
         # Fase 4 (Agente E, ronda 5): con el pool podado los élites bajaron a 7 % de derrotas; +8 % PV a los 6 más flojos
         # (ronda 6: treant y royalguard +5 %).
-        "chainwarden": {"hp": [78, 82], "moves": {"chain": {"dmg": 11}, "lash": {"dmg": 6}}},
+        "chainwarden": {"hp": [72, 76], "moves": {"chain": {"dmg": 11}, "lash": {"dmg": 6}}},
         "tentacle": {"hp": [96, 100], "moves": {"whip": {"dmg": 18}, "drain": {"dmg": 11}, "drown": {"dmg": 9}}},
         "treant": {"hp": [125, 129], "moves": {"slam": {"dmg": 23}, "splinter": {"dmg": 9}}},
         "stag": {"hp": [123, 127], "moves": {"gore": {"dmg": 22}, "gallop": {"dmg": 13}}},
@@ -324,6 +324,42 @@ CARD_TUNING = {
     "selene_maremoto": {"cost": 1, "up": {"cost": 0}},
     # Claudia (ronda 3): «agotar» 33 %. Presagio (Δ −5) sin coste.
     "claudia_omen": {"cost": 0},
+    # FASE 2 (oleada 4), ronda 1. Claudia 45 % vs Zafiro 17 %: el Osty base baja un punto en 3 cartas; coraza y
+    # cuchillas suben con cartas base (Embestida/Metalizar, Puñal/Danza de Filos).
+    "claudia_twin_bite": {"fx": {"ostyHit": 3}, "up": {"fx": {"ostyHit": 5}}},
+    "claudia_moon": {"fx": {"ostyPow": 3}, "up": {"fx": {"ostyPow": 5}}},
+    "zafiro_shoulder": {"fx": {"dmg": 7, "block": 7}, "up": {"fx": {"dmg": 9, "block": 9}}},
+    "zafiro_metal": {"fx": {"pw": {"metallicize": 4}}, "up": {"fx": {"pw": {"metallicize": 5}}}},
+    "lia_blade_dance": {"fx": {"dmg": 4}, "up": {"fx": {"dmg": 5}}},
+    # Ronda 6 (Cuchilla base se queda en 4: cards_w4_test lo exige): más Cuchillas y más Precisión.
+    "lia_blade": {"fx": {"add": {"id": "lia_shiv", "n": 4, "to": "hand"}}, "up": {"fx": {"add": {"id": "lia_shiv", "n": 5, "to": "hand"}}}},
+    "lia_ambush": {"fx": {"dmg": 10}, "up": {"fx": {"dmg": 13, "vuln": 2}}},
+    # Revisión: Puntería se queda en 4/6 (con Cuchillas, 2 Puntería+ + Cuchillo Escondido+ ya rozaban los 160 de daño en un turno).
+    "claudia_pact": {"up": {"fx": {"draw": 3, "selfdmg": 1}}},
+    "lia_steel_burst": {"fx": {"add": {"id": "lia_shiv", "n": 3, "to": "hand"}}, "up": {"fx": {"add": {"id": "lia_shiv", "n": 4, "to": "hand"}, "block": 8}}},
+    # Ronda 2: Osty escala con el poder (cada golpe suma ostyPow): bajan los golpes grandes; Selene evocar sube.
+    "claudia_charge": {"fx": {"ostyHit": 4}, "up": {"fx": {"ostyHit": 6}}},
+    "claudia_osty_claw": {"fx": {"ostyHit": 5}, "up": {"fx": {"ostyHit": 8}}},
+    "claudia_violet_eclipse": {"fx": {"ostyHit": 6}, "up": {"fx": {"dmg": 26, "ostyHit": 8}}},
+    "selene_ripple": {"fx": {"dmg": 6}, "up": {"fx": {"dmg": 9}}},
+    "selene_frost": {"fx": {"dmg": 7}, "up": {"fx": {"dmg": 10}}},
+    # Ronda 3
+    "claudia_shade": {"fx": {"block": 5}, "up": {"fx": {"block": 8}}},
+    "claudia_bone_throne": {"fx": {"pw": {"ostyRegen": 3}}, "up": {"fx": {"ostyPow": 3, "pw": {"ostyRegen": 5}}}},
+    "claudia_double": {"fx": {"ostyHit": 2}, "up": {"fx": {"ostyHit": 3}}},
+    # Ronda 4: Zafiro (Δ negativo: Torbellino, Sacudida, Atrincherarse, Aliento) sube; Toque y Guardián de Claudia bajan.
+    "zafiro_whirl": {"fx": {"dmg": 6}, "up": {"fx": {"dmg": 9}}},
+    "zafiro_dragon_breath": {"fx": {"selfdmg": 1}},
+    "claudia_touch": {"fx": {"dmg": 6}, "up": {"fx": {"dmg": 9, "weak": 2}}},
+    "claudia_skeletal_guard": {"fx": {"summon": 7, "block": 7}, "up": {"fx": {"summon": 9, "block": 10}}},
+    # Ronda 5: Claudia baja el regeneración/invocación de Osty; Irene sube con cartas base.
+    "claudia_necro": {"fx": {"pw": {"ostyRegen": 2}}, "up": {"fx": {"pw": {"ostyRegen": 4}}}},
+    "claudia_legion": {"fx": {"summon": 9}, "up": {"fx": {"summon": 13}}},
+    "irene_pendulum_blow": {"fx": {"dmg": 6}, "up": {"fx": {"dmg": 8, "vuln": 2}}},
+    "irene_reinforced_spring": {"fx": {"block": 9}, "up": {"fx": {"block": 12}}},
+    "irene_clock_tower": {"fx": {"block": 11}, "up": {"fx": {"block": 15}}},
+    "zafiro_shrug": {"fx": {"block": 9}, "up": {"fx": {"block": 12}}},
+    "zafiro_flamebarrier": {"fx": {"block": 14}, "up": {"fx": {"block": 18, "pw": {"tthorns": 6}}}},
     # Neutrales (ronda 3; Δcoger medio de las 6 musas entre paréntesis). Carga Desesperada (−10) y Pausa Estratégica
     # (−7) salen del pool en tools/make_cards_w1.py (RETIRADAS). Las dos que dominan bajan; las flojas, más baratas.
     "neu_second_chance": {"fx": {"heal": 10, "block": 10}, "up": {"fx": {"heal": 14, "block": 14}}},   # +16

@@ -1675,14 +1675,14 @@
    "rarity": "uncommon",
    "cost": 2,
    "fx": {
-    "block": 6,
+    "block": 9,
     "dmgBlock": true,
     "all": true,
     "loseBlock": true
    },
    "up": {
     "fx": {
-     "block": 9
+     "block": 12
     }
    },
    "flags": {},
@@ -1740,7 +1740,7 @@
    "rarity": "common",
    "cost": 1,
    "fx": {
-    "dmg": 8,
+    "dmg": 9,
     "add": {
      "id": "lia_shiv",
      "n": 2,
@@ -1897,14 +1897,14 @@
    "rarity": "uncommon",
    "cost": 1,
    "fx": {
-    "block": 6,
-    "heal": 4,
+    "block": 4,
+    "heal": 2,
     "exhaustPick": 1
    },
    "up": {
     "fx": {
-     "block": 9,
-     "heal": 6
+     "block": 7,
+     "heal": 4
     }
    },
    "flags": {},
@@ -1942,13 +1942,13 @@
    "rarity": "common",
    "cost": 0,
    "fx": {
-    "block": 2,
+    "block": 1,
     "glow": 1,
     "draw": 1
    },
    "up": {
     "fx": {
-     "block": 4,
+     "block": 3,
      "glow": 2
     }
    },
@@ -2075,10 +2075,10 @@
    "rarity": "uncommon",
    "cost": 2,
    "fx": {
-    "dmg": 4,
+    "dmg": 6,
     "windSpend": 4,
     "all": true,
-    "selfdmg": 2
+    "selfdmg": 1
    },
    "up": {
     "fx": {
@@ -2250,13 +2250,13 @@
    "rarity": "uncommon",
    "cost": 0,
    "fx": {
-    "block": 4,
+    "block": 3,
     "draw": 1,
     "energyIfAttack": 1
    },
    "up": {
     "fx": {
-     "block": 7
+     "block": 6
     }
    },
    "flags": {},
@@ -2270,7 +2270,7 @@
    "rarity": "uncommon",
    "cost": 1,
    "fx": {
-    "dmg": 13,
+    "dmg": 15,
     "add": {
      "id": "burn",
      "n": 1,
@@ -2294,13 +2294,13 @@
    "cost": 1,
    "fx": {
     "pw": {
-     "regen": 4
+     "regen": 3
     }
    },
    "up": {
     "fx": {
      "pw": {
-      "regen": 6
+      "regen": 5
      }
     }
    },
