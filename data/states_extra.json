@@ -20,6 +20,27 @@
    "d": "Ningún golpe le quita más de {n} PV. Los ataques de varios golpes atraviesan mejor su defensa.",
    "negp": false,
    "negn": false
+  },
+  "rebrote": {
+   "n": "Rebrote",
+   "i": "🌱",
+   "d": "Al final de su turno recupera {n} PV. Los combates largos le favorecen.",
+   "negp": false,
+   "negn": false
+  },
+  "encerado": {
+   "n": "Encerado",
+   "i": "🕯️",
+   "d": "Al final de su turno gana {n} de Bloqueo, que conserva durante el tuyo.",
+   "negp": false,
+   "negn": false
+  },
+  "impaciencia": {
+   "n": "Impaciencia",
+   "i": "⏳",
+   "d": "Cuando llegue a 0 ganará 3 de Fuerza y volverá a empezar. Turnos que faltan: {n}.",
+   "negp": false,
+   "negn": false
   }
  }
 }

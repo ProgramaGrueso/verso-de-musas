@@ -221,6 +221,18 @@ BALANCE = {
     "nm_texts": NM_TEXTS,
 }
 
+# Rejuego · variantes de élite (solo DB.extra). RunGen sortea entre «sin variante» y las de su acto; Eng las aplica al
+# empezar el combate. Se ven en el primer turno: estados en la ficha del élite o un acompañante con su intención.
+# hp: multiplicador de PV del élite (compensa el rasgo) · status: estados iniciales · with: acompañantes · not: élites que no la usan.
+BALANCE["elite_traits"] = {
+    "escolta": {"act": 1, "hp": 0.86, "with": ["dockrat"]},
+    "erizado": {"act": 1, "hp": 0.88, "status": {"thorns": 1}},
+    "rebrote": {"act": 2, "hp": 0.84, "status": {"rebrote": 4}},
+    "vivero": {"act": 2, "hp": 0.86, "with": ["sprout"], "not": ["rootwarden"]},
+    "encerado": {"act": 3, "hp": 0.86, "status": {"encerado": 7}},
+    "impaciente": {"act": 3, "hp": 0.92, "status": {"impaciencia": 3}},
+}
+
 # Fase 4 · Jefes con fases (solo DB.extra): al bajar de «at»% de PV el jefe entra en fase 2 una sola vez,
 # gana «str» Fuerza / «block» Bloqueo, avisa con «msg» (fx "bossPhase") y cambia a la secuencia «seq»
 # (empieza por el golpe nuevo, ya telegrafiado). Un movimiento con «summon» se salta si ya hay 3 vivos.
@@ -377,6 +389,9 @@ STATES = {
     "regen": {"n": "Regeneración", "i": "🌿", "d": "Al inicio de tu turno recuperas {n} PV y la Regeneración baja 1.", "negp": False, "negn": False},
     "rootShield": {"n": "Escudo de Raíces", "i": "🌳", "d": "Recibe la mitad de daño por golpe mientras viva al menos un Brote. Cantidad de Brotes protectores: {n}.", "negp": False, "negn": False},
     "carapace": {"n": "Coraza", "i": "🪲", "d": "Ningún golpe le quita más de {n} PV. Los ataques de varios golpes atraviesan mejor su defensa.", "negp": False, "negn": False},
+    "rebrote": {"n": "Rebrote", "i": "🌱", "d": "Al final de su turno recupera {n} PV. Los combates largos le favorecen.", "negp": False, "negn": False},
+    "encerado": {"n": "Encerado", "i": "🕯️", "d": "Al final de su turno gana {n} de Bloqueo, que conserva durante el tuyo.", "negp": False, "negn": False},
+    "impaciencia": {"n": "Impaciencia", "i": "⏳", "d": "Cuando llegue a 0 ganará 3 de Fuerza y volverá a empezar. Turnos que faltan: {n}.", "negp": False, "negn": False},
 }
 
 # ------------------------------------------------------------------ eventos
@@ -454,6 +469,19 @@ EVENTS = [
     {"id": "cera_memoria", "title": "La Cera Recuerda", "img": "🕯️", "act": 3, "once": True, "weight": 0.22,
      "text": "Un banco de cera tibia conserva la forma de las cartas que tocas. Las figuras cambian bajo tus dedos como si el panal recordara otra versión de tu viaje.",
      "ap": "a warm beeswax worktable holding luminous card shaped impressions, gentle golden steam, amber workshop inside a giant hive"},
+    # --- Rejuego: raros con consecuencia posterior (scripts/engine/pacts.gd). «bg»: fondo ya existente que reutilizan.
+    {"id": "faro_sumergido", "title": "El Faro Sumergido", "img": "🗼", "act": 1, "once": True, "weight": 0.3, "bg": "kraken",
+     "text": "Bajo el muelle, la torre de un faro sigue en pie con la lámpara apagada. La escalera está seca. El mecanismo gira sin hacer ruido, como si alguien lo engrasara cada noche."},
+    {"id": "prestamista", "title": "Prestamista de las Mareas", "img": "📜", "act": 1, "once": True, "weight": 0.3, "bg": "jugador",
+     "text": "Una voz amable te llama por tu nombre desde una mesa llena de contratos. \"Todo el mundo me debe algo. Es lo más parecido que tengo a una familia.\""},
+    {"id": "semilla_dormida", "title": "La Semilla Dormida", "img": "🌰", "act": 2, "once": True, "weight": 0.3, "bg": "hadas",
+     "text": "En el centro de un claro, una semilla del tamaño de un puño respira. Está tibia. Cabe un bosque entero dentro, si alguien le presta tiempo y un poco de sangre."},
+    {"id": "cazador_sin_sombra", "title": "El Cazador sin Sombra", "img": "🏹", "act": 2, "once": True, "weight": 0.3, "bg": "duelo",
+     "text": "El sol cae de lleno sobre el cazador y el suelo a sus pies sigue claro. \"La perdí apostando. Puedes cazar por mí o prestarme la tuya. Pago bien en ambos casos.\""},
+    {"id": "ultima_vela", "title": "La Última Vela", "img": "🕯️", "act": 3, "once": True, "weight": 0.3, "bg": "altar",
+     "text": "Miles de velas apagadas cubren una galería de cera. Solo queda una encendida y su llama se inclina hacia ti, aunque no hay corriente."},
+    {"id": "heredera_dormida", "title": "La Heredera Dormida", "img": "🐝", "act": 3, "once": True, "weight": 0.3, "bg": "panal",
+     "text": "En una celda sellada duerme una larva con una corona diminuta. La rodea la jalea más pura de la colmena. Al acercarte, mueve los labios: pide un cuento."},
 ]
 
 # Descripciones para los iconos (se copian a tools/gen_icons.py).

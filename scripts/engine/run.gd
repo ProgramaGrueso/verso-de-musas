@@ -288,7 +288,20 @@ static func encounter_game(G, tier: String) -> Array:
 		cands = pool
 	var enc: Array = Eng.pick(G, cands)
 	G["lastEnc"] = "+".join(enc)
+	if tier == "elite":
+		_roll_elite_trait(G, enc)
 	return enc.duplicate()
+
+
+## Variante del élite (data/balance_w2.json → elite_traits): una de las de su acto o ninguna, a partes iguales.
+## Se guarda con el encuentro para que Eng.start_combat no la aplique a otra pelea (las de eventos traen sus ids).
+static func _roll_elite_trait(G, enc: Array) -> void:
+	var T: Dictionary = DB.bal.get("elite_traits", {})
+	var ids := [""]
+	for k in T.keys():
+		if int(T[k].act) == int(G.act) and not T[k].get("not", []).any(func(x): return x in enc):
+			ids.append(k)
+	G["eliteTrait"] = {"enc": "+".join(enc), "id": Eng.pick(G, ids)}
 
 
 static func gen_shop(G) -> Dictionary:
