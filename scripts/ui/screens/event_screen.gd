@@ -191,7 +191,7 @@ static func _banner_text(b: Button) -> RichTextLabel:
 
 func _build_art(ev: Dictionary) -> void:
 	var rect := ART_RECT
-	var tex := UIK.tex("res://assets/bg/ev_%s.webp" % ev.id)
+	var tex := UIK.tex("res://assets/bg/ev_%s.webp" % ev.get("bg", ev.id))
 	var holder := Control.new()
 	holder.position = rect.position
 	holder.size = rect.size

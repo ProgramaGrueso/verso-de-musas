@@ -6,6 +6,8 @@ var pick := ""
 var easy := false
 var nm := 0
 var seed_txt := ""
+var chal := ""          # reto elegido ("" = sin reto)
+var _ch: Button
 var _bg: TextureRect
 var _panel: VBoxContainer
 var _nm_box: VBoxContainer
@@ -191,6 +193,9 @@ func _fit_bottom() -> void:
 			_sd_fs = _sd.get_theme_font_size("font_size") - 2
 			_sd.set_meta("fit_base", _sd_fs)
 			_sd.add_theme_font_size_override("font_size", _sd_fs)
+		elif _ch.get_theme_font_size("font_size") > 13:
+			_ch.set_meta("fit_base", _ch.get_theme_font_size("font_size") - 1)
+			_ch.add_theme_font_size_override("font_size", _ch.get_theme_font_size("font_size") - 1)
 		else:
 			break
 		_bot.update_minimum_size()
@@ -212,7 +217,7 @@ func _choose(id: String) -> void:
 func _start() -> void:
 	if not DB.characters[pick].implemented:
 		return
-	var G := Eng.new_run(pick, {"easy": easy, "nm": nm, "seed": Eng.seed_from_text(seed_txt)})
+	var G := Eng.new_run(pick, {"easy": easy, "nm": nm, "seed": Eng.seed_from_text(seed_txt), "chal": chal})
 	G["seeded"] = true   # cada acto arranca de un RNG propio: la misma semilla repite los mismos mapas
 	Meta.run = G
 	Meta.clear_save()
@@ -325,9 +330,20 @@ func _render_toggle() -> void:
 	var f := get_viewport().gui_get_focus_owner() if is_inside_tree() else null
 	var had_cb := f != null and f == _cb
 	var had_sd := f != null and f == _sd
+	var had_ch := f != null and f == _ch
 	for c in _mid.get_children():
 		_mid.remove_child(c)
 		c.queue_free()
+	_ch = UIK.button(ChallengeDlg.button_text(chal), "small")
+	_ch.pressed.connect(func():
+		var id = await ChallengeDlg.choose(chal, pick)
+		if id != null:
+			chal = id
+			_render_toggle()
+			_ch.grab_focus.call_deferred())
+	if chal != "":
+		UIK.tip(_ch, "[b][color=#f0cf7a]%s[/color][/b]\n%s" % [Challenges.DEFS[chal].n, Challenges.DEFS[chal].d])
+	_mid.add_child(_ch)
 	var cb := CheckButton.new()
 	cb.text = tr("Modo fácil")
 	cb.button_pressed = easy and nm == 0
@@ -358,7 +374,9 @@ func _render_toggle() -> void:
 	_bottom_last = sd
 	_wire_bottom()
 	_place_rows.call_deferred()
-	if had_sd:
+	if had_ch:
+		_ch.grab_focus()
+	elif had_sd:
 		sd.grab_focus()
 	elif had_cb:
 		(cb if not cb.disabled else sd).grab_focus()
@@ -394,14 +412,16 @@ func _seed_label() -> String:
 func _wire_bottom() -> void:
 	if _back == null or _go == null or _bottom_first == null:
 		return
-	_back.focus_neighbor_right = _bottom_first.get_path()
-	_bottom_first.focus_neighbor_left = _back.get_path()
+	_back.focus_neighbor_right = _ch.get_path()
+	_ch.focus_neighbor_left = _back.get_path()
+	_ch.focus_neighbor_right = _bottom_first.get_path()
+	_bottom_first.focus_neighbor_left = _ch.get_path()
 	if _bottom_first != _bottom_last:
 		_bottom_first.focus_neighbor_right = _bottom_last.get_path()
 		_bottom_last.focus_neighbor_left = _bottom_first.get_path()
 	_bottom_last.focus_neighbor_right = _go.get_path()
 	_go.focus_neighbor_left = _bottom_last.get_path()
-	for b in [_back, _bottom_first, _bottom_last, _go]:
+	for b in [_back, _ch, _bottom_first, _bottom_last, _go]:
 		(b as Control).focus_neighbor_top = _avatars[pick].get_path()
 	for b in _avatars.values():
 		(b as Button).focus_neighbor_bottom = _bottom_first.get_path()

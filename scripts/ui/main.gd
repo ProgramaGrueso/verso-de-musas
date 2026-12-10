@@ -636,7 +636,8 @@ func update_top() -> void:
 		return
 	# retrato (solo se reconstruye si cambia musa, bendiciones permanentes o reto diario)
 	var perm := Eng.perm_text(G)
-	var who_key := "%s|%s|%s|%s" % [G.char, perm, str(G.get("daily", "")), str(G.get("dailyMod", ""))]
+	var extra_tip := ChallengeDlg.who_lines(G)
+	var who_key := "%s|%s|%s|%s|%s" % [G.char, perm, str(G.get("daily", "")), str(G.get("dailyMod", "")), extra_tip]
 	if who_key != _tb_who_key:
 		_tb_who_key = who_key
 		for c in _tb_who.get_children():
@@ -658,7 +659,7 @@ func update_top() -> void:
 			who_tip += "\n[color=#8bf0a4]%s[/color]" % (tr("Bendiciones permanentes: %s.") % perm)
 		if G.get("daily", "") != "":
 			who_tip += "\n[color=#caa5ff]%s[/color]" % (tr("Reto diario %s: %s") % [G.daily, Daily.mod_name(G.get("dailyMod", ""))])
-		UIK.tip(pic, who_tip)
+		UIK.tip(pic, who_tip + extra_tip)
 		_tb_who.add_child(pic)
 	var hp_txt := "%d/%d" % [G.hp, G.maxHp]
 	if _tb_hp.text != hp_txt:
@@ -671,6 +672,8 @@ func update_top() -> void:
 	var fv := Favors.active(G)
 	if not fv.is_empty():
 		act_txt += "  [%s]" % fv.name
+	if Challenges.active(G) != "":
+		act_txt += "\n" + ChallengeDlg.button_text(G.chal)
 	if _tb_act.text != act_txt:
 		_tb_act.text = act_txt
 	var deck_txt := str(G.deck.size())
