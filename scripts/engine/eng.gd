@@ -442,8 +442,8 @@ static func start_turn(C) -> void:
 	C.playedThisTurn = 0
 	C.attacksThisTurn = 0
 	C.G.stats.turns += 1
-	if not get_s(C.pl, "barricade"):
-		C.pl.block = 0
+	if C.turn > 1 and not get_s(C.pl, "barricade"):
+		C.pl.block = 0   # en el turno 1 el Bloqueo viene de la Ancla Oxidada (onCombatStart); antes de eso es 0
 	C.pl.status.erase("tthorns")
 	C.pl.status.erase("mirage")
 	C.pl.status.erase("reflect")
@@ -1424,6 +1424,10 @@ static func reward_cards(G, n: int, bonus_rare: float = 0.0, neutral_chance: flo
 		var cands := pl.filter(func(id): return DB.cards[id].rarity == rar and not (id in out))
 		if cands.is_empty():
 			cands = pl.filter(func(id): return not (id in out))
+		if cands.is_empty():
+			cands = pl   # quedan menos cartas libres que ofertas: se repite antes que romper
+		if cands.is_empty():
+			cands = DB.pool[G.char]
 		out.append(pick(G, cands))
 	return out
 

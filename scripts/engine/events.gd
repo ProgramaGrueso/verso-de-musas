@@ -247,7 +247,7 @@ static func _options_w2(G, id: String, leave: Dictionary) -> Array:
 				{"t": DB.tl("Saquear la bodega"), "hint": DB.tl("Ganas 55 de oro. 30%: una rata te muerde y pierdes 6 PV."), "ok": true, "run": func(_ctx):
 					Eng.gain_gold(G, 55)
 					if Eng.rnd(G) < 0.3:
-						G.hp -= 6
+						G.hp = maxi(1, G.hp - 6)
 						return DB.tl("Llenas los bolsillos de monedas... y una rata enorme te muerde la mano.")
 					return DB.tl("Llenas los bolsillos de monedas mohosas.")},
 				{"t": DB.tl("Bucear hasta el camarote"), "hint": DB.tl("Pierdes 9 PV. Obtienes una reliquia."), "ok": G.hp > 10, "run": func(_ctx):

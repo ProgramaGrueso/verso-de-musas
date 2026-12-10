@@ -143,6 +143,57 @@ RETIRED = {"neu_desperate_charge", "neu_strategic_pause"}
 FASE4 = {}
 
 
+# Oleada 4 (agente de cartas): +4 por musa y +6 neutrales. Misma tupla que CARDS; solo claves fx que el motor ya soporta.
+# Arte nuevo (gen/jobs_cards_w4.json). Refuerzan los caminos flojos: Lia cuchillas, Aurora luz, Claudia agotar, Selene evocar,
+# Zafiro (vida, escudo y Fuerza) e Irene (Cuerda).
+W4 = {
+ "zafiro": [
+  ("hungry_blade", "Hoja Sedienta", A, 1, "common", {"dmg": 7, "lifesteal": True}, {"fx": {"dmg": 10}}, {}, "a greatsword biting deep into a monster while a thread of crimson light flows from the wound back into her armored chest, red cape snapping, torn battlefield at dusk"),
+  ("wall_breaker", "Derribo de Muralla", A, 2, "uncommon", {"block": 6, "dmgBlock": True, "all": True, "loseBlock": True}, {"fx": {"block": 9}}, {}, "bracing behind a huge tower shield and then hurling its whole weight forward in a shockwave that topples a line of soldiers, dust and flying splinters"),
+  ("crimson_roar", "Rugido Escarlata", S, 1, "uncommon", {"selfdmg": 3, "str": 1, "weak": 1, "all": True}, {"fx": {"str": 2}}, {}, "roaring with a bleeding gash on her forearm while a crimson shockwave makes a crowd of enemies shrink back, eyes blazing, ash falling"),
+  ("colossus_wrath", "Ira del Coloso", A, 3, "rare", {"dmg": 8, "hits": 3, "strMul": 2, "all": True}, {"fx": {"dmg": 10}}, {"exhaust": True}, "three huge sweeping slashes of her greatsword leaving triple red arcs that cut through an entire army, ground splitting, a giant's shadow looming behind her"),
+ ],
+ "lia": [
+  ("sow_blades", "Siembra de Cuchillas", A, 1, "common", {"dmg": 8, "add": {"id": "lia_shiv", "n": 2, "to": "draw"}}, {"fx": {"dmg": 10, "add": {"id": "lia_shiv", "n": 3, "to": "draw"}}}, {}, "stabbing a dagger into a guard while her other hand scatters small silver knives that sink into the dark earth like seeds, moonlit garden wall"),
+  ("melt_arms", "Fundir Armas", S, 1, "uncommon", {"discard": 2, "add": {"id": "lia_shiv", "n": 4, "to": "hand"}}, {"fx": {"add": {"id": "lia_shiv", "n": 5, "to": "hand"}}}, {}, "at a glowing forge she melts down a broken sword and a rusty axe and hammers them into a fan of fresh thin daggers, orange sparks, dark smithy"),
+  ("chain_edges", "Encadenar Filos", S, 0, "uncommon", {"energyIfAttack": 1, "add": {"id": "lia_shiv", "n": 1, "to": "hand"}}, {"fx": {"draw": 1}}, {}, "catching a thrown dagger mid-air and flicking it onward in one fluid motion, a chain of silver blades linked by streaks of motion, rooftop at night"),
+  ("armory", "Sala de Armas", P, 2, "rare", {"add": {"id": "lia_shiv", "n": 4, "to": "hand"}, "pw": {"accuracy": 3}}, {"fx": {"add": {"id": "lia_shiv", "n": 5, "to": "hand"}, "pw": {"accuracy": 4}}}, {}, "standing in a secret armory walled with hundreds of gleaming daggers on racks, whetting one blade with a smile, lantern light on steel"),
+ ],
+ "claudia": [
+  ("last_breath", "Último Suspiro", A, 0, "common", {"dmg": 5, "draw": 1}, {"fx": {"dmg": 8}}, {"exhaust": True}, "a pale ghostly exhalation streaming from her lips and striking a monster as a violet wisp, a candle going out beside her, crypt"),
+  ("paper_offering", "Ofrenda de Papel", S, 0, "uncommon", {"energy": 1, "exhaustPick": 1}, {"fx": {"draw": 1}}, {"exhaust": True}, "feeding old spell pages into a black brazier where they burn with violet fire, the ghostly skeletal hand gathering the ashes, dim archive"),
+  ("somber_feast", "Banquete Sombrío", S, 1, "uncommon", {"block": 6, "heal": 4, "exhaustPick": 1}, {"fx": {"block": 9, "heal": 6}}, {}, "seated at a long candlelit table laid with bones and black wine while pale wisps drift into her chalice, the skeletal hand lifting a plate, gothic hall"),
+  ("living_crypt", "Cripta Viviente", P, 1, "rare", {"pw": {"darkEmbrace": 1, "boneDance": 3}}, {"fx": {"pw": {"darkEmbrace": 1, "boneDance": 5}}}, {}, "a vast crypt opening around her as stone coffins swing wide and spirits stream out to circle her in violet light, the ghostly hand cupped beneath them"),
+ ],
+ "aurora": [
+  ("fleeting_glint", "Reflejo Fugaz", S, 0, "common", {"block": 2, "glow": 1, "draw": 1}, {"fx": {"block": 4, "glow": 2}}, {}, "snapping a mirror fan shut with a flash of reflected sunlight that stings an enemy's eyes, golden sparks, sunlit courtyard"),
+  ("solar_dome", "Cúpula Solar", S, 2, "uncommon", {"block": 9, "glow": 2, "all": True, "mirage": 4}, {"fx": {"block": 12, "mirage": 6}}, {}, "a translucent dome of golden light blooming around her as she spins with fans spread, enemies outside recoiling from the glare, marble plaza at noon"),
+  ("broken_prism", "Prisma Quebrado", A, 2, "uncommon", {"dmg": 5, "hits": 2, "all": True, "glow": 1}, {"fx": {"dmg": 7}}, {}, "shattering a great crystal prism with a fan strike so shards scatter rainbow beams of light that slash across a crowd of enemies, temple hall"),
+  ("sun_verdict", "Veredicto del Sol", A, 3, "rare", {"dmg": 11, "all": True, "glow": 3, "vuln": 1}, {"fx": {"dmg": 15, "glow": 4}}, {"exhaust": True}, "arms raised as a column of white-gold sunlight pours from a broken dome onto the enemy host, fans open like a halo, blinding radiance, dust of gold"),
+ ],
+ "irene": [
+  ("brass_gag", "Mordaza de Latón", S, 1, "common", {"block": 5, "weak": 1}, {"fx": {"block": 7, "weak": 2}}, {"gear": True}, "snapping a brass clamp and spring-loaded plate over a snarling creature's jaws with a clack, steam venting, clockwork workshop"),
+  ("bench_tuning", "Ajuste de Banco", P, 1, "uncommon", {"wind": 4, "pw": {"precision": 1}}, {"fx": {"wind": 5, "pw": {"precision": 2}}}, {}, "at a lamplit workbench winding her own brass key with one hand while the other tightens a tiny screw in her wrist, springs and cogs laid out in rows"),
+  ("mechanical_det", "Detonación Mecánica", A, 2, "uncommon", {"dmg": 4, "windSpend": 4, "all": True, "selfdmg": 2}, {"fx": {"windSpend": 5}}, {}, "her overwound spring snapping with a burst of loose cogs and steam that tears through a crowd of enemies, a hairline crack across her porcelain cheek, brass cathedral"),
+  ("chain_mechanism", "Mecanismo de Cadena", P, 2, "rare", {"pw": {"tictac": 3, "resorte": 1}}, {"fx": {"pw": {"tictac": 4, "resorte": 2}}}, {}, "behind her a vast machine of interlocking gears and hanging chains ticking in rhythm while she rests one hand on a great lever, golden light between the teeth of the cogs"),
+ ],
+ "selene": [
+  ("tide_relay", "Relevo de Mareas", A, 1, "common", {"dmg": 4, "ch": ["ola"], "evoke": 1}, {"fx": {"dmg": 7}}, {}, "releasing a glowing orb of water that crashes into an enemy while a new blue orb forms in her palm, relay of waves in a moonlit cave pool"),
+  ("sunken_hollow", "Sima Cavada", S, 1, "uncommon", {"slots": 1, "ch": ["abismo"]}, {"fx": {"slots": 2}}, {}, "kneeling at the edge of a black circular pit in a sea floor ruin, a dark glowing orb rising from it while the water around her bends inward, bioluminescent depths"),
+  ("burst_pearl", "Perla Reventada", S, 0, "uncommon", {"ch": ["perla"], "evoke": 1}, {"fx": {"draw": 1}}, {"exhaust": True}, "cracking a large white pearl between her fingers so it bursts into a ring of light and spray, pearls scattering, teal twilight beach"),
+  ("final_torrent", "Torrente Final", A, "X", "rare", {"dmg": 5, "all": True, "x": True, "evokeX": True}, {"fx": {"dmg": 7}}, {}, "all her orbs bursting at once into a roaring column of seawater that thunders across a battlefield, she stands calm in the centre, storm light on spray"),
+ ],
+}
+W4_NEUTRAL = [
+ ("chained_strike", "Golpe Encadenado", A, 1, "common", {"dmg": 6, "energyIfAttack": 1}, {"fx": {"dmg": 9}}, {}, "a second sword stroke landing right behind the first, two sparks linked by a streak of light on an iron shield, forge floor"),
+ ("bramble", "Zarzal", S, 1, "common", {"block": 6, "pw": {"tthorns": 4}}, {"fx": {"block": 9, "pw": {"tthorns": 6}}}, {}, "a wall of thick thorned brambles erupting from a muddy road, red thorns glistening, torn banners in the thicket"),
+ ("fencing_step", "Paso de Esgrima", S, 0, "uncommon", {"block": 4, "draw": 1, "energyIfAttack": 1}, {"fx": {"block": 7}}, {}, "a gloved hand thrusting a thin rapier forward in a quick lunge, the blade tip leaving a bright trail of light, cobbled courtyard at dawn, no face visible"),
+ ("red_iron", "Hierro al Rojo", A, 1, "uncommon", {"dmg": 13, "add": {"id": "burn", "n": 1, "to": "discard"}}, {"fx": {"dmg": 17}}, {}, "a glowing red-hot sword blade lifted from a forge coals, drops of molten metal and a scorched glove, smoke curling"),
+ ("slow_sap", "Savia Lenta", P, 1, "uncommon", {"pw": {"regen": 4}}, {"fx": {"regen": 6}}, {}, "golden sap slowly beading from a cracked ancient tree trunk and dripping into a mossy hollow, tiny green shoots growing, soft forest light"),
+ ("war_harvest", "Cosecha de Guerra", A, 2, "rare", {"dmg": 18, "vuln": 1, "fatalMax": 4}, {"fx": {"dmg": 23, "fatalMax": 5}}, {"exhaust": True}, "a great curved war scythe resting in a field of broken spears and banners at sunset, one golden sprout growing through the blade"),
+]
+
+
 def main():
     cards, pool, jobs = {}, {}, []
     seed = 31000
@@ -178,6 +229,31 @@ def main():
         seed += 1
         jobs.append({"kind": "image", "name": f"card_{full}", "lora": "karen_krea2.safetensors", "w": 512, "h": 384, "seed": seed, "strength": 0,
                      "prompt": STYLE_NEUTRAL + scene + "." + END})
+    # Oleada 4
+    jobs4 = []
+    seed4 = 41000
+    def add_w4(full, name, cls, typ, cost, rar, fx, up, flags, scene):
+        cards[full] = {"id": full, "name": name, "cls": cls, "type": typ, "rarity": rar, "cost": cost, "fx": fx, "up": up, "flags": flags, "ap": ""}
+        for k in ("dance", "gear"):
+            if k in flags:
+                cards[full][k] = True
+                cards[full]["flags"] = {a: b for a, b in cards[full]["flags"].items() if a != k}
+        pool[cls].append(full)
+    for ch, lst in W4.items():
+        for (cid, name, typ, cost, rar, fx, up, flags, scene) in lst:
+            full = f"{ch}_{cid}"
+            add_w4(full, name, ch, typ, cost, rar, fx, up, flags, scene)
+            seed4 += 1
+            m = MUSE[ch]
+            jobs4.append({"kind": "image", "name": f"card_{full}", "lora": m["lora"], "w": 512, "h": 384, "seed": seed4, "strength": m["strength"],
+                          "prompt": STYLE + scene + ". " + m["who"] + END})
+    for (cid, name, typ, cost, rar, fx, up, flags, scene) in W4_NEUTRAL:
+        full = f"neu_{cid}"
+        add_w4(full, name, "neutral", typ, cost, rar, fx, up, flags, scene)
+        seed4 += 1
+        jobs4.append({"kind": "image", "name": f"card_{full}", "lora": "karen_krea2.safetensors", "w": 512, "h": 384, "seed": seed4, "strength": 0,
+                      "prompt": STYLE_NEUTRAL + scene + "." + END})
+    (ROOT / "gen" / "jobs_cards_w4.json").write_text(json.dumps(jobs4, ensure_ascii=False, indent=1))
     (ROOT / "data" / "cards_extra.json").write_text(json.dumps({"cards": cards, "pool": pool}, ensure_ascii=False, indent=1))
     (ROOT / "gen" / "jobs_cards_w1.json").write_text(json.dumps(jobs, ensure_ascii=False, indent=1))
     print(len(cards), "cartas;", len(jobs), "imágenes")
