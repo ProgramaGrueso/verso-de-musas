@@ -3,8 +3,11 @@
 Todo integrado en `mejoras-w4` (local, **sin push**: Juan no lo ha autorizado). Resultado, medidas, dudas y decisiones
 pendientes: `ENTREGA.md`. Medidas de partida: `LINEA_BASE.md`.
 
+**Estado de integración:** HEAD de `mejoras-w4` = `da42290` (merge de `w4-peso3`, `3467926`). `.pck` de
+89.700.528 bytes (89,7 MB): meta de 90 MB cumplida. Detalle en `ENTREGA.md`.
+
 **Pendiente:** que Juan juegue y evalúe; sus decisiones (lista en `ENTREGA.md`); con su permiso, push y limpieza de los
-worktrees de `.worktrees/` y las ramas `w4-*`. `w4-peso` está descartada: no integrar.
+worktrees de `.worktrees/` y las ramas `w4-*`. `w4-peso` (sin el 3) está descartada: no integrar. `w4-peso3` ya está integrada.
 
 **Comandos:**
 - Jugar: `./jugar.sh`. Construir: `tools/build_linux.sh` (sale en `export/linux/`, que no está en git).
@@ -14,8 +17,9 @@ worktrees de `.worktrees/` y las ramas `w4-*`. `w4-peso` está descartada: no in
 
 **Cuidado con:**
 - Contenido y balance se cambian en `tools/make_cards_w1.py` y `tools/make_content_w2.py`, nunca en el JSON.
-- Los `.import` no están en git. Una copia antigua conserva la calidad 0,9 y el `.pck` sale de 111 MB;
-  `build_linux.sh` ya los iguala a `project.godot`.
+- Los `.import` no están en git. `build_linux.sh` los iguala antes de exportar: calidad general de `project.godot`,
+  y por carpeta cartas a 400 px, iconos a 176 px y fondos y mapas a calidad 0,6. Reimporta lo que cambia. Exportar desde
+  el editor sin el guion da un `.pck` mayor. Los originales de `assets/` no se tocan.
 - `load_threaded_request` suma una referencia por llamada: cada una necesita su `load_threaded_get`
   (`scripts/ui/muse_sprite.gd`, `tests/muse_mem_test`).
 

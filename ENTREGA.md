@@ -1,7 +1,10 @@
 # ENTREGA · Verso de Musas · oleada 4 (2026-12-10)
 
-Rama local `mejoras-w4`, sin push. Punto de partida: `3177c2e`. Todo lo medido aquí es de `e183508`, salvo donde se
-indica; después solo cambian `tools/build_linux.sh` y la documentación.
+Rama local `mejoras-w4`, sin push. Punto de partida: `3177c2e`.
+
+**Versiones medidas:** la suite de pruebas es de `e183508`; el balance y los guardados son de `be72bc5`; el tamaño del
+`.pck` y las pruebas de integración son del commit `da42290` (merge de `w4-peso3`, `3467926`). Después solo cambian
+`tools/build_linux.sh`, `export_presets.cfg` y la documentación.
 
 **Para jugar:** `./jugar.sh`, o el juego ya construido en `export/linux/VersoDeMusas.x86_64`.
 **Para volver atrás:** `git switch ccr-a7209c0c-soukyo` (la rama original no se ha tocado).
@@ -40,11 +43,14 @@ indica; después solo cambian `tools/build_linux.sh` y la documentación.
 | Pruebas automáticas | 0 fallos | 0 fallos, con más pruebas | Sí |
 | Cartas nuevas | – | 30 | Sí |
 | Diferencia entre la musa más fuerte y la más débil (meta: 15 puntos o menos) | 26,0 | 14,8 | Sí, por poco |
-| Tamaño del `.pck` (meta: 90 MB) | 109,4 MB | 96,3 MB (−12 %) | **No** |
+| Tamaño del `.pck` (meta: 90 MB) | 109,4 MB | 89,7 MB (−18 %) | Sí |
 | Guardados y ajustes anteriores | – | Cargan sin pérdidas (medido en `be72bc5`) | Sí |
 
-Bajar de 90 MB exige comprimir más las hojas de animación, y eso emborrona las caras. Calidad 0,5 → 89,2 MB;
-0,4 → 87,2; 0,2 → 84,3. Se ha preferido la calidad.
+El `.pck` mide 89.700.528 bytes (89,7 MB) en el commit `da42290`, construido con `tools/build_linux.sh`. Cómo se logró:
+cartas a 400 px de lado mayor, iconos a 176 px, fondos y mapas a calidad 0,6, y se excluyen de la exportación 6 botones
+sin uso (`assets/ui/*_button.png`, sin referencias en el código). El resto (sprites, retratos, finales, lore e interfaz de las musas)
+mantiene la calidad general, sin recorte. Los originales de `assets/` no se modifican: los ajustes solo se aplican al
+construir con `tools/build_linux.sh`, y exportar desde el editor sin el guion da un `.pck` mayor.
 
 ### Dificultad
 
@@ -56,15 +62,18 @@ posterior no toca reglas ni balance.
 | Antes | 19,8 % | 24,4 % | 45,8 % | 24,9 % | 25,0 % | 27,4 % | 27,9 % |
 | Ahora | 21,1 % | 23,6 % | 35,8 % | 28,3 % | 21,8 % | 25,8 % | 26,1 % |
 
-Pesadilla 5: 9,0 %. Pesadilla 10: 1,25 % (semilla 501). Es un bot: sirve para comparar musas, no para saber cuánto
+La línea base de `LINEA_BASE.md` (`3177c2e`, semilla 1: 28,8 %) no es comparable con esta tabla, que usa las semillas
+501-503.
+
+Pesadilla 5: 9,0 % (solo semilla 501). Pesadilla 10: 1,25 % (solo semilla 501). Es un bot: sirve para comparar musas, no para saber cuánto
 ganará una persona.
 
-Retos (100 partidas por musa): Lengua Común 42,0 %, Verso Breve 27,2 %, Tinta Fugaz 26,3 %, Contrapunto 18,3 %,
+Retos (semilla 501, 100 partidas por musa y reto): Lengua Común 42,0 %, Verso Breve 27,2 %, Tinta Fugaz 26,3 %, Contrapunto 18,3 %,
 Mecenazgo 18,2 %, Tres Voces 15,2 %.
 
 ## Pruebas ejecutadas
 
-Copia limpia de `e183508`, importada dos veces sin errores. Cada prueba con su perfil temporal:
+Suite medida en copia limpia de `e183508`, importada dos veces sin errores. Cada prueba con su perfil temporal:
 
     XDG_DATA_HOME=$(mktemp -d) godot --headless --path . --script res://tests/run_traces.gd
     XDG_DATA_HOME=$(mktemp -d) godot --headless --path . res://tests/soak_test.tscn -- 50
@@ -82,44 +91,62 @@ Salida real (extracto):
     content_loc_test      4826 comprobaciones, 0 fallan
     ui_layout ES 100/130  2066 ok, 0 fallan / 2046 ok, 0 fallan
     ui_layout EN 100/130  2055 ok, 0 fallan / 2035 ok, 0 fallan
-    combat_stress ES/EN   1352 ok, 0 fallan / 1400 ok, 0 fallan
+    combat_stress ES/EN   1352 ok, 0 fallan / 1400 ok, 0 fallan (el EN solo se vio en sesión; no quedó log)
     shop_relics 100/130   44 ok, 0 fallan / 44 ok, 0 fallan
     muse_mem_test         RESULTADO: 13 ok, 0 fallan
     save_test             SAVE_TEST OK
     soak 50               6 ok, 0 fallan · memoria final 116,3 MB
     soak 200              6 ok, 0 fallan · memoria final 129,8 MB
-    export                rc=0 · 96280224 bytes · arranca con 0 SCRIPT ERROR
+    export (e183508)      rc=0 · 96280224 bytes · arranca con 0 SCRIPT ERROR
 
 `gamepad_test` da OK, pero sin ventana escribe 3 SCRIPT ERROR porque no puede guardar su captura; con ventana no salen.
+
+### Integración (`da42290`)
+
+Medido en el repo principal después de `git merge --no-ff w4-peso3` y de `tools/build_linux.sh`:
+
+- Export: `export/linux/VersoDeMusas.pck` = 89.700.528 bytes; el guion sale con rc=0.
+- Humo: `VersoDeMusas.x86_64 --headless --quit-after 600` con `XDG_DATA_HOME` temporal: rc=0, 0 `SCRIPT ERROR`. Un aviso al
+  cerrar: `ERROR: 2 resources still in use at exit`.
+- run_traces: 350 ok, 0 fallan de 350. muse_mem_test: 13 ok, 0 fallan. muse_async_test: 163 ok, 0 fallan.
+- ui_layout ES 100 %: 2062 ok, 0 fallan. Son 4 menos que los 2066 de `e183508`; no está explicado.
+- ui_layout ES 130, EN 100 y EN 130 se repitieron aparte: `suite.sh` falló por espacios en el nombre del log (rc=1, no
+  llegaron a ejecutarse). Según el orquestador, la repetición dio 0 fallos; no lo he vuelto a comprobar.
+- Logs: `/tmp/claude-1000/s/114535013320/scratchpad/integracion_peso/`.
 
 ## Decisiones tuyas
 
 1. **Logros con reto activo.** «Minimalista» y «Bolsillos Llenos» cuentan también con un reto. ¿Lo dejamos así?
 2. **Tres Voces con Lía** solo se gana el 2 % de las veces. ¿Reto extremo o lo suavizamos?
 3. **Claudia** sigue siendo la más fuerte. ¿La bajamos más?
-4. **Los 90 MB.** ¿Merece la pena perder nitidez en las animaciones?
-5. **Si piensas vender el juego.** Hay nombres que coinciden con Slay the Spire: ids como `strike_ironclad`,
+4. **Si piensas vender el juego.** Hay nombres que coinciden con Slay the Spire: ids como `strike_ironclad`,
    `strike_silent`, `defend_necrobinder`, `bash`, `neutralize` y `survivor`; los actos underdocks, overgrowth y hive; la
    música `glory_*`, y Osty. No hay prueba de que se copiara nada y no se ha renombrado nada, pero el origen de la música
    no está documentado.
 
 ## Dudas y límites conocidos
 
+Los datos marcados «medido por los agentes» vienen de pruebas de la oleada y no se han repetido en la suite final.
+
+- **Pantalla 1440p:** la carta ampliada se estira 1,15x. Subir a 448 px costaría unos 1,3 MB (unos 91,0 MB, estimado, no
+  medido). No se ha hecho.
 - **Nadie ha jugado una partida completa a mano.** El mando solo se ha probado de forma simulada y no hay medida nueva de
   fluidez (ms por fotograma).
-- **Memoria de vídeo:** unos 177 MB más que antes en la prueba de las 6 musas, estable. Evita un tirón de unos 600 ms al
+- **Memoria de vídeo** (medido por los agentes durante la oleada): unos 177 MB más que antes en la prueba de las 6 musas, estable. Evita un tirón de unos 600 ms al
   cargar animaciones. No está explicado del todo.
 - **Arte:** los eventos nuevos y los tres del emoji reutilizan ilustraciones. Solo hay LoRA de Lía, así que las caras de
   las otras musas se parecen pero no son idénticas. Las más flojas: Relevo de Mareas, Sima Cavada y Golpe Encadenado.
 - **Retos:** Tinta Fugaz puede dejar a Claudia casi sin cartas y Verso Breve puede dejarte sin ataques. Ganar con reto
   sube Pesadilla, y el historial no muestra qué reto llevabas.
 - **Cartas:** Cosecha de Guerra se parece a Onda de Choque y quizá es floja para ser rara. Perla Reventada no explica un
-  detalle con los orbes. Lía puede llegar a 160 de daño con 5 cartas (ya pasaba). Forzando el mazo de luz, Aurora ronda el
-  50 %.
+  detalle con los orbes. Lía puede llegar a 160 de daño con 5 cartas (ya pasaba; medido por los agentes). Forzando el mazo de luz,
+  Aurora ronda el 50 % (medido por los agentes).
 - **Pantalla (ya pasaba):** con muchas reliquias, los avisos «¡se activa!» tapan las primeras cartas al empezar el
   combate. La línea de ayuda al inspeccionar queda encima de las cartas.
 - **Menores:** con 1-6 PV, «Saquear» sigue diciendo que pierdes 6. Un reto diario reanudado al día siguiente cuenta como
   hecho a tiempo.
+- **Calidades del `.pck`** (medido por los agentes durante la oleada): calidad 0,5 → 89,2 MB; 0,4 → 87,2; 0,2 → 84,3.
+  Ya no se usan para la entrega.
 - El texto basura que se había anotado con Irene no se ha podido reproducir.
 - El `ROADMAP.md` decía no añadir más cartas; se han añadido porque lo pediste.
 
@@ -127,4 +154,8 @@ Salida real (extracto):
 
 Más de 8 subagentes (arte, peso, cartas, textos, motor, rejugabilidad, pantallas, combate, balance, traducción) con
 revisores aparte, de otro modelo. Las revisiones devolvieron trabajo varias veces. Lo más serio fue un consumo de unos
-900 MB introducido en esta misma oleada por la precarga de animaciones: corregido y con prueba propia (`muse_mem_test`).
+900 MB (medido por los agentes durante la oleada) introducido en esta misma oleada por la precarga de animaciones: corregido y con prueba propia (`muse_mem_test`).
+
+El orquestador hizo directamente las fusiones, las pruebas finales, `tools/build_linux.sh` (`e7282d0`) y la primera
+versión de `ENTREGA.md` y `HANDOFF.md`. Esa parte la revisó después Haiku, un modelo distinto; sus correcciones son las
+que aparecen en esta versión.
