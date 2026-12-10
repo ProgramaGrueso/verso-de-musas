@@ -3,8 +3,10 @@
 Todo integrado en `mejoras-w4` (local, **sin push**: Juan no lo ha autorizado). Resultado, medidas, dudas y decisiones
 pendientes: `ENTREGA.md`. Medidas de partida: `LINEA_BASE.md`.
 
-**Estado de integración:** HEAD de `mejoras-w4` = `da42290` (merge de `w4-peso3`, `3467926`). `.pck` de
-89.700.528 bytes (89,7 MB): meta de 90 MB cumplida. Detalle en `ENTREGA.md`.
+**Estado actual:** `mejoras-w4` está integrada con `w4-peso3` (`da42290`) y `w4-uilayout` (`4d5c1fc`). El último commit
+de la rama es el de documentación de esta fecha (`git log -1`). El `.pck` mide 89.700.528 bytes (89,7 MB), por debajo
+de la meta de 90 MB. ui_layout en `4d5c1fc`: ES 100 % 2251, ES 130 % 2231, EN 100 % 2244, EN 130 % 2224, sin fallos.
+Detalle y auditoría en `ENTREGA.md`.
 
 **Pendiente:** que Juan juegue y evalúe; sus decisiones (lista en `ENTREGA.md`); con su permiso, push y limpieza de los
 worktrees de `.worktrees/` y las ramas `w4-*`. `w4-peso` (sin el 3) está descartada: no integrar. `w4-peso3` ya está integrada.
@@ -20,6 +22,8 @@ worktrees de `.worktrees/` y las ramas `w4-*`. `w4-peso` (sin el 3) está descar
 - Los `.import` no están en git. `build_linux.sh` los iguala antes de exportar: calidad general de `project.godot`,
   y por carpeta cartas a 400 px, iconos a 176 px y fondos y mapas a calidad 0,6. Reimporta lo que cambia. Exportar desde
   el editor sin el guion da un `.pck` mayor. Los originales de `assets/` no se tocan.
+- `tests/muse_mem_test` es sensible a la carga: ejecútala sola. Con cuatro pruebas en paralelo falló una vez por
+  tiempo («salir del combate no se bloquea», 167,6 ms); sola pasó en las tres ejecuciones.
 - `load_threaded_request` suma una referencia por llamada: cada una necesita su `load_threaded_get`
   (`scripts/ui/muse_sprite.gd`, `tests/muse_mem_test`).
 

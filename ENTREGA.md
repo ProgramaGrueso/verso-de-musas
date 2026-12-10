@@ -3,8 +3,9 @@
 Rama local `mejoras-w4`, sin push. Punto de partida: `3177c2e`.
 
 **Versiones medidas:** la suite de pruebas es de `e183508`; el balance y los guardados son de `be72bc5`; el tamaño del
-`.pck` y las pruebas de integración son del commit `da42290` (merge de `w4-peso3`, `3467926`). Después solo cambian
-`tools/build_linux.sh`, `export_presets.cfg` y la documentación.
+`.pck` es de `da42290` (merge de `w4-peso3`, `3467926`); ui_layout, run_traces y muse_mem son de `4d5c1fc` (merge de
+`w4-uilayout`, `1a1ee6d`). Después solo cambian `tools/build_linux.sh`, `export_presets.cfg`, `tests/ui_layout_test.gd` y
+la documentación.
 
 **Para jugar:** `./jugar.sh`, o el juego ya construido en `export/linux/VersoDeMusas.x86_64`.
 **Para volver atrás:** `git switch ccr-a7209c0c-soukyo` (la rama original no se ha tocado).
@@ -92,7 +93,7 @@ Salida real (extracto):
     ui_layout ES 100/130  2066 ok, 0 fallan / 2046 ok, 0 fallan (lanzado con el guion ui.sh de la revisión; el guion suite.sh falló
                           por espacios en el nombre del log: rc=1 en suite_out.txt, así que estas cifras son de ui_out.txt)
     ui_layout EN 100/130  2055 ok, 0 fallan / 2035 ok, 0 fallan
-    combat_stress ES/EN   1352 ok, 0 fallan / 1400 ok, 0 fallan (el EN solo se vio en sesión; no quedó log)
+    combat_stress ES/EN   1352 ok, 0 fallan / 1400 ok, 0 fallan
     shop_relics 100/130   44 ok, 0 fallan / 44 ok, 0 fallan
     muse_mem_test         RESULTADO: 13 ok, 0 fallan
     save_test             SAVE_TEST OK
@@ -102,28 +103,46 @@ Salida real (extracto):
 
 `gamepad_test` da OK, pero sin ventana escribe 3 SCRIPT ERROR porque no puede guardar su captura; con ventana no salen.
 
-### Integración (`da42290`)
+### Integración (`4d5c1fc`)
 
-Medido en el repo principal después de `git merge --no-ff w4-peso3` y de `tools/build_linux.sh`:
+Medido en el repo principal después de `git merge --no-ff w4-peso3` (`da42290`), de `tools/build_linux.sh` y de
+`git merge --no-ff w4-uilayout` (`4d5c1fc`):
 
 - Export: `export/linux/VersoDeMusas.pck` = 89.700.528 bytes; el guion sale con rc=0.
 - Humo: `VersoDeMusas.x86_64 --headless --quit-after 600` con `XDG_DATA_HOME` temporal: rc=0, 0 `SCRIPT ERROR`. Un aviso al
   cerrar: `ERROR: 2 resources still in use at exit`.
 - run_traces: 350 ok, 0 fallan de 350. muse_mem_test: 13 ok, 0 fallan. muse_async_test: 163 ok, 0 fallan.
-- ui_layout, mismos argumentos que en `e183508` (`scale 1.0`, `scale 1.3`, `lang en scale 1.0`, `lang en scale 1.3`),
-  cada uno con su perfil temporal. Ejecutado en el repo principal:
-  - ES 100 %: 2062 ok, 0 fallan (4 ejecuciones: la primera y 3 repeticiones; siempre 2062).
-  - ES 130 %: 2042 ok, 0 fallan.
-  - EN 100 %: 2055 ok, 0 fallan.
-  - EN 130 %: 2035 ok, 0 fallan.
-- Frente a `e183508`: ES 100 % pasó de 2066 a 2062, y ES 130 % de 2046 a 2042. EN 100 % y EN 130 % no cambian (2055 y 2035).
-  Al repetir ES 100 % en la copia de `e183508` (`final2/copia`) dio 2062 en 3 de 3 repeticiones, no 2066. La copia da 2066
-  solo en la ejecución original. Así que el 2066 no se reproduce con esa copia hoy.
-- Causa: no encontrada. Lo medido: el número es estable dentro de cada sesión (3 de 3 en el repo y 3 de 3 en la copia)
-  y cambia entre sesiones (la copia dio 2066 una vez y 2062 después). La prueba usa la fecha del sistema para el calendario
-  diario (`scripts/engine/daily.gd`, `tests/ui_layout_test.gd` línea 291), así que es posible una dependencia de fecha u
-  hora. No lo he comprobado. No instrumenté el test: fuera de alcance del encargo.
-- Logs: `/tmp/claude-1000/s/114535013320/scratchpad/integracion_peso/`.
+- ui_layout, con los mismos argumentos que en `e183508` y cada uno con su perfil temporal: ES 100 %: 2251 ok, 0 fallan;
+  ES 130 %: 2231 ok, 0 fallan; EN 100 %: 2244 ok, 0 fallan; EN 130 %: 2224 ok, 0 fallan.
+- Estos totales no son comparables con los de `e183508` (2066, 2046, 2055, 2035) ni con los de la versión anterior de la
+  prueba (2062, 2042, 2055, 2035), porque ahora se miden todas las cartas de la mano. No afecta a quien juega; solo cambia
+  lo que mide la prueba.
+- Causa, comprobada: la mano entra con tweens de 0,2 s y un retraso de 0,06 s por carta. La prueba medía 12 fotogramas
+  después del montaje; si la última carta seguía transparente o a escala menor de 0,95, se omitía, y el total dependía de
+  la velocidad de la máquina. La corrección (`1a1ee6d`, solo `tests/ui_layout_test.gd`) termina los tweens antes de medir
+  y pone la rotación de las cartas a 0 para medirlas en ejes. Sin eso, la caja alineada de una carta girada daba 11
+  falsos fallos de 2 a 5 px.
+- Comprobado: con una copia en la que se fuerza un texto desbordado en una carta de la mano, la prueba marca 1 fallo
+  (rc=1). Así que el cambio no oculta desbordes reales en las cartas.
+- run_traces: 350 ok, 0 fallan de 350. muse_mem_test: 13 ok, 0 fallan (ver la nota de carga en «Dudas»).
+- Logs: `/tmp/claude-1000/s/114535013320/scratchpad/integracion_uilayout/` y `integracion_peso/`.
+
+## Auditoría independiente
+
+Hecha por Sonnet sobre un clon limpio de `3e27fe7`. Logs en `/tmp/claude-1000/s/114535013320/scratchpad/auditoria/`.
+Las cifras se contrastaron con esos logs.
+
+- Fusiones: 18 de 19 se comprobaron con `git` (`remerge-diff` vacío: sin resolución manual ni pérdidas). La 19.ª es un
+  pulpo que `git` no puede comparar así; no está verificada.
+- Generadores: las salidas de `gen/` son idénticas en el clon y en el repo, salvo los `.import`, que no están en git.
+- Suite completa: 0 fallos salvo `muse_mem_test`, que falló 1 vez (12 ok, 1 fallan) con 4 pruebas en paralelo: «salir del
+  combate no se bloquea», 167,6 ms, límite de tiempo. Repetida 2 de 2 sola: 13 ok, 0 fallan. `gamepad_test` sigue con
+  3 SCRIPT ERROR sin ventana, como se esperaba.
+- `combat_stress` EN 1400: 1400 ok, 0 fallan (log guardado en el clon).
+- Tamaño del `.pck`: 89.700.528 bytes.
+- Al cerrar el ejecutable sale también el aviso «4 ObjectDB instances were leaked at exit» (humo).
+- ui_layout en el clon (`3e27fe7`, antes de `1a1ee6d`): EN 100 % dio 2059 en la suite y 2055 en la repetición; ES 100 %
+  dio 2062. Es la misma variación que corrige `1a1ee6d`.
 
 ## Decisiones tuyas
 
@@ -139,6 +158,8 @@ Medido en el repo principal después de `git merge --no-ff w4-peso3` y de `tools
 
 Los datos marcados «medido por los agentes» vienen de pruebas de la oleada y no se han repetido en la suite final.
 
+- **muse_mem_test es sensible a la carga del equipo.** Falló 1 de 3 veces en la auditoría, con 4 pruebas en paralelo. Conviene
+  ejecutarla sola.
 - **Pantalla 1440p:** la carta ampliada se estira 1,15x. Subir a 448 px costaría unos 1,3 MB (unos 91,0 MB, estimado, no
   medido). No se ha hecho.
 - **Nadie ha jugado una partida completa a mano.** El mando solo se ha probado de forma simulada y no hay medida nueva de
@@ -169,4 +190,5 @@ revisores aparte, de otro modelo. Las revisiones devolvieron trabajo varias vece
 
 El orquestador hizo directamente las fusiones, las pruebas finales, `tools/build_linux.sh` (`e7282d0`) y la primera
 versión de `ENTREGA.md` y `HANDOFF.md`. Esa parte la revisó después Haiku, un modelo distinto; sus correcciones son las
-que aparecen en esta versión.
+que aparecen en esta versión. Las fusiones y las pruebas del orquestador las auditó después Sonnet, sobre un clon limpio de
+`3e27fe7`. El guion de build y los documentos los revisó Haiku.
