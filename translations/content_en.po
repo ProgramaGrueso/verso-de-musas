@@ -5605,7 +5605,7 @@ msgstr "Fencing Step"
 
 #: data/cards_extra.json cards/neu_red_iron/name
 msgid "Hierro al Rojo"
-msgstr "Iron at Red Heat"
+msgstr "Glowing Iron"
 
 #: data/cards_extra.json cards/neu_slow_sap/name
 msgid "Savia Lenta"
@@ -6014,6 +6014,14 @@ msgstr "Stolen Jelly"
 #: scripts/engine/pacts.gd:26
 msgid "El jefe final empieza con {n} de Fuerza."
 msgstr "The final boss starts with {n} Strength."
+
+#: scripts/engine/challenges.gd:12
+msgid "La primera carta de cada turno se Agota y robas 1. No se Agota si en el combate tienes 5 cartas o menos, contándola a ella y sin contar estados ni maldiciones. Si la carta es un estado o una maldición, siempre se Agota."
+msgstr "The first card each turn is Exhausted and you draw 1. It is not Exhausted if you have 5 cards or fewer in the fight, counting it and not counting statuses or curses. If the card is a status or a curse, it is always Exhausted."
+
+#: scripts/engine/challenges.gd:14
+msgid "Mecenazgo"
+msgstr "Patronage"
 
 #~ msgid "Los enemigos infligen +3% de daño."
 #~ msgstr "Enemies deal +3% damage."

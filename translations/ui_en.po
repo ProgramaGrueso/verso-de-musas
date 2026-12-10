@@ -2001,6 +2001,10 @@ msgstr "none"
 msgid "Efectos acumulados"
 msgstr "Accumulated effects"
 
+#: scripts/ui/challenge_dlg.gd:100
+msgid "última: %s"
+msgstr "last: %s"
+
 #~ msgid "• Cuando un ataque atraviesa tu Bloqueo, [b]Osty[/b] recibe el golpe antes que tus PV.\n• Al final de tu turno, Osty ataca automáticamente al enemigo frontal con su [b]Poder[/b].\n• La [b]primera vez[/b] que Osty cae en cada combate vuelve solo con 1 PV al empezar tu siguiente turno. Si vuelve a caer, solo una carta de resurrección lo levanta (las curas normales no lo reviven)."
 #~ msgstr "• When an attack gets past your Block, [b]Osty[/b] takes the hit before your HP.\n• At the end of your turn, Osty automatically attacks the front enemy using its [b]Power[/b].\n• The [b]first time[/b] Osty falls each combat, it returns on its own with 1 HP at the start of your next turn. If it falls again, only a revive card can bring it back (normal heals do not revive it)."
 

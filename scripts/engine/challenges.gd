@@ -9,7 +9,7 @@ static var DEFS := {
 	"breve": {"n": "Verso Breve", "d": "Tu mazo no crece: cada carta que añades sustituye a la más antigua. Las maldiciones no cuentan."},   # loc-strings
 	"tres_voces": {"n": "Tres Voces", "d": "Solo puedes jugar 3 cartas por turno, pero tienes 1 de Energía más."},   # loc-strings
 	"lengua_comun": {"n": "Lengua Común", "d": "Los combates y la tienda solo ofrecen cartas neutrales. Empiezas con 3 cartas mejoradas."},   # loc-strings
-	"tinta_fugaz": {"n": "Tinta Fugaz", "d": "La primera carta de cada turno se Agota y robas 1. Si te quedan 5 o menos, sin contar estados ni maldiciones, no se Agota."},   # loc-strings
+	"tinta_fugaz": {"n": "Tinta Fugaz", "d": "La primera carta de cada turno se Agota y robas 1. No se Agota si en el combate tienes 5 cartas o menos, contándola a ella y sin contar estados ni maldiciones. Si la carta es un estado o una maldición, siempre se Agota."},   # loc-strings
 	"contrapunto": {"n": "Contrapunto", "d": "No puedes jugar seguidas dos cartas del mismo tipo en un turno. Robas 1 carta más por turno."},   # loc-strings
 	"bolsa_llena": {"n": "Mecenazgo", "d": "Los combates no ofrecen cartas, pero dan el doble de oro. Empiezas con 250 de oro."},   # loc-strings
 }
