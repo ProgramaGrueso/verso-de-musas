@@ -75,7 +75,9 @@ static func on_combat_start(C) -> void:
 	var big: bool = C.tier in ["elite", "boss"]
 	var final: bool = C.tier == "boss" and int(G.act) >= 3
 	for e in C.enemies:
-		if big and e.def.tier in ["elite", "boss"] and value(G, "faro"):
+		if e.def.tier != C.tier:   # los acompañantes no cuentan: los textos hablan del élite o del jefe
+			continue
+		if big and value(G, "faro"):
 			Eng.add_status(C, e, "strength", value(G, "faro"))
 		if final and value(G, "jalea"):
 			Eng.add_status(C, e, "strength", value(G, "jalea"))
@@ -130,7 +132,7 @@ static func on_reward(G, tier: String, rew: Dictionary) -> void:
 		if G.pacts.deuda <= 0:
 			clear(G, "deuda")
 			notes.append(DB.tl("Pagas {n} de oro y saldas la deuda.").format({"n": pay}))
-		else:
+		elif pay > 0:
 			notes.append(DB.tl("Pagas {n} de oro de tu deuda. Quedan {r}.").format({"n": pay, "r": G.pacts.deuda}))
 	if not notes.is_empty():
 		rew["notes"] = notes

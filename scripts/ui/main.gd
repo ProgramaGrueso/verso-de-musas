@@ -673,7 +673,7 @@ func update_top() -> void:
 	if not fv.is_empty():
 		act_txt += "  [%s]" % fv.name
 	if Challenges.active(G) != "":
-		act_txt += "\n" + ChallengeDlg.button_text(G.chal)
+		act_txt += "\n" + ChallengeDlg.status_text(G, screen.get("C") if current == "combat" and screen != null else null)
 	if _tb_act.text != act_txt:
 		_tb_act.text = act_txt
 	var deck_txt := str(G.deck.size())

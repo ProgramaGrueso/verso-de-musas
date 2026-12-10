@@ -9,13 +9,14 @@ static var DEFS := {
 	"breve": {"n": "Verso Breve", "d": "Tu mazo no crece: cada carta que añades sustituye a la más antigua. Las maldiciones no cuentan."},   # loc-strings
 	"tres_voces": {"n": "Tres Voces", "d": "Solo puedes jugar 3 cartas por turno, pero tienes 1 de Energía más."},   # loc-strings
 	"lengua_comun": {"n": "Lengua Común", "d": "Los combates y la tienda solo ofrecen cartas neutrales. Empiezas con 3 cartas mejoradas."},   # loc-strings
-	"tinta_fugaz": {"n": "Tinta Fugaz", "d": "La primera carta que juegas cada turno se Agota y robas 1 carta."},   # loc-strings
+	"tinta_fugaz": {"n": "Tinta Fugaz", "d": "La primera carta de cada turno se Agota y robas 1. Si te quedan 5 o menos, sin contar estados ni maldiciones, no se Agota."},   # loc-strings
 	"contrapunto": {"n": "Contrapunto", "d": "No puedes jugar seguidas dos cartas del mismo tipo en un turno. Robas 1 carta más por turno."},   # loc-strings
-	"bolsa_llena": {"n": "Bolsa Llena", "d": "Los combates no ofrecen cartas, pero dan el doble de oro. Empiezas con 250 de oro."},   # loc-strings
+	"bolsa_llena": {"n": "Mecenazgo", "d": "Los combates no ofrecen cartas, pero dan el doble de oro. Empiezas con 250 de oro."},   # loc-strings
 }
 
 const MAX_PLAYS := 3
 const START_GOLD := 250
+const INK_FLOOR := 5
 
 
 static func active(G) -> String:
@@ -78,9 +79,21 @@ static func blocks(C, d: Dictionary) -> String:
 	return ""
 
 
-## ¿Es la carta que Tinta Fugaz Agota? Se consulta con la carta ya contada en playedThisTurn.
+## ¿Es la carta a la que se aplica Tinta Fugaz? Se consulta con la carta ya contada en playedThisTurn.
 static func is_fleeting(C) -> bool:
 	return active(C.G) == "tinta_fugaz" and C.playedThisTurn == 1
+
+
+## ¿Agota Tinta Fugaz la carta que se está jugando? No, si con ella quedan INK_FLOOR o menos en el combate. Los estados y
+## maldiciones no cuentan: un mazo con solo Heridas tampoco tiene salida.
+static func ink_exhausts(C, inst: Dictionary) -> bool:
+	var useful := func(c): return not (DB.cards[c.id].type in ["curse", "status"])
+	if not useful.call(inst):
+		return true
+	var n := 1
+	for pile in [C.hand, C.draw, C.discard]:
+		n += pile.filter(useful).size()
+	return n > INK_FLOOR
 
 
 static func on_reward(G, rew: Dictionary) -> void:

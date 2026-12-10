@@ -64,6 +64,9 @@ func _ready() -> void:
 	for sc in [1.0, 1.3]:
 		UIK.text_scale = sc
 		await _pick(" @%d" % roundi(sc * 100))
+		await _hud(" @%d" % roundi(sc * 100))
+	UIK.text_scale = 1.0
+	await _zero_gold()
 	print("\nRESULTADO challenge_ui_test (%s): %d comprobaciones, %d fallan" % [Loc.lang(), checks, fails])
 	get_tree().quit(1 if fails else 0)
 
@@ -91,6 +94,9 @@ func _pick(tag: String) -> void:
 	var seen := [focus().name]
 	var sc: ScrollContainer = ov.find_children("*", "ScrollContainer", true, false)[0]
 	inside(sc, "lista" + tag)
+	if UIK.text_scale <= 1.0:
+		for b in sc.find_children("Chal_*", "Button", true, false):
+			ok(sc.get_global_rect().grow(1).encloses(b.get_global_rect()), "%s visible sin desplazar%s" % [b.name, tag])
 	for _i in 7:
 		await pad(JOY_BUTTON_DPAD_DOWN)
 		seen.append(focus().name)
@@ -105,6 +111,18 @@ func _pick(tag: String) -> void:
 	await pad(JOY_BUTTON_B)
 	await wait(10)
 	ok(dialogs() == 0 and ss.chal == "" and Main.I.current == "select" and focus() == ss._ch, "B cancela y devuelve el foco" + tag)
+	# mando: elegir con A
+	await pad(JOY_BUTTON_A)
+	await wait(10)
+	await pad(JOY_BUTTON_DPAD_DOWN)
+	await pad(JOY_BUTTON_DPAD_DOWN)
+	await pad(JOY_BUTTON_A)
+	await wait(10)
+	ok(dialogs() == 0 and ss.chal == "tres_voces" and focus() == ss._ch, "el mando elige Tres Voces%s (%s)" % [tag, ss.chal])
+	ss.chal = ""
+	ss._render_toggle()
+	ss._ch.grab_focus()
+	await wait()
 	# teclado: Intro abre, ↓ y Intro eligen; Esc cancela
 	await key(KEY_ENTER)
 	await wait(10)
@@ -169,3 +187,53 @@ func _start(id: String, tag: String) -> void:
 	await wait(10)
 	ok(Challenges.active(Meta.run) == id, "la revancha conserva el reto" + tag)
 	Meta.run = null
+
+
+## Estado del reto en la cabecera del combate, jugando con la pantalla real.
+func _hud(tag: String) -> void:
+	CombatScreen.test_mode = true
+	for id in ["tres_voces", "contrapunto"]:
+		var G := Eng.new_run("zafiro", {"seed": 7, "chal": id})
+		G.map = RunGen.gen_map_game(G)
+		G.maxHp = 9999
+		G.hp = 9999
+		Meta.run = G
+		Nav.combat(["crab"], "normal")
+		await wait(30)
+		var cs: CombatScreen = Main.I.screen
+		cs.C.enemies[0].hp = 9999
+		var l: Label = Main.I._tb_act
+		var start := l.text
+		ok(start.ends_with("· 0/3") if id == "tres_voces" else start.ends_with(": —"), "%s al empezar%s: %s" % [id, tag, start])
+		for type in ["attack", "skill"]:
+			while cs.busy:
+				await wait(2)
+			var c := Eng.make_card(G, DB.starters.zafiro.filter(func(x): return DB.cards[x].type == type)[0])
+			cs.C.hand = [c]
+			cs._render_all()
+			cs._play_now(c, cs.C.enemies[0])
+			for _i in 600:
+				await wait(1)
+				if cs.C.playedThisTurn > 0 and not cs.busy:
+					break
+			var want: String = "· %d/3" % (1 if type == "attack" else 2) if id == "tres_voces" else ": " + CardText.TYPE_ES[type]
+			ok(l.text.ends_with(want), "%s tras %s%s: %s" % [id, type, tag, l.text])
+			ok(l.get_minimum_size().x <= 402, "cabecera de combate cabe%s (%s)" % [tag, l.get_minimum_size()])
+		cs._end_turn()
+		for _i in 1500:
+			await wait(1)
+			if cs.C.turn == 2 and not cs.busy:
+				break
+		ok(cs.C.turn == 2 and l.text == start, "%s: el turno nuevo lo reinicia%s: %s" % [id, tag, l.text])
+
+
+## Con la recompensa en 0 de oro no hay fila de oro.
+func _zero_gold() -> void:
+	for g in [0, 10]:
+		Meta.run = Eng.new_run("lia", {"seed": 7})
+		Meta.run.map = RunGen.gen_map_game(Meta.run)
+		Nav.reward({"gold": g, "cards": [], "relic": null, "potion": null, "bossRelics": null}, "normal")
+		await wait(15)
+		var rs: RewardScreen = Main.I.screen
+		ok(rs._list.get_child_count() == (1 if g else 0), "recompensa de %d de oro: %d filas" % [g, rs._list.get_child_count()])
+		ok(focus() != null and rs.is_ancestor_of(focus()), "recompensa de %d de oro: hay foco" % g)
