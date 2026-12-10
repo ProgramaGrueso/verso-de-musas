@@ -149,12 +149,12 @@ FASE4 = {}
 W4 = {
  "zafiro": [
   ("hungry_blade", "Hoja Sedienta", A, 1, "common", {"dmg": 7, "lifesteal": True}, {"fx": {"dmg": 10}}, {}, "a greatsword biting deep into a monster while a thread of crimson light flows from the wound back into her armored chest, red cape snapping, torn battlefield at dusk"),
-  ("wall_breaker", "Derribo de Muralla", A, 2, "uncommon", {"block": 6, "dmgBlock": True, "all": True, "loseBlock": True}, {"fx": {"block": 9}}, {}, "bracing behind a huge tower shield and then hurling its whole weight forward in a shockwave that topples a line of soldiers, dust and flying splinters"),
+  ("wall_breaker", "Derribo de Muralla", A, 2, "uncommon", {"block": 9, "dmgBlock": True, "all": True, "loseBlock": True}, {"fx": {"block": 12}}, {}, "bracing behind a huge tower shield and then hurling its whole weight forward in a shockwave that topples a line of soldiers, dust and flying splinters"),
   ("crimson_roar", "Rugido Escarlata", S, 1, "uncommon", {"selfdmg": 3, "str": 1, "weak": 1, "all": True}, {"fx": {"str": 2}}, {}, "roaring with a bleeding gash on her forearm while a crimson shockwave makes a crowd of enemies shrink back, eyes blazing, ash falling"),
   ("colossus_wrath", "Ira del Coloso", A, 3, "rare", {"dmg": 8, "hits": 3, "strMul": 2, "all": True}, {"fx": {"dmg": 10}}, {"exhaust": True}, "three huge sweeping slashes of her greatsword leaving triple red arcs that cut through an entire army, ground splitting, a giant's shadow looming behind her"),
  ],
  "lia": [
-  ("sow_blades", "Siembra de Cuchillas", A, 1, "common", {"dmg": 8, "add": {"id": "lia_shiv", "n": 2, "to": "draw"}}, {"fx": {"dmg": 10, "add": {"id": "lia_shiv", "n": 3, "to": "draw"}}}, {}, "stabbing a dagger into a guard while her other hand scatters small silver knives that sink into the dark earth like seeds, moonlit garden wall"),
+  ("sow_blades", "Siembra de Cuchillas", A, 1, "common", {"dmg": 9, "add": {"id": "lia_shiv", "n": 2, "to": "draw"}}, {"fx": {"dmg": 10, "add": {"id": "lia_shiv", "n": 3, "to": "draw"}}}, {}, "stabbing a dagger into a guard while her other hand scatters small silver knives that sink into the dark earth like seeds, moonlit garden wall"),
   ("melt_arms", "Fundir Armas", S, 1, "uncommon", {"discard": 1, "draw": 2, "add": {"id": "lia_shiv", "n": 3, "to": "draw"}}, {"fx": {"add": {"id": "lia_shiv", "n": 4, "to": "draw"}}}, {}, "at a glowing forge she melts down a broken sword and a rusty axe and hammers them into a fan of fresh thin daggers, orange sparks, dark smithy"),
   ("chain_edges", "Encadenar Filos", S, 0, "uncommon", {"energyIfAttack": 1, "add": {"id": "lia_shiv", "n": 1, "to": "hand"}}, {"fx": {"add": {"id": "lia_shiv", "n": 2, "to": "hand"}}}, {}, "catching a thrown dagger mid-air and flicking it onward in one fluid motion, a chain of silver blades linked by streaks of motion, rooftop at night"),
   ("armory", "Sala de Armas", P, 2, "rare", {"add": {"id": "lia_shiv", "n": 4, "to": "hand"}, "pw": {"accuracy": 3}}, {"fx": {"add": {"id": "lia_shiv", "n": 5, "to": "hand"}, "pw": {"accuracy": 4}}}, {}, "standing in a secret armory walled with hundreds of gleaming daggers on racks, whetting one blade with a smile, lantern light on steel"),
@@ -162,11 +162,11 @@ W4 = {
  "claudia": [
   ("last_breath", "Último Suspiro", A, 0, "common", {"dmg": 5, "draw": 1}, {"fx": {"dmg": 8}}, {"exhaust": True}, "a pale ghostly exhalation streaming from her lips and striking a monster as a violet wisp, a candle going out beside her, crypt"),
   ("paper_offering", "Ofrenda de Papel", S, 0, "uncommon", {"energy": 1, "exhaustPick": 1}, {"fx": {"draw": 1}}, {"exhaust": True}, "feeding old spell pages into a black brazier where they burn with violet fire, the ghostly skeletal hand gathering the ashes, dim archive"),
-  ("somber_feast", "Banquete Sombrío", S, 1, "uncommon", {"block": 6, "heal": 4, "exhaustPick": 1}, {"fx": {"block": 9, "heal": 6}}, {}, "seated at a long candlelit table laid with bones and black wine while pale wisps drift into her chalice, the skeletal hand lifting a plate, gothic hall"),
+  ("somber_feast", "Banquete Sombrío", S, 1, "uncommon", {"block": 5, "heal": 3, "exhaustPick": 1}, {"fx": {"block": 8, "heal": 5}}, {}, "seated at a long candlelit table laid with bones and black wine while pale wisps drift into her chalice, the skeletal hand lifting a plate, gothic hall"),
   ("living_crypt", "Cripta Viviente", P, 1, "rare", {"pw": {"darkEmbrace": 1, "boneDance": 3}}, {"fx": {"pw": {"darkEmbrace": 1, "boneDance": 5}}}, {}, "a vast crypt opening around her as stone coffins swing wide and spirits stream out to circle her in violet light, the ghostly hand cupped beneath them"),
  ],
  "aurora": [
-  ("fleeting_glint", "Reflejo Fugaz", S, 0, "common", {"block": 2, "glow": 1, "draw": 1}, {"fx": {"block": 4, "glow": 2}}, {}, "snapping a mirror fan shut with a flash of reflected sunlight that stings an enemy's eyes, golden sparks, sunlit courtyard"),
+  ("fleeting_glint", "Reflejo Fugaz", S, 0, "common", {"block": 1, "glow": 1, "draw": 1}, {"fx": {"block": 3, "glow": 2}}, {}, "snapping a mirror fan shut with a flash of reflected sunlight that stings an enemy's eyes, golden sparks, sunlit courtyard"),
   ("solar_dome", "Cúpula Solar", S, 2, "uncommon", {"block": 9, "glow": 2, "all": True, "mirage": 4}, {"fx": {"block": 12, "mirage": 6}}, {}, "a translucent dome of golden light blooming around her as she spins with fans spread, enemies outside recoiling from the glare, marble plaza at noon"),
   ("broken_prism", "Prisma Quebrado", A, 2, "uncommon", {"dmg": 5, "hits": 2, "all": True, "glow": 1}, {"fx": {"dmg": 7}}, {}, "shattering a great crystal prism with a fan strike so shards scatter rainbow beams of light that slash across a crowd of enemies, temple hall"),
   ("sun_verdict", "Veredicto del Sol", A, 3, "rare", {"dmg": 11, "all": True, "glow": 3, "vuln": 1}, {"fx": {"dmg": 15, "glow": 4}}, {"exhaust": True}, "arms raised as a column of white-gold sunlight pours from a broken dome onto the enemy host, fans open like a halo, blinding radiance, dust of gold"),
@@ -174,7 +174,7 @@ W4 = {
  "irene": [
   ("brass_gag", "Mordaza de Latón", S, 1, "common", {"block": 5, "weak": 1}, {"fx": {"block": 7, "weak": 2}}, {"gear": True}, "snapping a brass clamp and spring-loaded plate over a snarling creature's jaws with a clack, steam venting, clockwork workshop"),
   ("bench_tuning", "Ajuste de Banco", P, 1, "uncommon", {"wind": 4, "pw": {"precision": 1}}, {"fx": {"wind": 5, "pw": {"precision": 2}}}, {}, "at a lamplit workbench winding her own brass key with one hand while the other tightens a tiny screw in her wrist, springs and cogs laid out in rows"),
-  ("mechanical_det", "Detonación Mecánica", A, 2, "uncommon", {"dmg": 4, "windSpend": 4, "all": True, "selfdmg": 2}, {"fx": {"windSpend": 5}}, {}, "her overwound spring snapping with a burst of loose cogs and steam that tears through a crowd of enemies, a hairline crack across her porcelain cheek, brass cathedral"),
+  ("mechanical_det", "Detonación Mecánica", A, 2, "uncommon", {"dmg": 6, "windSpend": 4, "all": True, "selfdmg": 1}, {"fx": {"windSpend": 5}}, {}, "her overwound spring snapping with a burst of loose cogs and steam that tears through a crowd of enemies, a hairline crack across her porcelain cheek, brass cathedral"),
   ("chain_mechanism", "Mecanismo de Cadena", P, 2, "rare", {"pw": {"tictac": 3, "resorte": 1}}, {"fx": {"pw": {"tictac": 4, "resorte": 2}}}, {}, "behind her a vast machine of interlocking gears and hanging chains ticking in rhythm while she rests one hand on a great lever, golden light between the teeth of the cogs"),
  ],
  "selene": [
@@ -187,9 +187,9 @@ W4 = {
 W4_NEUTRAL = [
  ("chained_strike", "Golpe Encadenado", A, 1, "common", {"dmg": 6, "energyIfAttack": 1}, {"fx": {"dmg": 9}}, {}, "a second sword stroke landing right behind the first, two sparks linked by a streak of light on an iron shield, forge floor"),
  ("bramble", "Zarzal", S, 1, "common", {"block": 6, "pw": {"tthorns": 4}}, {"fx": {"block": 9, "pw": {"tthorns": 6}}}, {}, "a wall of thick thorned brambles erupting from a muddy road, red thorns glistening, torn banners in the thicket"),
- ("fencing_step", "Paso de Esgrima", S, 0, "uncommon", {"block": 4, "draw": 1, "energyIfAttack": 1}, {"fx": {"block": 7}}, {}, "a gloved hand thrusting a thin rapier forward in a quick lunge, the blade tip leaving a bright trail of light, cobbled courtyard at dawn, no face visible"),
- ("red_iron", "Hierro al Rojo", A, 1, "uncommon", {"dmg": 13, "add": {"id": "burn", "n": 1, "to": "discard"}}, {"fx": {"dmg": 17}}, {}, "a glowing red-hot sword blade lifted from a forge coals, drops of molten metal and a scorched glove, smoke curling"),
- ("slow_sap", "Savia Lenta", P, 1, "uncommon", {"pw": {"regen": 4}}, {"fx": {"pw": {"regen": 6}}}, {}, "golden sap slowly beading from a cracked ancient tree trunk and dripping into a mossy hollow, tiny green shoots growing, soft forest light"),
+ ("fencing_step", "Paso de Esgrima", S, 0, "uncommon", {"block": 3, "draw": 1, "energyIfAttack": 1}, {"fx": {"block": 6}}, {}, "a gloved hand thrusting a thin rapier forward in a quick lunge, the blade tip leaving a bright trail of light, cobbled courtyard at dawn, no face visible"),
+ ("red_iron", "Hierro al Rojo", A, 1, "uncommon", {"dmg": 15, "add": {"id": "burn", "n": 1, "to": "discard"}}, {"fx": {"dmg": 17}}, {}, "a glowing red-hot sword blade lifted from a forge coals, drops of molten metal and a scorched glove, smoke curling"),
+ ("slow_sap", "Savia Lenta", P, 1, "uncommon", {"pw": {"regen": 3}}, {"fx": {"pw": {"regen": 5}}}, {}, "golden sap slowly beading from a cracked ancient tree trunk and dripping into a mossy hollow, tiny green shoots growing, soft forest light"),
  ("war_harvest", "Cosecha de Guerra", A, 2, "rare", {"dmg": 9, "all": True, "vuln": 1, "block": 6}, {"fx": {"dmg": 13, "block": 9}}, {"exhaust": True}, "a great curved war scythe resting in a field of broken spears and banners at sunset, one golden sprout growing through the blade"),
 ]
 
