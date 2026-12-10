@@ -330,8 +330,11 @@ CARD_TUNING = {
     "claudia_moon": {"fx": {"ostyPow": 3}, "up": {"fx": {"ostyPow": 5}}},
     "zafiro_shoulder": {"fx": {"dmg": 7, "block": 7}, "up": {"fx": {"dmg": 9, "block": 9}}},
     "zafiro_metal": {"fx": {"pw": {"metallicize": 4}}, "up": {"fx": {"pw": {"metallicize": 5}}}},
-    "lia_shiv": {"fx": {"dmg": 5}, "up": {"fx": {"dmg": 7}}},
     "lia_blade_dance": {"fx": {"dmg": 4}, "up": {"fx": {"dmg": 5}}},
+    # Ronda 6 (Cuchilla base se queda en 4: cards_w4_test lo exige): más Cuchillas y más Precisión.
+    "lia_blade": {"fx": {"add": {"id": "lia_shiv", "n": 4, "to": "hand"}}, "up": {"fx": {"add": {"id": "lia_shiv", "n": 5, "to": "hand"}}}},
+    "lia_accuracy": {"fx": {"pw": {"accuracy": 5}}, "up": {"fx": {"pw": {"accuracy": 7}}}},
+    "lia_steel_burst": {"fx": {"add": {"id": "lia_shiv", "n": 3, "to": "hand"}}, "up": {"fx": {"add": {"id": "lia_shiv", "n": 4, "to": "hand"}, "block": 8}}},
     # Ronda 2: Osty escala con el poder (cada golpe suma ostyPow): bajan los golpes grandes; Selene evocar sube.
     "claudia_charge": {"fx": {"ostyHit": 4}, "up": {"fx": {"ostyHit": 6}}},
     "claudia_osty_claw": {"fx": {"ostyHit": 5}, "up": {"fx": {"ostyHit": 8}}},

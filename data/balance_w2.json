@@ -680,16 +680,6 @@
     }
    }
   },
-  "lia_shiv": {
-   "fx": {
-    "dmg": 5
-   },
-   "up": {
-    "fx": {
-     "dmg": 7
-    }
-   }
-  },
   "lia_blade_dance": {
    "fx": {
     "dmg": 4
@@ -697,6 +687,57 @@
    "up": {
     "fx": {
      "dmg": 5
+    }
+   }
+  },
+  "lia_blade": {
+   "fx": {
+    "add": {
+     "id": "lia_shiv",
+     "n": 4,
+     "to": "hand"
+    }
+   },
+   "up": {
+    "fx": {
+     "add": {
+      "id": "lia_shiv",
+      "n": 5,
+      "to": "hand"
+     }
+    }
+   }
+  },
+  "lia_accuracy": {
+   "fx": {
+    "pw": {
+     "accuracy": 5
+    }
+   },
+   "up": {
+    "fx": {
+     "pw": {
+      "accuracy": 7
+     }
+    }
+   }
+  },
+  "lia_steel_burst": {
+   "fx": {
+    "add": {
+     "id": "lia_shiv",
+     "n": 3,
+     "to": "hand"
+    }
+   },
+   "up": {
+    "fx": {
+     "add": {
+      "id": "lia_shiv",
+      "n": 4,
+      "to": "hand"
+     },
+     "block": 8
     }
    }
   },
