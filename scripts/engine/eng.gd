@@ -315,6 +315,7 @@ static func start_combat(G, ids: Array, opts: Dictionary = {}) -> Dictionary:
 	}
 	for id in ids:
 		C.enemies.append(spawn_enemy(C, id))
+	_apply_elite_trait(C, ids)
 	_sync_root_shields(C)
 	if G.nm or DB.extra:
 		var m := nmods(G)
@@ -348,6 +349,43 @@ static func start_combat(G, ids: Array, opts: Dictionary = {}) -> Dictionary:
 	start_turn(C)
 	Favors.on_first_turn(C)
 	return C
+
+## Rejuego · variante del élite sorteada por RunGen.encounter_game (estados iniciales, PV y acompañantes).
+static func _apply_elite_trait(C, ids: Array) -> void:
+	var tr_ = C.G.get("eliteTrait")
+	if not DB.extra or C.tier != "elite" or not (tr_ is Dictionary) or tr_.get("enc", "") != "+".join(ids):
+		return
+	var T: Dictionary = DB.bal.get("elite_traits", {}).get(tr_.get("id", ""), {})
+	if T.is_empty():
+		return
+	C["eliteTrait"] = tr_.id
+	for e in C.enemies:
+		if e.def.tier != "elite":
+			continue
+		e.maxHp = maxi(1, floori(e.maxHp * float(T.get("hp", 1.0)) + 0.5))
+		e.hp = e.maxHp
+		for k in T.get("status", {}).keys():
+			e.status[k] = int(T.status[k])
+	for id in T.get("with", []):
+		C.enemies.append(spawn_enemy(C, id))
+
+## Estados de las variantes que actúan al final del turno del élite.
+static func _elite_trait_turn(C, e) -> void:
+	if e.hp <= 0 or C.over != "":
+		return
+	if get_s(e, "rebrote") and e.hp < e.maxHp:
+		var h := mini(get_s(e, "rebrote"), e.maxHp - e.hp)
+		e.hp += h
+		_fx(C, "enemyHeal", {"e": e, "n": h})
+	if get_s(e, "encerado"):
+		e.block += get_s(e, "encerado")
+		_fx(C, "enemyBlock", {"e": e, "n": get_s(e, "encerado")})
+	if get_s(e, "impaciencia"):
+		if get_s(e, "impaciencia") <= 1:
+			e.status["impaciencia"] = 3
+			add_status(C, e, "strength", 3)
+		else:
+			e.status["impaciencia"] -= 1
 
 ## Bendiciones permanentes de la partida (eventos exclusivos de cada musa): G.perm = {estado: n, ostyMax, ostyPow}.
 static func apply_perm(C) -> void:
@@ -837,6 +875,8 @@ static func run_enemy_turn(C, e) -> void:
 			add_status(C, C.pl, k, it.apply[k])
 	if it.has("add") and C.over == "":
 		add_cards(C, it.add.id, it.add.n, it.add.to)
+	if DB.extra and C.has("eliteTrait"):
+		_elite_trait_turn(C, e)
 	e.turn += 1
 
 # tras actuar todos los enemigos

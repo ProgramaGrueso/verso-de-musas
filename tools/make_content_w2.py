@@ -221,6 +221,18 @@ BALANCE = {
     "nm_texts": NM_TEXTS,
 }
 
+# Rejuego · variantes de élite (solo DB.extra). RunGen sortea entre «sin variante» y las de su acto; Eng las aplica al
+# empezar el combate. Se ven en el primer turno: estados en la ficha del élite o un acompañante con su intención.
+# hp: multiplicador de PV del élite (compensa el rasgo) · status: estados iniciales · with: acompañantes · not: élites que no la usan.
+BALANCE["elite_traits"] = {
+    "escolta": {"act": 1, "hp": 0.86, "with": ["dockrat"]},
+    "erizado": {"act": 1, "hp": 0.88, "status": {"thorns": 1}},
+    "rebrote": {"act": 2, "hp": 0.84, "status": {"rebrote": 4}},
+    "vivero": {"act": 2, "hp": 0.86, "with": ["sprout"], "not": ["rootwarden"]},
+    "encerado": {"act": 3, "hp": 0.86, "status": {"encerado": 7}},
+    "impaciente": {"act": 3, "hp": 0.92, "status": {"impaciencia": 3}},
+}
+
 # Fase 4 · Jefes con fases (solo DB.extra): al bajar de «at»% de PV el jefe entra en fase 2 una sola vez,
 # gana «str» Fuerza / «block» Bloqueo, avisa con «msg» (fx "bossPhase") y cambia a la secuencia «seq»
 # (empieza por el golpe nuevo, ya telegrafiado). Un movimiento con «summon» se salta si ya hay 3 vivos.
@@ -377,6 +389,9 @@ STATES = {
     "regen": {"n": "Regeneración", "i": "🌿", "d": "Al inicio de tu turno recuperas {n} PV y la Regeneración baja 1.", "negp": False, "negn": False},
     "rootShield": {"n": "Escudo de Raíces", "i": "🌳", "d": "Recibe la mitad de daño por golpe mientras viva al menos un Brote. Cantidad de Brotes protectores: {n}.", "negp": False, "negn": False},
     "carapace": {"n": "Coraza", "i": "🪲", "d": "Ningún golpe le quita más de {n} PV. Los ataques de varios golpes atraviesan mejor su defensa.", "negp": False, "negn": False},
+    "rebrote": {"n": "Rebrote", "i": "🌱", "d": "Al final de su turno recupera {n} PV. Los combates largos le favorecen.", "negp": False, "negn": False},
+    "encerado": {"n": "Encerado", "i": "🕯️", "d": "Al final de su turno gana {n} de Bloqueo, que conserva durante el tuyo.", "negp": False, "negn": False},
+    "impaciencia": {"n": "Impaciencia", "i": "⏳", "d": "Cuando llegue a 0 ganará 3 de Fuerza y volverá a empezar. Turnos que faltan: {n}.", "negp": False, "negn": False},
 }
 
 # ------------------------------------------------------------------ eventos

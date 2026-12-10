@@ -542,6 +542,8 @@ func _build_run(G):
 	if perm != null and not (perm is Dictionary):
 		G.erase("perm")
 	Pacts.sanitize(G)
+	if G.has("eliteTrait") and not (G.eliteTrait is Dictionary and G.eliteTrait.get("enc") is String and G.eliteTrait.get("id") is String):
+		G.erase("eliteTrait")
 	return G
 
 

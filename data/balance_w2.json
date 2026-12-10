@@ -915,5 +915,52 @@
   "Los enemigos tienen un 1% más de PV y empiezas cada partida con la maldición Duda.",
   "Los jefes empiezan con 1 de Fuerza y 4 de Bloqueo.",
   "Tus PV máx. bajan un 2%, solo tienes 1 ranura de poción y los élites empiezan con 2 de Fuerza."
- ]
+ ],
+ "elite_traits": {
+  "escolta": {
+   "act": 1,
+   "hp": 0.86,
+   "with": [
+    "dockrat"
+   ]
+  },
+  "erizado": {
+   "act": 1,
+   "hp": 0.88,
+   "status": {
+    "thorns": 1
+   }
+  },
+  "rebrote": {
+   "act": 2,
+   "hp": 0.84,
+   "status": {
+    "rebrote": 4
+   }
+  },
+  "vivero": {
+   "act": 2,
+   "hp": 0.86,
+   "with": [
+    "sprout"
+   ],
+   "not": [
+    "rootwarden"
+   ]
+  },
+  "encerado": {
+   "act": 3,
+   "hp": 0.86,
+   "status": {
+    "encerado": 7
+   }
+  },
+  "impaciente": {
+   "act": 3,
+   "hp": 0.92,
+   "status": {
+    "impaciencia": 3
+   }
+  }
+ }
 }
