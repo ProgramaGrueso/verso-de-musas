@@ -94,9 +94,12 @@ static var _gc_on := false
 
 static func _request(path: String) -> bool:
 	if not _owners.has(path):
-		if ResourceLoader.load_threaded_request(path) != OK:
+		# revancha inmediata: si la ruta sigue huérfana (petición viva sin recoger) se REUTILIZA esa petición; pedir
+		# otra vez suma una referencia en el cargador y el único `load_threaded_get` posterior no la suelta
+		if _orphans.has(path):
+			_orphans.erase(path)
+		elif ResourceLoader.load_threaded_request(path) != OK:
 			return false
-		_orphans.erase(path)   # revancha inmediata: la carga en curso vuelve a tener dueño
 		_owners[path] = 0
 	_owners[path] += 1
 	return true

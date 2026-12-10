@@ -111,6 +111,39 @@ func _ready() -> void:
 	check(d._tex_rect.texture != null and d._tex_rect.texture.atlas != null, "revancha inmediata dibuja")
 	d.free()
 	await frames(120)
+	# estado del cargador: tras liberar todo, ninguna hoja puede quedar pedida y sin recoger (3 = LOADED retenida)
+	var cases := [["revancha x2", "lia", 2, 0], ["revancha x4", "aurora", 4, 0], ["revancha x3 con 3 fotogramas", "irene", 3, 3]]
+	for cs in cases:
+		for _i in int(cs[2]):
+			var r := MuseSprite.new(cs[1], 273.0)
+			add_child(r)
+			r.preload_all()
+			r.free()
+			await frames(int(cs[3]))
+	for order in [0, 1]:   # dos vivos a la vez, liberados en distinto orden; el primero usa una hoja
+		var p1 := MuseSprite.new("selene", 273.0)
+		var p2 := MuseSprite.new("selene", 273.0)
+		add_child(p1)
+		add_child(p2)
+		p1.preload_all()
+		p2.preload_all()
+		p1.play("hurt")
+		if order == 0:
+			p1.free()
+			p2.free()
+		else:
+			p2.free()
+			p1.free()
+	await get_tree().create_timer(3.0).timeout
+	for mu in ["lia", "aurora", "irene", "selene"]:
+		var bad := []
+		for an in DB.sprites[mu].anims.keys():
+			if an == "idle":
+				continue
+			var stt := ResourceLoader.load_threaded_get_status("res://assets/sprites/%s_%s.webp" % [mu, an])
+			if stt != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+				bad.append("%s=%d" % [an, stt])
+		check(bad.is_empty(), "%s: ninguna hoja queda retenida en el cargador %s" % [mu, str(bad)])
 	var owners = (load("res://scripts/ui/muse_sprite.gd") as GDScript).get("_owners")   # tolerante: las versiones antiguas no lo tienen
 	var orphans = (load("res://scripts/ui/muse_sprite.gd") as GDScript).get("_orphans")
 	check(owners == null or owners.is_empty(), "sin dueños de carga tras liberar todo")
