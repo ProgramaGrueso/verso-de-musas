@@ -1,20 +1,23 @@
-# ESTADO DE LA OLEADA 4 (2026-12-09, parada por límite de uso)
+# ESTADO DE LA OLEADA 4 (2026-12-10, terminada)
 
-Petición de Juan: «sigue hasta terminar y avísame cuando esté listo». Solo commits locales, sin push.
+Todo integrado en `mejoras-w4` (local, **sin push**: Juan no lo ha autorizado). Resultado, medidas, dudas y decisiones
+pendientes: `ENTREGA.md`. Medidas de partida: `LINEA_BASE.md`.
 
-**Integrado en `mejoras-w4`:** arte, peso, 30 cartas, sus nombres en inglés y arreglos del motor.
+**Pendiente:** que Juan juegue y evalúe; sus decisiones (lista en `ENTREGA.md`); con su permiso, push y limpieza de los
+worktrees de `.worktrees/` y las ramas `w4-*`. `w4-peso` está descartada: no integrar.
 
-**Sin integrar:**
-- `w4-combate` (4cdd526): tercera revisión sin terminar. Aclarar por qué `ui_layout_test -- only combat` bajó de 892 a 438 comprobaciones.
-- `w4-pantallas` (341a97b): revisión sin terminar. Nombres de carta recortados en el compendio, sin confirmar.
-- `w4-rejuego` (9493b43): revisión sin terminar; nadie ha visto los retos en pantalla. El reto «Bolsa Llena» se llama igual que un modificador de `daily.gd:9`: cambiarlo.
-- `w4-balance` (3847d60 o posterior): fase 2 a medias, mirar `git status` en su worktree. En la fase 1: Claudia 45,9 %, Zafiro 16,9 %; meta, 15 puntos o menos.
-- `w4-union` (worktree `textos`): une todo lo anterior salvo balance, con las traducciones (revisadas). Falta cambiar «Iron at Red Heat» por «Glowing Iron».
-- `w4-peso`: descartada, no integrar.
+**Comandos:**
+- Jugar: `./jugar.sh`. Construir: `tools/build_linux.sh` (sale en `export/linux/`, que no está en git).
+- Prueba: `XDG_DATA_HOME=$(mktemp -d) timeout 400 godot --headless --path . --script tests/run_traces.gd`, o la escena
+  `res://tests/<prueba>.tscn`. En una copia nueva, `godot --headless --path . --import` dos veces antes.
+- Balance: `--script tests/balance.gd -- 400 0 all <semilla>`.
 
-**Después:** integrar lo aprobado, balance y su revisión, revisión final (suite completa, soak, tamaño del .pck, capturas en inglés) y `ENTREGA.md`.
-
-**Tests:** `XDG_DATA_HOME=$(mktemp -d) timeout 400 godot --headless --path <worktree> --script tests/run_traces.gd`; `soak_test` solo como escena. Worktree nuevo: antes `--import`.
+**Cuidado con:**
+- Contenido y balance se cambian en `tools/make_cards_w1.py` y `tools/make_content_w2.py`, nunca en el JSON.
+- Los `.import` no están en git. Una copia antigua conserva la calidad 0,9 y el `.pck` sale de 111 MB;
+  `build_linux.sh` ya los iguala a `project.godot`.
+- `load_threaded_request` suma una referencia por llamada: cada una necesita su `load_threaded_get`
+  (`scripts/ui/muse_sprite.gd`, `tests/muse_mem_test`).
 
 ---
 

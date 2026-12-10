@@ -9,6 +9,13 @@ MODE="${1:-release}"
 OUT=export/linux
 TPL="$HOME/.local/share/godot/export_templates/4.7.2.stable/linux_${MODE}.x86_64"
 mkdir -p "$OUT"
+# Los .import no están en git: una copia antigua conserva la calidad con la que se importó (0,9) y el .pck sale
+# 15 MB mayor. Se igualan a importer_defaults de project.godot y Godot reimporta solo lo que cambia.
+Q=$(sed -n 's|^"compress/lossy_quality": *\([0-9.]*\).*|\1|p' project.godot)
+test -n "$Q"
+for f in $(grep -rl --include='*.import' '^compress/lossy_quality=' assets); do
+	grep -qx "compress/lossy_quality=$Q" "$f" || sed -i "s|^compress/lossy_quality=.*|compress/lossy_quality=$Q|" "$f"
+done
 godot --headless --path . --import >/dev/null 2>&1 || true
 if [ -f "$TPL" ]; then
 	godot --headless --path . "--export-$MODE" "Linux" "$OUT/VersoDeMusas.x86_64"
