@@ -43,9 +43,11 @@ func _set_scale(s: float, w: Vector2i) -> void:
 	await wait(0.4)
 
 
-func _start(ch: String, nm: int, ids: Array, potions: int) -> CombatScreen:
+func _start(ch: String, nm: int, ids: Array, potions: int, relics: int = 0) -> CombatScreen:
 	var G := Eng.new_run(ch, {"seed": 11, "nm": nm})
 	Meta.run = G
+	if relics > 0:
+		G.relics = DB.relics.keys().slice(0, relics)
 	G.map = RunGen.gen_map_game(G)
 	while G.potions.size() > potions:
 		G.potions.pop_back()
@@ -56,8 +58,8 @@ func _start(ch: String, nm: int, ids: Array, potions: int) -> CombatScreen:
 	return Main.I.screen
 
 
-func _scenario(tag: String, nm: int, ids: Array, hand_n: int, ch: String, potions: int, pl_states: int, en_states: int) -> void:
-	var cs: CombatScreen = await _start(ch, nm, ids, potions)
+func _scenario(tag: String, nm: int, ids: Array, hand_n: int, ch: String, potions: int, pl_states: int, en_states: int, relics: int = 0) -> void:
+	var cs: CombatScreen = await _start(ch, nm, ids, potions, relics)
 	var G = Meta.run
 	var C: Dictionary = cs.C
 	var pks := ["strength", "dexterity", "weak", "vulnerable", "frail", "poison", "thorns", "metallicize", "barricade", "demon", "combust", "noxious", "accuracy", "cuts", "glow", "heat", "mirage", "cuerda", "resorte", "tictac", "precision", "maestro", "resonancia", "marea_alta"]
@@ -91,20 +93,149 @@ func _scenario(tag: String, nm: int, ids: Array, hand_n: int, ch: String, potion
 		if is_instance_valid(cv):
 			var r0: Rect2 = cv.get_global_rect()
 			blockers.append(["carta", Rect2(r0.position + Vector2(16, 16), r0.size - Vector2(32, 32))])
+	var card_polys := []
+	for uid in cs.card_views.keys():
+		var cv2: CardView = cs.card_views[uid]
+		if is_instance_valid(cv2):
+			card_polys.append(_poly(cv2))
 	var n_chips := 0
+	var rects_by_box := []
 	for bx in boxes:
+		var rs := []
 		for c in bx[1].get_children():
 			if c.is_queued_for_deletion() or not (c as Control).visible:
 				continue
 			n_chips += 1
 			var r: Rect2 = (c as Control).get_global_rect()
+			rs.append(r)
+			# contra las cartas giradas (polígonos reales, no su caja): las 4 esquinas y el centro de la ficha
+			for pt in [r.position + Vector2(1, 1), r.position + Vector2(r.size.x - 1, 1), r.position + Vector2(1, r.size.y - 1), r.end - Vector2(1, 1), r.get_center()]:
+				var hit := false
+				for poly in card_polys:
+					if Geometry2D.is_point_in_polygon(pt, poly):
+						hit = true
+						break
+				if hit:
+					_check(false, "%s: ficha de %s tapada por una carta (%s)" % [tag, bx[0], str(r)])
+					break
 			for bl in blockers:
 				if r.intersects(bl[1]):
 					_check(false, "%s: ficha de %s solapa con %s (%s vs %s)" % [tag, bx[0], bl[0], str(r), str(bl[1])])
 					break
+		rects_by_box.append(rs)
+	for i in rects_by_box.size():
+		for j in range(i + 1, rects_by_box.size()):
+			for ra in rects_by_box[i]:
+				for rb in rects_by_box[j]:
+					if ra.intersects(rb):
+						_check(false, "%s: fichas de %s y %s se pisan (%s / %s)" % [tag, boxes[i][0], boxes[j][0], str(ra), str(rb)])
 	_check(n_chips > 0, "%s: hay fichas que medir" % tag)
+	# estados de enemigos: con 6 o menos se ven todos (sin «+N»); con más, el «+N» esconde lo menos importante
+	for e in C.enemies:
+		var ev2: EnemyView = cs._enemy_view(e)
+		var vis_keys := []
+		var more := false
+		var total := 0
+		for c in ev2.status_box.get_children():
+			if c.is_queued_for_deletion():
+				continue
+			if c.has_meta("st_more"):
+				more = true
+			elif c.has_meta("st_key"):
+				total += 1
+				if (c as Control).visible:
+					vis_keys.append(c.get_meta("st_key"))
+		if en_states > 0 and en_states <= 6:
+			_check(not more and vis_keys.size() == total and total == e.status.size(), "%s: %s enseña sus %d estados sin «+N» (%d visibles, +N=%s)" % [tag, e.name, e.status.size(), vis_keys.size(), str(more)])
+		elif en_states >= 11:
+			var must := ["vulnerable", "weak", "strength", "frail", "thorns", "poison"]
+			var miss := []
+			for k in must:
+				if not (k in vis_keys):
+					miss.append(k)
+			_check(more and miss.is_empty(), "%s: %s con %d estados: «+N» y los que cambian el daño visibles (faltan %s)" % [tag, e.name, e.status.size(), str(miss)])
+			_check(vis_keys.slice(0, 6) == must, "%s: %s orden por importancia %s" % [tag, e.name, str(vis_keys.slice(0, 6))])
+	# botón de fin de turno y contadores: ninguna carta los tapa y el texto cabe entero
+	_hand_checks(cs, tag)
+	if relics > 0:
+		await _tip_checks(cs, tag)
 	Nav.title()
 	await wait(0.3)
+
+
+func _tip_checks(cs: CombatScreen, tag: String) -> void:
+	## la pista de controles (los 4 textos posibles) no pisa ninguna reliquia ni se sale de su caja
+	var relics := []
+	for r in Main.I._tb_relics.get_children():
+		if r is Control and not r.is_queued_for_deletion() and (r as Control).visible:
+			relics.append((r as Control).get_global_rect())
+	_check(relics.size() > 0, "%s: hay reliquias que medir (%d)" % [tag, relics.size()])
+	var hand0 = cs.C.hand[0]
+	for variant in 4:
+		cs.pending = null
+		cs.sel_uid = -1
+		if variant == 1:
+			cs.sel_uid = hand0.uid
+		elif variant == 2:
+			cs.sel_uid = hand0.uid
+			Meta.settings["confirm"] = false
+		elif variant == 3:
+			cs.pending = {"kind": "potion"}
+		cs._update_tip()
+		await wait(0.05)
+		var tb: Label = cs.tipbar
+		var f: Font = tb.get_theme_font("font")
+		var fs := tb.get_theme_font_size("font_size")
+		var tw := f.get_string_size(tb.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var box: Rect2 = tb.get_global_rect()
+		var txt := Rect2(box.position.x + (box.size.x - tw) / 2.0, box.position.y, tw, box.size.y)
+		for rr in relics:
+			if txt.intersects(rr):
+				_check(false, "%s: pista %d (%s) pisa una reliquia (%s vs %s)" % [tag, variant, tb.text.left(18), str(txt), str(rr)])
+				break
+		_check(tw <= box.size.x, "%s: pista %d cabe en su caja (%.0f de %.0f, fuente %d)" % [tag, variant, tw, box.size.x, fs])
+		_check(box.end.x <= 941.0, "%s: pista %d no invade «Acto…» (fin en x=%.0f)" % [tag, variant, box.end.x])
+	cs.pending = null
+	cs.sel_uid = -1
+	Meta.settings["confirm"] = true
+
+
+func _poly(c: Control) -> PackedVector2Array:
+	var t := c.get_global_transform()
+	return PackedVector2Array([t * Vector2.ZERO, t * Vector2(c.size.x, 0), t * c.size, t * Vector2(0, c.size.y)])
+
+
+func _covered(c: Control, cards: Array) -> int:
+	## puntos de una rejilla de 8x4 sobre `c` que caen dentro de alguna carta (rotada)
+	var t := c.get_global_transform()
+	var hits := 0
+	for ix in 8:
+		for iy in 4:
+			var pt: Vector2 = t * Vector2(c.size.x * (ix + 0.5) / 8.0, c.size.y * (iy + 0.5) / 4.0)
+			for poly in cards:
+				if Geometry2D.is_point_in_polygon(pt, poly):
+					hits += 1
+					break
+	return hits
+
+
+func _hand_checks(cs: CombatScreen, tag: String) -> void:
+	var cards := []
+	for uid in cs.card_views.keys():
+		var cv: CardView = cs.card_views[uid]
+		if is_instance_valid(cv):
+			cards.append(_poly(cv))
+	var things := {"botón Terminar turno": cs.end_btn, "contador de energía": cs.energy_panel, "mazo de robo": cs.draw_btn, "descarte": cs.discard_btn}
+	if cs.exhaust_btn.visible:
+		things["agotadas"] = cs.exhaust_btn
+	for nm in things.keys():
+		var n_cov := _covered(things[nm], cards)
+		_check(n_cov == 0, "%s: %s tapado por la mano en %d de 32 puntos" % [tag, nm, n_cov])
+	var f: Font = cs.end_btn.get_theme_font("font")
+	var fs := cs.end_btn.get_theme_font_size("font_size")
+	var tw := f.get_string_size(cs.end_btn.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	_check(tw <= cs.end_btn.size.x - 12.0, "%s: texto del botón cabe (%.0f de %.0f)" % [tag, tw, cs.end_btn.size.x])
+	_check(cs.end_btn.get_global_rect().end.x <= get_viewport().get_visible_rect().size.x + 1.0, "%s: botón dentro de la pantalla" % tag)
 
 
 ## Estado fijo: 1 Cangrejito (ataque fijo de 4, sin bloqueo posible), mano con cartas, jugadora sin bloqueo.
@@ -173,10 +304,19 @@ func _ready() -> void:
 	await _scenario("pot3_3en_mano7", 0, ["dockrat", "jelly", "crab"], 7, "irene", 3, 8, 3)
 	await _scenario("pot2_5en_mano10", 5, ["dockrat", "jelly", "crab", "ghostpirate", "minicrab"], 10, "irene", 2, 12, 3)
 	await _pause_checks()
+	for rn in [7, 10, 15]:
+		await _scenario("100_%drel_pista" % rn, 8, ["wasp", "drone"], 7, "claudia", 2, 2, 2, rn)
+	for hn in [5, 7, 10]:
+		await _scenario("100_mano%d_4en_5est" % hn, 8, ["wasp", "drone", "drone", "nurse"], hn, "claudia", 2, 4, 5)
 	for w in [Vector2i(1280, 720), Vector2i(1600, 900), Vector2i(2560, 1440)]:
 		await _set_scale(1.3, w)
 		await _scenario("130_%dx%d_4en_4est" % [w.x, w.y], 8, ["wasp", "drone", "drone", "nurse"], 10, "claudia", 1, 12, 4)
 		await _scenario("130_%dx%d_enemigo12est" % [w.x, w.y], 8, ["wasp", "drone", "drone", "nurse"], 10, "claudia", 1, 12, 12)
+		for hn in [5, 7, 10]:
+			await _scenario("130_%dx%d_mano%d_4en_6est" % [w.x, w.y, hn], 8, ["wasp", "drone", "drone", "nurse"], hn, "claudia", 1, 4, 6)
+		for rn in [7, 10, 15]:
+			await _scenario("130_%dx%d_%drel_pista" % [w.x, w.y, rn], 8, ["wasp", "drone"], 7, "claudia", 2, 2, 2, rn)
+		await _scenario("130_%dx%d_5en_5est_mano10" % [w.x, w.y], 8, ["wasp", "drone", "drone", "nurse", "drone"], 10, "irene", 2, 4, 5)
 	await _set_scale(1.0, Vector2i(1280, 720))
 	print("RESULTADO: %d ok, %d fallan" % [_ok, _fail])
 	get_tree().quit(0 if _fail == 0 else 1)

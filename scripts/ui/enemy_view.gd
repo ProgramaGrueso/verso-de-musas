@@ -31,7 +31,9 @@ var block_lbl: Label
 var name_lbl: Label
 var intent_box: Control
 var status_box: HFlowContainer
-var _box_w := 150.0   ## ancho de diseño de la caja de estados (el de la vista)
+var _view_w := 150.0   ## ancho de la vista
+var slot_w := 0.0
+const STATUS_MAX_H := 48.0
 var target_icon: Control
 var dying := false
 var _idle_tw: Tween
@@ -157,7 +159,7 @@ func setup(p_e: Dictionary, k: float) -> void:
 	status_box = HFlowContainer.new()
 	status_box.position = Vector2(0, by + hp_h + 6.0 + name_h)
 	status_box.size = Vector2(w, 34)
-	_box_w = w
+	_view_w = w
 	status_box.alignment = FlowContainer.ALIGNMENT_CENTER
 	status_box.add_theme_constant_override("h_separation", 4)
 	status_box.add_theme_constant_override("v_separation", 3)
@@ -267,16 +269,40 @@ func _rebuild_status() -> void:
 	UIK.prof_add("EnemyView._rebuild_status", _pt)
 
 
-## Fichas de estado del enemigo: una sola fila (dos con texto al 100 %) para que nunca queden bajo la mano ni el
-## botón de fin de turno. Se encogen hasta 0,7; lo que aun así no cabe pasa a una ficha «+N» con su tooltip.
+## Fichas de estado del enemigo: hasta 2 filas y 48 px de alto (así nunca llegan al botón de fin de turno ni a la
+## mano), sobre el ancho del hueco que le toca (`slot_w`). Se encogen hasta 0,7; lo que aun así no cabe pasa a una
+## ficha «+N» con su tooltip (y la lista completa sigue disponible con la inspección).
 func _fit_status() -> void:
-	var rows := 2 if is_equal_approx(UIK.text_scale, 1.0) else 1
-	fit_status_box(status_box, _box_w, _box_w / 2.0, rows, 0.7)
+	var w := slot_w if slot_w > 0.0 else _view_w
+	fit_status_box(status_box, w, _view_w / 2.0, 2, 0.7, STATUS_MAX_H)
 
 
-## Ajusta una caja de fichas (HFlowContainer) a `rows` filas: elige la mayor escala (1 ➜ min_sc) en la que caben todas;
-## si ni con min_sc, muestra cap-1 fichas y un «+N». `cx` es el centro horizontal, `w` el ancho de diseño.
-static func fit_status_box(box: Control, w: float, cx: float, rows: int, min_sc: float) -> void:
+## Hueco horizontal que le toca en la fila de enemigos (lo fija la pantalla de combate); 0 = el ancho de la vista.
+func set_slot_w(w: float) -> void:
+	if not is_equal_approx(slot_w, w):
+		slot_w = w
+		if status_box != null and is_instance_valid(status_box):
+			_fit_status()
+
+
+## Orden de las fichas: primero lo que cambia el daño de este turno, luego el resto en el orden del diccionario.
+const STATUS_FIRST := ["vulnerable", "weak", "strength", "frail", "thorns", "poison"]
+
+
+static func status_order(st: Dictionary) -> Array:
+	var out := []
+	for k in STATUS_FIRST:
+		if st.has(k):
+			out.append(k)
+	for k in st.keys():
+		if not (k in STATUS_FIRST):
+			out.append(k)
+	return out
+
+
+## Ajusta una caja de fichas (HFlowContainer) a `rows` filas y `max_h` de alto: elige la mayor escala (1 a min_sc) en la
+## que caben todas; si ni con min_sc, muestra cap-1 fichas y un «+N». `cx` es el centro horizontal, `w` el ancho de diseño.
+static func fit_status_box(box: Control, w: float, cx: float, rows: int, min_sc: float, max_h: float = INF) -> void:
 	var chips := []
 	for c in box.get_children():
 		if c.has_meta("st_more"):
@@ -290,14 +316,19 @@ static func fit_status_box(box: Control, w: float, cx: float, rows: int, min_sc:
 	var cap := n
 	if n > 0:
 		var cw := 0.0
+		var ch := 0.0
 		for c in chips:
-			cw = maxf(cw, (c as Control).get_combined_minimum_size().x)
+			var ms: Vector2 = (c as Control).get_combined_minimum_size()
+			cw = maxf(cw, maxf(ms.x, (c as Control).size.x))
+			ch = maxf(ch, maxf(ms.y, (c as Control).size.y))
 		var chosen := false
 		for cand in [1.0, 0.85, 0.7, 0.55]:
 			if cand < min_sc - 0.001:
 				continue
 			sc = cand
-			cap = int(floorf((w / sc + 4.0) / (cw + 4.0))) * rows
+			var per_row := maxi(int(floorf((w / sc + 4.0) / (cw + 4.0))), 1)
+			var rows_ok := mini(rows, maxi(int(floorf((max_h / sc + 3.0) / (ch + 3.0))), 1))
+			cap = per_row * rows_ok
 			if n <= cap:
 				chosen = true
 				break
@@ -380,7 +411,7 @@ static func sync_status_box(box: Control, st: Dictionary) -> void:
 			c.queue_free()
 	var kept := {}
 	var idx := 0
-	for k in st.keys():
+	for k in status_order(st):
 		var v: int = st[k]
 		if v == 0 or not DB.st.has(k):
 			continue
