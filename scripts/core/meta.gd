@@ -107,9 +107,33 @@ func _load_meta() -> void:
 	if d is Dictionary:
 		for k in d.keys():
 			data[k] = d[k]
+	_sanitize_types()
 	_sanitize_nm()
 	_backfill_progress()
 	Progress.check(data)   # en silencio: lo ya merecido no llena la pantalla de avisos al arrancar
+
+
+## Un meta.json a mano, antiguo o a medio escribir puede traer claves con otro tipo: se reponen los valores por defecto
+## en vez de romper más tarde (data.s.get(k) + n, history()[i].get, daily[key].tries...).
+func _sanitize_types() -> void:
+	for k in ["s", "nmBy", "cardsPlayed", "daily"]:
+		if k in data and not (data[k] is Dictionary):
+			data[k] = {}
+	for k in ["relics", "gal", "seenTut", "history"]:
+		if k in data and not (data[k] is Array):
+			data[k] = []
+	for k in ["s", "nmBy", "cardsPlayed"]:
+		if not (data.get(k) is Dictionary):
+			continue
+		for key in data[k].keys():
+			if not (data[k][key] is int):
+				data[k].erase(key)
+	if data.get("history") is Array:
+		data.history = data.history.filter(func(h): return h is Dictionary)
+	if data.get("daily") is Dictionary:
+		for key in data.daily.keys():
+			if not (data.daily[key] is Dictionary):
+				data.daily.erase(key)
 
 
 ## La Pesadilla de un personaje no puede superar sus victorias (cada victoria sube un solo nivel).
@@ -412,7 +436,7 @@ func daily_streak() -> Dictionary:
 
 # ---------- Guardado de la partida ----------
 func has_save() -> bool:
-	return _read_backup(SAVE_PATH) != null
+	return load_run() != null
 
 
 func save_run(G) -> void:
@@ -439,25 +463,84 @@ func save_run(G) -> void:
 	_write(SAVE_PATH, snap, true)
 
 
+## Lee la partida guardada. Si el principal está corrupto, es de otra época o no tiene la forma esperada, prueba el .bak.
+## Devuelve null si ninguno sirve. Los ids que ya no existen (cartas, reliquias, pociones, favor) se descartan.
 func load_run():
-	var G = _read_backup(SAVE_PATH)
-	if G == null or G.get("_epoch", "") != SAVE_EPOCH:
+	for p in [SAVE_PATH, SAVE_PATH + ".bak"]:
+		var G = _build_run(_read(p))
+		if G != null:
+			return G
+	return null
+
+
+func _build_run(G):
+	if not (G is Dictionary) or G.get("_epoch", "") != SAVE_EPOCH:
 		return null
+	if not (G.get("char") is String) or not DB.characters.has(G.char):
+		return null
+	for k in ["deck", "relics", "potions"]:
+		if not (G.get(k) is Array):
+			return null
+	for k in ["hp", "maxHp", "gold", "act", "floor", "uid", "rs"]:
+		if not (G.get(k) is int):
+			return null
+	var gm = G.get("map")
+	if not (gm is Dictionary) or not (gm.get("rows") is Array) or not (gm.get("boss") is Dictionary) or gm.rows.is_empty():
+		return null
+	var src_rows: Array = gm.rows
 	var rows := []
-	for row in G.map.rows:
+	for row in src_rows:
+		if not (row is Array):
+			return null
 		var cells := []
 		for n in row:
-			cells.append({"r": n.r, "c": n.c, "type": n.type, "visited": n.visited, "next": []})
+			if not (n is Dictionary) or not (n.get("next") is Array) or not n.has("r") or not n.has("c") or not n.has("type"):
+				return null
+			cells.append({"r": n.r, "c": n.c, "type": str(n.type), "visited": bool(n.get("visited", false)), "next": []})
 		rows.append(cells)
-	var boss := {"r": G.map.rows.size(), "c": 1.5, "type": "boss", "next": [], "visited": G.map.boss.visited}
-	for r in G.map.rows.size():
-		for i in G.map.rows[r].size():
-			for x in G.map.rows[r][i].next:
-				rows[r][i].next.append(boss if str(x) == "B" else rows[r + 1][int(x)])
+	var boss := {"r": rows.size(), "c": 1.5, "type": "boss", "next": [], "visited": bool(gm.boss.get("visited", false))}
+	for r in rows.size():
+		for i in rows[r].size():
+			for x in src_rows[r][i].next:
+				if str(x) == "B":
+					rows[r][i].next.append(boss)
+				elif x is int and r + 1 < rows.size() and x >= 0 and x < rows[r + 1].size():
+					rows[r][i].next.append(rows[r + 1][x])
+				else:
+					return null
+	var pos = G.get("pos")
+	if pos != null:
+		if not (pos is Dictionary) or not pos.has("i") or not (pos.get("r") is int):
+			return null
+		if str(pos.i) == "B":
+			pos = boss
+		elif pos.i is int and pos.r >= 0 and pos.r < rows.size() and pos.i >= 0 and pos.i < rows[pos.r].size():
+			pos = rows[pos.r][pos.i]
+		else:
+			return null
 	G.map = {"rows": rows, "boss": boss}
-	if G.pos != null:
-		G.pos = boss if str(G.pos.i) == "B" else rows[int(G.pos.r)][int(G.pos.i)]
+	G.pos = pos
 	G.erase("_epoch")
+	# claves que una partida de una versión anterior pudo no guardar
+	var defaults := {"seenEvents": [], "onceEvents": [], "nm": 0, "removed": 0, "easy": false, "seed": 0,
+		"stats": {"kills": 0, "turns": 0, "fights": 0}}
+	for k in defaults.keys():
+		if not G.has(k) or G[k] == null:
+			G[k] = defaults[k]
+	# ids que ya no existen: se descartan en vez de romper la partida al usarlos
+	G.deck = G.deck.filter(func(c): return c is Dictionary and c.get("id") is String and DB.cards.has(c.id) and c.get("uid") is int)
+	for c in G.deck:
+		c["up"] = bool(c.get("up", false))
+	G.relics = G.relics.filter(func(r): return r is String and DB.relics.has(r))
+	for i in G.potions.size():
+		if G.potions[i] != null and not (G.potions[i] is String and DB.potions.has(G.potions[i])):
+			G.potions[i] = null
+	var fv = G.get("favor")
+	if fv != null and not (fv is Dictionary and fv.get("id") is String and Favors.DEFS.has(fv.id) and fv.get("act") is int):
+		G.erase("favor")
+	var perm = G.get("perm")
+	if perm != null and not (perm is Dictionary):
+		G.erase("perm")
 	return G
 
 
