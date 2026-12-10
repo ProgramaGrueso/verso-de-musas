@@ -106,7 +106,7 @@ func _ready() -> void:
 	add_child(scrim)
 	var act: Dictionary = DB.acts[G.act - 1]
 	var head := VBoxContainer.new()
-	head.position = Vector2(0, 54)
+	head.position = Vector2(0, 66)
 	head.size = Vector2(1280, 60)
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var t1 := UIK.label("%s: %s%s" % [act.sub, act.name, (" · " + tr("Pesadilla %d") % G.nm) if G.get("nm", 0) else ""], 32, UIK.GOLD, "title", HORIZONTAL_ALIGNMENT_CENTER)

@@ -6,6 +6,7 @@ var rew: Dictionary
 var tier := "normal"
 var _card_taken := false
 var _boss_taken := false
+var _leaving := false
 var _list: VBoxContainer
 var _done_btn: Button
 
@@ -91,10 +92,16 @@ func _ready() -> void:
 			Sfx.play("buff"))
 	_done_btn = UIK.button(tr("Continuar ➜"), "big")
 	_done_btn.pressed.connect(func():
-		if not _card_taken and not await Dlg.confirm(tr("¿Seguro que quieres continuar sin elegir una carta?")):
+		if _leaving:
 			return
 		if not _boss_taken:
 			Main.I.toast(tr("Elige una reliquia de jefe primero."))
+			return
+		_leaving = true   # el diálogo de confirmación espera: un segundo clic no abre otro
+		if not _card_taken and not await Dlg.confirm(tr("¿Seguro que quieres continuar sin elegir una carta?")):
+			_leaving = false
+			return
+		if not is_inside_tree():
 			return
 		Nav.node_done(tier == "boss"))
 	_done_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -151,8 +158,14 @@ func _item(icon: String, bb: String, fn: Callable) -> void:
 	b.resized.connect(func(): _fit_item.call_deferred(b))
 	_fit_item.call_deferred(b)
 	b.pressed.connect(func():
+		if b.disabled or b.has_meta("busy"):
+			return   # doble clic: el premio ya se está cogiendo
+		b.set_meta("busy", true)
 		Sfx.play("click")
 		var res = await fn.call()
+		if not is_inside_tree():
+			return
+		b.remove_meta("busy")
 		if res != false:
 			b.disabled = true
 			b.modulate = Color(1, 1, 1, 0.6)

@@ -32,6 +32,9 @@ static func pick_entity(G) -> int:
 	return G.entity
 
 
+var _skip: Button
+
+
 func _ready() -> void:
 	var G = Meta.run
 	var ei := pick_entity(G)
@@ -94,14 +97,17 @@ func _ready() -> void:
 		b.pressed.connect(func():
 			for x in btns:
 				x.disabled = true
+			_skip.disabled = true   # un clic en «Rechazar» durante la pausa repetiría la navegación
 			Sfx.play("heal")
 			Main.I.toast(Favors.choose(G, id))
 			Main.I.update_top()
 			await get_tree().create_timer(0.4).timeout
-			Nav.map(true))
+			if is_inside_tree():
+				Nav.map(true))
 		btns.append(b)
 		row.add_child(b)
 	var skip := UIK.button(tr("Rechazar los favores"), "", 18)
+	_skip = skip
 	skip.custom_minimum_size = Vector2(300, 0)
 	skip.pressed.connect(func(): Nav.map(true))
 	add_child(skip)
