@@ -26,7 +26,7 @@ var h_px := 300.0
 const IDLE_FPS := 3.0      # el idle de las hojas tiene 72 fotogramas y es un vaivén: a 24 fps era un temblor
 const IDLE_TICK := 0.25    # reloj del idle: no hace falta un _process por fotograma para un vaivén lento
 const _CLOCK_GROUP := "muse_idle_clock"
-var _pending := {}              # hojas pedidas en segundo plano: anim -> ruta
+var _pending := {}              # hojas pedidas en segundo plano y aún sin recoger: anim -> ruta
 
 
 func _init(p_muse: String = "zafiro", height: float = 300.0) -> void:
@@ -65,9 +65,7 @@ func _sheet(a: String) -> Texture2D:
 		var path := "res://assets/sprites/%s_%s.webp" % [muse, a]
 		if _pending.has(a):
 			_pending.erase(a)
-			_sheets[a] = ResourceLoader.load_threaded_get(path)   # espera si aún no terminó: nunca devuelve una hoja a medias
-			if _sheets[a] == null:
-				_sheets[a] = load(path)
+			_sheets[a] = _take(path)   # espera si aún no terminó: nunca devuelve una hoja a medias
 		else:
 			_sheets[a] = load(path)
 	return _sheets[a]
@@ -75,17 +73,97 @@ func _sheet(a: String) -> Texture2D:
 
 ## Carga las hojas en segundo plano (la del idle, ya en pantalla, se lee ahora): la primera vez que
 ## se lanza un golpe la hoja ya está lista y no hay tirón por decodificar 10000+ px de ancho.
+## Las hojas pedidas y no usadas se recogen al liberar la musa (ver `_release_pending`): si no, el cargador
+## las retiene hasta salir del juego (~100-300 MB por musa).
 func preload_all() -> void:
 	_sheet("idle")
 	for a in m.anims.keys():
 		if a == "idle" or _sheets.has(a) or _pending.has(a):
 			continue
 		var path := "res://assets/sprites/%s_%s.webp" % [muse, a]
-		if ResourceLoader.load_threaded_request(path) == OK:
+		if _request(path):
 			_pending[a] = path
 
 
+# Cargas en segundo plano compartidas entre todas las musas vivas: ruta -> nº de dueños que la esperan.
+# Dos MuseSprite de la misma musa piden la misma ruta, y `load_threaded_get` la consume una sola vez.
+static var _owners := {}
+static var _orphans := {}       # rutas sin dueño que aún cargan: se recogen sin bloquear cuando terminan
+static var _gc_on := false
+
+
+static func _request(path: String) -> bool:
+	if not _owners.has(path):
+		if ResourceLoader.load_threaded_request(path) != OK:
+			return false
+		_orphans.erase(path)   # revancha inmediata: la carga en curso vuelve a tener dueño
+		_owners[path] = 0
+	_owners[path] += 1
+	return true
+
+
+## Recoge la hoja pedida (bloquea solo si aún está en curso). Si otro dueño ya la recogió, la sirve la caché.
+static func _take(path: String) -> Resource:
+	var r: Resource = null
+	var st := ResourceLoader.load_threaded_get_status(path)
+	if st == ResourceLoader.THREAD_LOAD_LOADED or st == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		r = ResourceLoader.load_threaded_get(path)
+	_unown(path, false)
+	if r == null:
+		r = load(path)
+	return r
+
+
+static func _unown(path: String, orphan: bool) -> void:
+	var n: int = int(_owners.get(path, 0)) - 1
+	if n > 0:
+		_owners[path] = n
+		return
+	_owners.erase(path)
+	if orphan:
+		_orphans[path] = true
+		_start_gc()
+
+
+static func _start_gc() -> void:
+	if _gc_on:
+		return
+	var loop := Engine.get_main_loop()
+	if loop is SceneTree:
+		_gc_on = true
+		(loop as SceneTree).process_frame.connect(_gc_tick)
+
+
+## Cada fotograma recoge las cargas huérfanas ya terminadas (load_threaded_get no espera nada: ya están listas),
+## así salir del combate no se bloquea esperando una hoja de 15000 px en curso.
+static func _gc_tick() -> void:
+	for path in _orphans.keys():
+		if _owners.has(path):
+			_orphans.erase(path)
+			continue
+		var st := ResourceLoader.load_threaded_get_status(path)
+		if st == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+			continue
+		if st == ResourceLoader.THREAD_LOAD_LOADED:
+			ResourceLoader.load_threaded_get(path)
+		_orphans.erase(path)
+	if _orphans.is_empty():
+		var loop := Engine.get_main_loop()
+		if loop is SceneTree and (loop as SceneTree).process_frame.is_connected(_gc_tick):
+			(loop as SceneTree).process_frame.disconnect(_gc_tick)
+		_gc_on = false
+
+
+func _release_pending() -> void:
+	for a in _pending.keys():
+		_unown(_pending[a], true)
+	_pending.clear()
+
+
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		_release_pending()
+		return
 	if what == NOTIFICATION_VISIBILITY_CHANGED or what == NOTIFICATION_ENTER_TREE or what == NOTIFICATION_EXIT_TREE:
 		_update_process()
 
