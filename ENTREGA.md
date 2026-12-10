@@ -132,13 +132,14 @@ Medido en el repo principal después de `git merge --no-ff w4-peso3` (`da42290`)
 Hecha por Sonnet sobre un clon limpio de `3e27fe7`. Logs en `/tmp/claude-1000/s/114535013320/scratchpad/auditoria/`.
 Las cifras se contrastaron con esos logs.
 
-- Fusiones: 18 de 19 se comprobaron con `git` (`remerge-diff` vacío: sin resolución manual ni pérdidas). La 19.ª es un
-  pulpo que `git` no puede comparar así; no está verificada.
+- Fusiones: las 19 comprobadas. 18 con `remerge-diff` vacío (sin resolución manual ni pérdidas). La de tres padres
+  (`b70a8a8`) se rehízo en un clon limpio con `git merge --no-ff` sobre sus padres 2 y 3, y el árbol resultante es
+  idéntico al del commit (`a73b22a4552faa06f971220f3d08f1456ac574eb`).
 - Generadores: las salidas de `gen/` son idénticas en el clon y en el repo, salvo los `.import`, que no están en git.
 - Suite completa: 0 fallos salvo `muse_mem_test`, que falló 1 vez (12 ok, 1 fallan) con 4 pruebas en paralelo: «salir del
   combate no se bloquea», 167,6 ms, límite de tiempo. Repetida 2 de 2 sola: 13 ok, 0 fallan. `gamepad_test` sigue con
   3 SCRIPT ERROR sin ventana, como se esperaba.
-- `combat_stress` EN 1400: 1400 ok, 0 fallan (log guardado en el clon).
+- `combat_stress` EN: 1400 ok, 0 fallan.
 - Tamaño del `.pck`: 89.700.528 bytes.
 - Al cerrar el ejecutable sale también el aviso «4 ObjectDB instances were leaked at exit» (humo).
 - ui_layout en el clon (`3e27fe7`, antes de `1a1ee6d`): EN 100 % dio 2059 en la suite y 2055 en la repetición; ES 100 %
