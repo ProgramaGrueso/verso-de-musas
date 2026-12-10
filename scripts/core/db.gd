@@ -207,6 +207,7 @@ static func _loc_collect_all() -> void:
 		_loc_ext_done = true
 		loc_register("favors", Favors.DEFS, ["*/name", "*/desc"])
 		loc_register("pacts", Pacts.DEFS, ["*/n", "*/d"])
+		loc_register("challenges", Challenges.DEFS, ["*/n", "*/d"])
 
 
 static func _loc_walk(out: Array, root: String, obj, segs: PackedStringArray, i: int, path: String) -> void:

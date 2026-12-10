@@ -129,7 +129,7 @@ static func _transform(G, inst: Dictionary) -> String:
 	G.deck = G.deck.filter(func(x): return x.uid != inst.uid)
 	var pl: Array = Eng.unlocked(G, DB.pool[G.char]).filter(func(id): return id != inst.id)
 	var nid: String = Eng.pick(G, pl)
-	Eng.gain_card(G, nid)
+	Eng.gain_card(G, nid, false, true)
 	return DB.cards[nid].name
 
 static func _give_potion(G, pid = null):
@@ -209,7 +209,9 @@ static func _options_w2(G, id: String, leave: Dictionary) -> Array:
 					var c: Array = await ctx.pick_card(DB.tl("Elige una carta para duplicar"), func(x): return _playable_card(x), 1)
 					if c.is_empty():
 						return DB.tl("Apartas la mirada.")
-					G.deck.append(Eng.make_card(G, c[0].id, c[0].up))
+					var copy := Eng.make_card(G, c[0].id, c[0].up)
+					G.deck.append(copy)
+					Challenges.on_gain(G, copy)
 					return DB.tl("Del espejo sale una copia exacta de **%s**.") % DB.cards[c[0].id].name},
 				{"t": DB.tl("Atravesar el espejo"), "hint": DB.tl("Transforma una carta de tu mazo en otra aleatoria de tu musa."), "ok": not G.deck.is_empty(), "run": func(ctx):
 					var c: Array = await ctx.pick_card(DB.tl("Elige una carta para transformar"), func(_x): return true, 1)

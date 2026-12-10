@@ -281,6 +281,7 @@ static func new_run(char: String, opts: Dictionary = {}) -> Dictionary:
 		G.deck.append(make_card(G, id))
 	if G.nm and nmods(G).doubt:
 		G.deck.append(make_card(G, "doubt"))
+	Challenges.start(G, opts.get("chal", ""))
 	if DB.extra and meta_locked.is_valid():
 		var lk: Array = meta_locked.call()
 		if not lk.is_empty():
@@ -342,6 +343,7 @@ static func start_combat(G, ids: Array, opts: Dictionary = {}) -> Dictionary:
 	Favors.on_combat_start(C)
 	apply_perm(C)
 	Pacts.on_combat_start(C)
+	Challenges.on_combat_start(C)
 	if (G.nm or DB.extra) and nmods(G).wound:
 		add_cards(C, "wound", int(nmods(G).wound), "draw")
 	for e in C.enemies:
@@ -1052,6 +1054,9 @@ static func can_play(C, inst: Dictionary) -> Dictionary:
 		return {"ok": false, "why": DB.tl("Esta carta no se puede jugar.")}
 	if not is_x(d.cost) and eff_cost(C, d) > C.energy:
 		return {"ok": false, "why": DB.tl("No tienes suficiente energía.")}
+	var why := Challenges.blocks(C, d)
+	if why != "":
+		return {"ok": false, "why": why}
 	return {"ok": true}
 
 static func play_card(C, uid: int, target = null) -> bool:
@@ -1080,6 +1085,8 @@ static func play_card(C, uid: int, target = null) -> bool:
 		C.energy -= eff_cost(C, d)
 	C.hand.remove_at(idx)
 	C.playedThisTurn += 1
+	C["lastType"] = d.type
+	var fleeting := Challenges.is_fleeting(C)
 	_mt("cards")
 	_mx("maxTurnCards", C.playedThisTurn)
 	var stt: Dictionary = C.G.stats
@@ -1110,10 +1117,12 @@ static func play_card(C, uid: int, target = null) -> bool:
 			deal_to_enemy(C, e, cuts, {"noReflect": true})
 	if d.type == "power":
 		pass   # se consume
-	elif d.flags.get("exhaust", false):
+	elif fleeting or d.flags.get("exhaust", false):
 		exhaust_card(C, inst, true)
 	else:
 		C.discard.append(inst)
+	if fleeting and C.over == "" and not living(C).is_empty():
+		draw_cards(C, 1)
 	if living(C).is_empty() and C.over == "":
 		C.over = "win"
 	return true
@@ -1460,7 +1469,7 @@ static func reward_cards(G, n: int, bonus_rare: float = 0.0, neutral_chance: flo
 		var r := rnd(G)
 		var rar := "common" if r < 0.6 - bonus_rare else ("uncommon" if r < 0.97 - bonus_rare / 2 else "rare")
 		var pl: Array = unlocked(G, DB.pool[G.char])
-		if DB.extra and neutral_chance > 0.0 and rnd(G) < neutral_chance:
+		if Challenges.active(G) == "lengua_comun" or (DB.extra and neutral_chance > 0.0 and rnd(G) < neutral_chance):
 			pl = unlocked(G, DB.neutral)
 		var cands := pl.filter(func(id): return DB.cards[id].rarity == rar and not (id in out))
 		if cands.is_empty():
@@ -1487,6 +1496,7 @@ static func combat_reward(G, tier: String) -> Dictionary:
 	var roll := rnd(G) < (0.4 if tier == "normal" else 0.6)
 	if roll and G.potions.has(null):
 		rew.potion = pick(G, DB.potions.keys())
+	Challenges.on_reward(G, rew)
 	Pacts.on_reward(G, tier, rew)
 	return rew
 
@@ -1539,11 +1549,14 @@ static func add_relic(G, id: String, source: String = "") -> void:
 
 
 ## Añade una carta al mazo desde recompensas, tiendas o eventos (el Huevo de Grifo la mejora).
-static func gain_card(G, id: String, up: bool = false) -> Dictionary:
+## `swap`: la carta sustituye a otra ya retirada (transformar); el reto Verso Breve no retira una segunda.
+static func gain_card(G, id: String, up: bool = false, swap: bool = false) -> Dictionary:
 	var c := make_card(G, id, up)
 	if not c.up and has_relic(G, "huevo") and can_upgrade(c):
 		c.up = true
 	G.deck.append(c)
+	if not swap:
+		Challenges.on_gain(G, c)
 	return c
 
 

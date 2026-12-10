@@ -97,7 +97,9 @@ static func choose(G, id: String) -> String:
 		"carta":
 			var pl: Array = Eng.unlocked(G, DB.pool[G.char])
 			var c := pl.filter(func(x): return DB.cards[x].rarity == "uncommon")
-			G.deck.append(Eng.make_card(G, Eng.pick(G, c if not c.is_empty() else pl), true))
+			var nc := Eng.make_card(G, Eng.pick(G, c if not c.is_empty() else pl), true)
+			G.deck.append(nc)
+			Challenges.on_gain(G, nc)
 	return d.name
 
 
