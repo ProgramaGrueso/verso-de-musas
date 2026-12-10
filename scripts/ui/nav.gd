@@ -59,7 +59,7 @@ static func rematch(G) -> void:
 	if str(G.get("daily", "")) != "":
 		DailyScreen.start(str(G.daily))
 		return
-	var H := Eng.new_run(G.char, {"easy": G.get("easy", false), "nm": int(G.get("nm", 0)), "seed": int(G.seed)})
+	var H := Eng.new_run(G.char, {"easy": G.get("easy", false), "nm": int(G.get("nm", 0)), "seed": int(G.seed), "chal": Challenges.active(G)})
 	H["seeded"] = true
 	Meta.run = H
 	Meta.clear_save()

@@ -103,6 +103,10 @@ static func options(G, id: String) -> Array:
 static func _playable_card(c) -> bool:
 	return not (DB.cards[c.id].type in ["curse", "status"])
 
+## Carta propia de cierto valor (poco común o rara, sin maldiciones ni estados).
+static func _prized(c) -> bool:
+	return _playable_card(c) and DB.cards[c.id].rarity in ["uncommon", "rare"]
+
 static func _is_curse(c) -> bool:
 	return DB.cards[c.id].type == "curse"
 
@@ -125,7 +129,7 @@ static func _transform(G, inst: Dictionary) -> String:
 	G.deck = G.deck.filter(func(x): return x.uid != inst.uid)
 	var pl: Array = Eng.unlocked(G, DB.pool[G.char]).filter(func(id): return id != inst.id)
 	var nid: String = Eng.pick(G, pl)
-	Eng.gain_card(G, nid)
+	Eng.gain_card(G, nid, false, true)
 	return DB.cards[nid].name
 
 static func _give_potion(G, pid = null):
@@ -205,7 +209,9 @@ static func _options_w2(G, id: String, leave: Dictionary) -> Array:
 					var c: Array = await ctx.pick_card(DB.tl("Elige una carta para duplicar"), func(x): return _playable_card(x), 1)
 					if c.is_empty():
 						return DB.tl("Apartas la mirada.")
-					G.deck.append(Eng.make_card(G, c[0].id, c[0].up))
+					var copy := Eng.make_card(G, c[0].id, c[0].up)
+					G.deck.append(copy)
+					Challenges.on_gain(G, copy)
 					return DB.tl("Del espejo sale una copia exacta de **%s**.") % DB.cards[c[0].id].name},
 				{"t": DB.tl("Atravesar el espejo"), "hint": DB.tl("Transforma una carta de tu mazo en otra aleatoria de tu musa."), "ok": not G.deck.is_empty(), "run": func(ctx):
 					var c: Array = await ctx.pick_card(DB.tl("Elige una carta para transformar"), func(_x): return true, 1)
@@ -247,7 +253,7 @@ static func _options_w2(G, id: String, leave: Dictionary) -> Array:
 				{"t": DB.tl("Saquear la bodega"), "hint": DB.tl("Ganas 55 de oro. 30%: una rata te muerde y pierdes 6 PV."), "ok": true, "run": func(_ctx):
 					Eng.gain_gold(G, 55)
 					if Eng.rnd(G) < 0.3:
-						G.hp -= 6
+						G.hp = maxi(1, G.hp - 6)
 						return DB.tl("Llenas los bolsillos de monedas... y una rata enorme te muerde la mano.")
 					return DB.tl("Llenas los bolsillos de monedas mohosas.")},
 				{"t": DB.tl("Bucear hasta el camarote"), "hint": DB.tl("Pierdes 9 PV. Obtienes una reliquia."), "ok": G.hp > 10, "run": func(_ctx):
@@ -358,6 +364,81 @@ static func _options_w2(G, id: String, leave: Dictionary) -> Array:
 					var new_name: String = _transform(G, c[0])
 					Eng.gain_gold(G, 75)
 					return DB.tl("**%s** se funde y reaparece como **%s**. El molde sobrante se convierte en 75 de oro.") % [old_name, new_name]},
+				leave]
+		# --- Rejuego: hallazgos raros con consecuencia posterior (Pacts)
+		"faro_sumergido":
+			return [
+				{"t": DB.tl("Encender la lámpara"), "hint": DB.tl("Obtienes una reliquia. El próximo élite o jefe empieza con 2 de Fuerza."), "ok": true, "run": func(_ctx):
+					Pacts.add(G, "faro", 2)
+					return _relic_text(G, Eng.random_relic_tiered(G), "El haz barre el fondo y descubre **{r}**. También te descubre a ti: algo grande ha visto la luz.", "El haz barre el fondo y no descubre nada. Algo grande, en cambio, ha visto la luz.")},
+				{"t": DB.tl("Vaciar el depósito de aceite"), "hint": DB.tl("Ganas 60 de oro. Pierdes 6 PV."), "ok": G.hp > 6, "run": func(_ctx):
+					G.hp -= 6
+					Eng.gain_gold(G, 60)
+					return DB.tl("El aceite te quema las manos, pero en el muelle lo pagan bien: 60 de oro.")},
+				leave]
+		"prestamista":
+			return [
+				{"t": DB.tl("Firmar el préstamo"), "hint": DB.tl("Ganas {a} de oro. El oro de tus combates pagará una deuda de {b}.").format({"a": Pacts.LOAN, "b": Pacts.DEBT}), "ok": true, "run": func(_ctx):
+					Eng.gain_gold(G, Pacts.LOAN)
+					Pacts.add(G, "deuda", Pacts.DEBT)
+					return DB.tl("La tinta aún está húmeda cuando las monedas caen en tu bolsa. \"Ya nos veremos. Siempre nos vemos.\"")},
+				{"t": DB.tl("Comprar un pagaré ajeno"), "hint": DB.tl("Pagas {a} de oro. Cobras {b} al derrotar al próximo jefe.").format({"a": Pacts.BOND_COST, "b": Pacts.BOND_PAY}), "ok": G.gold >= Pacts.BOND_COST, "run": func(_ctx):
+					G.gold -= Pacts.BOND_COST
+					Pacts.add(G, "pagare", Pacts.BOND_PAY)
+					return DB.tl("El nombre del deudor es el del jefe de esta zona. Cobrarlo será cosa tuya.")},
+				leave]
+		"semilla_dormida":
+			return [
+				{"t": DB.tl("Plantarla junto a tu corazón"), "hint": DB.tl("Pierdes 9 PV. Tras ganar {a} combates, +{b} PV máx.").format({"a": Pacts.SEED_FIGHTS, "b": Pacts.SEED_HP}), "ok": G.hp > 9, "run": func(_ctx):
+					G.hp -= 9
+					Pacts.add(G, "semilla", Pacts.SEED_FIGHTS)
+					return DB.tl("La semilla echa una raíz fina bajo tu piel. Duele, y luego late contigo.")},
+				{"t": DB.tl("Comerla"), "hint": DB.tl("Recuperas el 35% de tus PV máx."), "ok": G.hp < G.maxHp, "run": func(_ctx):
+					G.hp = mini(G.maxHp, G.hp + ceili(G.maxHp * 0.35))
+					return DB.tl("Sabe a lluvia y a tierra. El bosque que pudo ser te cierra las heridas.")},
+				leave]
+		"cazador_sin_sombra":
+			return [
+				{"t": DB.tl("Jurar la caza"), "hint": DB.tl("Si derrotas a un élite antes que al jefe: {a} de oro y una mejora al azar. Si no, añades una Duda.").format({"a": Pacts.HUNT_GOLD}), "ok": true, "run": func(_ctx):
+					Pacts.add(G, "caza")
+					return DB.tl("El cazador marca tu palma con ceniza. La marca señala hacia la presa más grande del bosque.")},
+				{"t": DB.tl("Venderle tu sombra"), "hint": DB.tl("Elimina hasta 2 cartas. Hasta vencer al jefe, empiezas cada combate con 1 de Vulnerable."), "ok": G.deck.size() > 5, "run": func(ctx):
+					var names := []
+					for _i in 2:
+						var n: String = await _remove_one(ctx, G)
+						if n == "":
+							break
+						names.append(n)
+					if names.is_empty():
+						return DB.tl("Te aferras a tu sombra. El cazador se encoge de hombros.")
+					Pacts.add(G, "sombra")
+					return DB.tl("Tu sombra se marcha con él y se lleva **%s**. Te sientes ligera y muy visible.") % _and_list(names)},
+				leave]
+		"ultima_vela":
+			return [
+				{"t": DB.tl("Llevarla encendida"), "hint": DB.tl("Empiezas cada combate con 2 de Fuerza, pero pierdes {a} PV al ganarlo.").format({"a": Pacts.CANDLE_HP}), "ok": true, "run": func(_ctx):
+					Pacts.add(G, "vela", 2)
+					return DB.tl("La llama no quema la cera: te quema a ti, despacio, y a cambio ilumina cada golpe.")},
+				{"t": DB.tl("Soplarla"), "hint": DB.tl("Pierdes 10 PV. El jefe final empieza con 2 de Débil y 2 de Vulnerable."), "ok": G.hp > 10, "run": func(_ctx):
+					G.hp -= 10
+					Pacts.add(G, "humo", 2)
+					return DB.tl("El humo se lleva parte de tu aliento y sube por los túneles, hacia la cámara más alta.")},
+				leave]
+		"heredera_dormida":
+			return [
+				{"t": DB.tl("Contarle una historia"), "hint": DB.tl("Entregas una carta poco común o rara. +1 de Fuerza y +1 de Destreza en cada combate."), "ok": G.deck.any(_prized), "run": func(ctx):
+					var c: Array = await ctx.pick_card(DB.tl("Elige la carta que entregas"), _prized, 1)
+					if c.is_empty():
+						return DB.tl("Callas. La larva sigue soñando sin ti.")
+					G.deck = G.deck.filter(func(x): return x.uid != c[0].uid)
+					Eng.add_perm(G, "strength", 1)
+					Eng.add_perm(G, "dexterity", 1)
+					return DB.tl("**%s** pasa a ser su primer recuerdo. En sueños, la heredera te presta su fuerza.") % DB.cards[c[0].id].name},
+				{"t": DB.tl("Robar su jalea"), "hint": DB.tl("+6 PV máx. y recuperas todos tus PV. El jefe final empieza con 2 de Fuerza."), "ok": true, "run": func(_ctx):
+					G.maxHp += 6
+					G.hp = G.maxHp
+					Pacts.add(G, "jalea", 2)
+					return DB.tl("La jalea cierra tus heridas. En lo alto de la colmena, un zumbido furioso pregunta quién ha sido.")},
 				leave]
 		# --- exclusivos de cada musa
 		"coliseo":

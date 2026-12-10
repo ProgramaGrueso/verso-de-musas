@@ -47,6 +47,8 @@
     {"id": "desapego", "cat": "hazanas", "n": "Desapego", "d": "Gana con 4 reliquias o menos (sin modo fácil).", "art": "bg:ev_templo_sol", "icon": "relic:amuleto", "v": {"stat": "feat_fewRelics"}, "t": 1},
     {"id": "tesoro", "cat": "hazanas", "n": "Bolsillos Llenos", "d": "Gana con 500 de oro o más sin gastar (sin modo fácil).", "art": "lore:oro2", "icon": "ui:gold", "v": {"stat": "feat_rich"}, "t": 1},
     {"id": "ileso", "cat": "hazanas", "n": "Sin un Rasguño", "d": "Gana con el 90 % de tus PV o más (sin modo fácil).", "art": "bg:ev_fuente", "icon": "ui:hp", "v": {"stat": "feat_healthy"}, "t": 1},
+    {"id": "otra_regla", "cat": "hazanas", "n": "Otras Reglas", "d": "Supera un reto (sin modo fácil).", "art": "bg:ev_jugador", "icon": "ui:music", "v": {"count": "chalid_"}, "t": 1},
+    {"id": "seis_reglas", "cat": "hazanas", "n": "Maestra de las Formas", "d": "Supera los 6 retos, con cualquier musa (sin modo fácil).", "art": "bg:ev_hadas", "icon": "ui:music", "v": {"count": "chalid_"}, "t": 6},
 
     {"id": "fiel", "cat": "diario", "n": "Fiel al Día", "d": "Supera un reto diario el mismo día.", "art": "lore:ach_fiel", "icon": "status:tictac", "v": {"stat": "dailyWins"}, "t": 1},
     {"id": "constancia", "cat": "diario", "n": "Constancia", "d": "Supera el reto diario 3 días seguidos.", "art": "bg:ev_recuerdo", "icon": "status:noon", "v": {"stat": "dailyStreakBest"}, "t": 3},

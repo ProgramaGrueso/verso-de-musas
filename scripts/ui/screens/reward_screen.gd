@@ -17,6 +17,8 @@ func _ready() -> void:
 	Sfx.music("map", G.act)
 	_card_taken = rew.cards.is_empty()
 	_boss_taken = rew.bossRelics == null
+	if not rew.get("notes", []).is_empty():   # pactos cobrados en este combate
+		Main.I.toast.call_deferred(" · ".join(rew.notes))
 	var col := UIK.center_col(self, 12)
 	var t := UIK.label(tr("¡Victoria!"), 46, UIK.GOLD, "title", HORIZONTAL_ALIGNMENT_CENTER)
 	UIK.outlined(t, 10)
