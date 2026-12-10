@@ -1187,10 +1187,26 @@ func _update_player() -> void:
 	if st_sig != _pl_status_sig:
 		_pl_status_sig = st_sig
 		EnemyView.sync_status_box(player_status, C.pl.status)
+		_fit_player_status()
 	var low: bool = float(G.hp) / G.maxHp <= 0.3 and G.hp > 0
 	vignette.visible = low
 	_update_incoming()
 	UIK.prof_add("CS._update_player", _pt)
+
+
+## Con más de 8 estados las fichas se encogen y la caja se ensancha (mismo centro) para que sigan en 2 filas
+## y no se metan bajo la mano.
+func _fit_player_status() -> void:
+	var n := 0
+	for k in C.pl.status.keys():
+		if C.pl.status[k] != 0 and DB.st.has(k):
+			n += 1
+	var sc := 1.0 if n <= 8 else (0.8 if n <= 14 else 0.65)
+	var w := 350.0 / sc
+	player_status.scale = Vector2(sc, sc)
+	player_status.size = Vector2(w, 34)
+	player_status.pivot_offset = Vector2(w / 2.0, 0.0)
+	player_status.position = Vector2(170.0 - w / 2.0, 386)
 
 
 ## Vista previa: daño total anunciado por los enemigos y cuánto llegaría a tus PV con el Bloqueo actual.

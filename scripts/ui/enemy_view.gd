@@ -31,6 +31,7 @@ var block_lbl: Label
 var name_lbl: Label
 var intent_box: Control
 var status_box: HFlowContainer
+var _box_w := 150.0   ## ancho de diseño de la caja de estados (el de la vista)
 var target_icon: Control
 var dying := false
 var _idle_tw: Tween
@@ -156,6 +157,7 @@ func setup(p_e: Dictionary, k: float) -> void:
 	status_box = HFlowContainer.new()
 	status_box.position = Vector2(0, by + hp_h + 6.0 + name_h)
 	status_box.size = Vector2(w, 34)
+	_box_w = w
 	status_box.alignment = FlowContainer.ALIGNMENT_CENTER
 	status_box.add_theme_constant_override("h_separation", 4)
 	status_box.add_theme_constant_override("v_separation", 3)
@@ -261,7 +263,22 @@ func _rebuild_status() -> void:
 		return
 	_status_sig = sig
 	sync_status_box(status_box, e.status)
+	_fit_status()
 	UIK.prof_add("EnemyView._rebuild_status", _pt)
+
+
+## Con 7 o más estados las fichas se encogen (misma caja, más por fila) para que sigan en 2 filas sobre la mano
+## sin invadir a los enemigos vecinos.
+func _fit_status() -> void:
+	var n := 0
+	for k in e.status.keys():
+		if e.status[k] != 0 and DB.st.has(k):
+			n += 1
+	var sc := 1.0 if n <= 6 else (0.7 if n <= 10 else 0.55)
+	status_box.scale = Vector2(sc, sc)
+	status_box.size = Vector2(status_box.size.x if sc == 1.0 else _box_w / sc, 34)
+	status_box.pivot_offset = Vector2(status_box.size.x / 2.0, 0.0)
+	status_box.position.x = _box_w / 2.0 - status_box.size.x / 2.0
 
 
 ## Firma de lo que pintan las fichas de estado (las que se ven: valor distinto de 0 y estado conocido, en orden).

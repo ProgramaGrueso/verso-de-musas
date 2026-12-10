@@ -92,7 +92,6 @@ func _scenario(tag: String, nm: int, ids: Array, hand_n: int, ch: String, potion
 			for c in ev.status_box.get_children():
 				if not c.is_queued_for_deletion():
 					_check(c.get_global_rect().end.y <= lim + 1.0, "%s: ficha de estado de %s por debajo de la mano (y=%.0f)" % [tag, e.name, c.get_global_rect().end.y])
-					break
 	Nav.title()
 	await wait(0.3)
 
