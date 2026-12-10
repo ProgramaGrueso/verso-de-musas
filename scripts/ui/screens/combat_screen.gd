@@ -4,6 +4,7 @@ extends Control
 
 const HAND_CX := 635.0
 const HAND_W := 970.0
+const ENEMY_BASE_Y := 404.0    # base de la fila de enemigos (antes 420): deja 2 filas de estados sobre la mano
 const CARD_W := 168.0
 const CARD_H := 238.56
 const ARENA_POS := Vector2(0, 52)
@@ -358,7 +359,7 @@ func _build_player() -> void:
 	ltw.tween_property(lethal_box, "modulate", Color(1.35, 1.15, 1.15), 0.45).set_trans(Tween.TRANS_SINE)
 	ltw.tween_property(lethal_box, "modulate", Color(0.85, 0.85, 0.85), 0.45).set_trans(Tween.TRANS_SINE)
 	player_status = HFlowContainer.new()
-	player_status.position = Vector2(-5, 380)   # más ancha que la barra de PV: 6 fichas por fila, 12 estados caben en 2 filas sobre la mano
+	player_status.position = Vector2(-5, 364.0 + hp_h + 1.0)   # bajo el borde real de la barra de PV   # más ancha que la barra de PV: 6 fichas por fila, 12 estados caben en 2 filas sobre la mano
 	player_status.size = Vector2(350, 34)
 	player_status.alignment = FlowContainer.ALIGNMENT_CENTER
 	player_status.add_theme_constant_override("h_separation", 4)
@@ -446,14 +447,14 @@ func _build_hud() -> void:
 	discard_btn.pressed.connect(func(): Dlg.view_cards(tr("Pila de descarte"), C.discard, C))
 	ui_layer.add_child(discard_btn)
 	exhaust_btn = _pile_btn("exhaust", 60, tr("[b][color=#f0cf7a]Agotadas[/color][/b]\nSalen del combate. Clic para verlas."))
-	exhaust_btn.position = Vector2(1206, 548)
+	exhaust_btn.position = Vector2(1206, 554)
 	exhaust_btn.pressed.connect(func(): Dlg.view_cards(tr("Cartas agotadas"), C.exhaust, C))
 	ui_layer.add_child(exhaust_btn)
 	var ew := roundf(220.0 * minf(UIK.text_scale, 1.22))
 	var eh := roundf(54.0 * minf(UIK.text_scale, 1.15))
 	end_btn = Button.new()
 	end_btn.text = tr("Terminar turno (Y)")
-	end_btn.position = Vector2(1270.0 - ew, 534.0 - eh)
+	end_btn.position = Vector2(1270.0 - ew, 550.0 - eh)   # baja 16 px: deja sitio a 2 filas de estados del último enemigo
 	end_btn.custom_minimum_size = Vector2(ew, eh)
 	end_btn.size = Vector2(ew, eh)
 	end_btn.add_theme_font_override("font", UIK.font("title"))
@@ -1196,7 +1197,7 @@ func _update_player() -> void:
 
 ## Fichas de estado de la jugadora: 2 filas como mucho (escala mínima 0,8); lo que no cabe pasa a «+N».
 func _fit_player_status() -> void:
-	EnemyView.fit_status_box(player_status, 350.0, 170.0, 2, 0.8)
+	EnemyView.fit_status_box(player_status, 350.0, 170.0, 2, 0.7, 34.0)
 
 
 ## Vista previa: daño total anunciado por los enemigos y cuánto llegaría a tus PV con el Bloqueo actual.
@@ -1414,7 +1415,8 @@ func _layout_enemies() -> void:
 	for i in n:
 		var v: EnemyView = vis[i]
 		var cx := 500.0 + (i + 0.5) * slot
-		v.position = Vector2(cx - v.size.x / 2.0, 420.0 - v.size.y)
+		v.position = Vector2(cx - v.size.x / 2.0, ENEMY_BASE_Y - v.size.y)
+		v.set_slot_w(minf(slot - 8.0, 260.0))
 
 
 func _update_hud() -> void:
@@ -1470,11 +1472,24 @@ func _update_tip() -> void:
 		t = tr("Pulsa A (o Enter) para jugar · Y: Terminar turno · LB/RB: Cartas") if Meta.settings.confirm else tr("Y: Terminar turno · LB/RB: Cartas")
 	else:
 		t = tr("Elige carta con Stick / D-Pad / LB / RB · A: Seleccionar · Y: Terminar turno · R3: Inspeccionar")
+	# el texto se reparte entre el final de la primera fila de reliquias (Main, a la izquierda) y la esquina de «Acto…»
+	var left := 160.0
+	if Main.I != null and Main.I._tb_relics != null:
+		for r in Main.I._tb_relics.get_children():
+			if r is Control and not r.is_queued_for_deletion() and (r as Control).visible:
+				var rr: Rect2 = (r as Control).get_global_rect()
+				if rr.end.y > tipbar.position.y and rr.position.y < tipbar.position.y + tipbar.size.y:
+					left = maxf(left, rr.end.x + 10.0)
+	if not is_equal_approx(tipbar.position.x, left):
+		tipbar.position.x = left
+		tipbar.size.x = 940.0 - left
+		tipbar.text = ""   # fuerza el reajuste de la fuente
 	if tipbar.text != t:
 		tipbar.text = t
 		if t != "":
 			tipbar.remove_theme_font_size_override("font_size")   # fit_title solo baja: el texto largo anterior no debe dejarlo pequeño
-			UIK.fit_title(tipbar, 770.0, 11)
+			UIK.fit_title(tipbar, 940.0 - left - 10.0, 11)
+		tipbar.size.x = 940.0 - left   # la etiqueta crece con el texto largo antes de bajar la fuente
 	tipbar.visible = t != ""
 
 
@@ -1571,12 +1586,30 @@ func _discard_anim(v: CardView) -> void:
 	tw.chain().tween_callback(v.queue_free)
 
 
-func _card_target(i: int, n: int, v: CardView) -> Dictionary:
-	var off := i - (n - 1) / 2.0
+func _hand_span(n: int) -> Vector2:
+	## (centro, paso) de la mano: simétrica sobre HAND_CX; si su borde derecho llegaría al botón de fin de turno,
+	## primero se desplaza a la izquierda (hasta el contador de energía) y después se aprieta el abanico.
 	var step := 0.0
 	if n > 1:
 		step = minf(CARD_W - 6.0, (HAND_W - CARD_W) / (n - 1))
-	var cx := HAND_CX + off * step
+	var w := (n - 1) * step + CARD_W
+	var cxm := HAND_CX
+	var hi := (end_btn.position.x if end_btn != null else 1050.0) - 16.0   # 16: la esquina girada de la última carta
+	var lo := 132.0                                                      # a la derecha del contador de energía (22..118)
+	if cxm + w / 2.0 > hi:
+		var left := maxf(lo, hi - w)
+		if left + w > hi and n > 1:
+			step = (hi - left - CARD_W) / (n - 1)
+			w = (n - 1) * step + CARD_W
+		cxm = left + w / 2.0
+	return Vector2(cxm, step)
+
+
+func _card_target(i: int, n: int, v: CardView) -> Dictionary:
+	var off := i - (n - 1) / 2.0
+	var sp := _hand_span(n)
+	var step := sp.y
+	var cx := sp.x + off * step
 	var cy := 720.0 - 6.0 - CARD_H / 2.0 + absf(off) * absf(off) * 1.3
 	var rot := deg_to_rad(off * 2.2)
 	var scale_v := 1.0
@@ -1714,6 +1747,13 @@ func _input(ev: InputEvent) -> void:
 			_cancel_drag()
 		else:
 			_cancel_sel()
+
+
+## Cancela un gesto de carta a medias (pulsada o arrastrada); lo usa la inspección por teclado para que soltar el ratón después no juegue la carta.
+func cancel_gesture() -> void:
+	if _dragging:
+		_cancel_drag()
+	_press_card = null
 
 
 func _begin_drag(v: CardView) -> void:

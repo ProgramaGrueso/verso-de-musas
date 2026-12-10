@@ -21,6 +21,7 @@ const KEY_ACTIONS := [
 	["descarte", "Descarte", KEY_S],   # loc
 	["agotadas", "Agotadas", KEY_X],   # loc
 	["deshacer", "Deshacer la última carta", KEY_Z],   # loc
+	["inspeccionar", "Inspeccionar estados e intenciones", KEY_I],   # loc
 ]
 ## No se pueden asignar: navegación, confirmar/cancelar, 0–9 (elegir carta), F1, F11 y modificadores.
 const KEYS_RESERVED := [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_TAB, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE,
@@ -131,7 +132,7 @@ func _insp_collect(n: Node, out: Array) -> void:
 		_insp_collect(ch, out)
 
 
-func _insp_start() -> void:
+func _insp_start(keyboard := false) -> void:
 	var root: Node = self
 	if overlay_host.get_child_count() > 0:
 		root = overlay_host.get_child(overlay_host.get_child_count() - 1)
@@ -156,10 +157,12 @@ func _insp_start() -> void:
 	_insp_scr = current
 	_insp_stop_input_state()
 	_insp_show(best)
-	toast(tr("Inspeccionar: D-Pad / Stick mover · B o R3 salir"))
+	toast(tr("Inspeccionar: flechas mover · Esc o I salir") if keyboard else tr("Inspeccionar: D-Pad / Stick mover · B o R3 salir"))
 
 
 func _insp_stop_input_state() -> void:
+	if is_instance_valid(screen) and screen.has_method("cancel_gesture"):
+		screen.cancel_gesture()
 	_insp_sh = 0.0
 	_insp_sv = 0.0
 
@@ -209,6 +212,24 @@ func _insp_move(dir: Vector2) -> void:
 
 
 func _insp_input(ev: InputEvent) -> bool:
+	if ev is InputEventKey:
+		if ev.pressed and not ev.echo:
+			match ev.keycode:
+				KEY_LEFT:
+					_insp_move(Vector2.LEFT)
+				KEY_RIGHT:
+					_insp_move(Vector2.RIGHT)
+				KEY_UP:
+					_insp_move(Vector2.UP)
+				KEY_DOWN:
+					_insp_move(Vector2.DOWN)
+				KEY_I, KEY_ESCAPE, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
+					var cur = _insp_list[_insp_idx] if _insp_idx < _insp_list.size() else null
+					var rid: String = cur.get_meta("relic_id", "") if cur != null and is_instance_valid(cur) else ""
+					_insp_end()
+					if rid != "" and ev.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
+						Dlg.relic_info(rid)
+		return true
 	if ev is InputEventJoypadButton:
 		if not ev.pressed:
 			return true
@@ -462,6 +483,8 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 			_toggle_fullscreen()
 		elif ev.keycode == KEY_M and can_open_deck():
 			open_deck_dialog()
+		elif ev.keycode == KEY_I and not _insp_on and not (current in ["select", "title"]):
+			_insp_start(true)
 		elif ev.keycode in [KEY_H, KEY_F1] and overlay_host.get_child_count() == 0 and not (current in ["select"]):
 			Dlg.help()
 		elif ev.keycode == KEY_ESCAPE:
