@@ -112,19 +112,54 @@ func _rules() -> void:
 		Eng.play_card(C, b.uid, C.enemies[0])
 		ok(C.discard.has(b), "tinta_fugaz: la segunda se descarta (%s)" % id)
 	ok(hand == [0, 1], "tinta_fugaz: la primera roba 1 carta %s" % [hand])
+	_ink_floor(atk)
 	# Lengua Común
 	G = _new("lengua_comun", "irene")
 	ok(G.deck.filter(func(c): return c.up).size() == 3, "lengua_comun: 3 mejoradas")
 	for tier in ["normal", "elite", "boss"]:
 		ok(Eng.combat_reward(G, tier).cards.all(func(x): return x in DB.neutral), "lengua_comun: botín " + tier)
 	ok(RunGen.gen_shop(G).cards.all(func(x): return x.id in DB.neutral), "lengua_comun: tienda")
-	# Bolsa Llena
+	# Mecenazgo (id bolsa_llena)
 	var A := _new("bolsa_llena")
 	var B := _new("")
 	A.rs = B.rs
 	ok(A.gold == 250 and B.gold == 99, "bolsa_llena: oro inicial")
 	var ra := Eng.combat_reward(A, "normal")
 	ok(ra.cards.is_empty() and ra.gold == 2 * Eng.combat_reward(B, "normal").gold, "bolsa_llena: doble oro y sin cartas")
+
+
+## Tinta Fugaz no deja sin cartas: con 5 o menos en el combate (sin estados ni maldiciones) ya no Agota.
+func _ink_floor(atk: String) -> void:
+	for junk in [0, 8]:
+		for n in [7, 6, 5, 1]:
+			var C := _fight_with(_new("tinta_fugaz"), ["dockrat"])
+			C.draw = []
+			C.discard = []
+			var a := _give(C, atk)
+			for i in n - 1:   # repartidas entre mano, robo y descarte
+				[C.hand, C.draw, C.discard][i % 3].append(Eng.make_card(C.G, atk))
+			for i in junk:
+				C.discard.append(Eng.make_card(C.G, "wound" if i % 2 else "doubt"))
+			Eng.play_card(C, a.uid, C.enemies[0])
+			ok(C.exhaust.has(a) == (n > 5), "tinta_fugaz: con %d cartas y %d estorbos %s" % [n, junk, "Agota" if n > 5 else "no Agota"])
+	# 60 turnos jugando solo la primera carta: el mazo inicial baja hasta 5 y ahí se queda
+	for ch in DB.playable():
+		var G := _new("tinta_fugaz", ch)
+		G.deck = []
+		for i in 12:
+			G.deck.append(Eng.make_card(G, DB.starters[ch].filter(func(x): return DB.cards[x].type == "attack")[0]))
+		G.maxHp = 99999
+		G.hp = G.maxHp
+		var C := Eng.start_combat(G, ["dockrat"], {"tier": "normal"})
+		C.enemies[0].hp = 99999
+		for t in 60:
+			if not C.hand.is_empty() and C.over == "":
+				Eng.play_card(C, C.hand[0].uid, C.enemies[0])
+			if C.over == "":
+				Eng.end_player_turn(C)
+				Eng.enemy_phase_instant(C)
+		var left: int = (C.hand + C.draw + C.discard).filter(func(c): return c.id == G.deck[0].id).size()
+		ok(left == 5, "tinta_fugaz · %s: tras 60 turnos quedan 5 cartas (%d)" % [ch, left])
 
 
 ## Sin reto nada cambia y los ids raros no crean partida con reto.
@@ -171,6 +206,8 @@ func _sim(G, ids: Array, tier: String) -> void:
 			Eng.enemy_phase_instant(C)
 	if C.over == "":
 		capped += 1
+		var useful: Array = (C.hand + C.draw + C.discard).filter(func(c): return not (DB.cards[c.id].type in ["status", "curse"]))
+		print("  corte: %s · %s · %s: quedan %d cartas útiles, %d agotadas" % [id, G.char, "+".join(ids), useful.size(), C.exhaust.size()])
 	G.hp = G.maxHp
 
 

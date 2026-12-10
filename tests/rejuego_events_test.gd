@@ -51,6 +51,8 @@ func _init() -> void:
 		ok(ResourceLoader.exists("res://assets/bg/ev_%s.webp" % found[0].bg), "%s: fondo existente" % id)
 	await _extremes()
 	await _pacts()
+	_zero_gold()
+	_only_boss()
 	_save()
 	print("\nRESULTADO rejuego_events_test: %d comprobaciones, %d fallan" % [checks, fails])
 	quit(1 if fails else 0)
@@ -163,6 +165,34 @@ func _pacts() -> void:
 	# Sin pactos no cambia nada
 	G = _run()
 	ok(not G.has("pacts") and not _reward(G, "elite").has("notes"), "sin pactos no hay clave ni notas")
+
+
+## La deuda que se queda con 0 de oro no avisa; si cobra algo, sí.
+func _zero_gold() -> void:
+	for g in [0, 10]:
+		var G := _run()
+		Pacts.add(G, "deuda", 160)
+		var rew := {"gold": g, "cards": []}
+		Pacts.on_reward(G, "normal", rew)
+		ok(rew.gold == 0 and Pacts.value(G, "deuda") == 160 - g, "deuda: cobra %d" % g)
+		ok(rew.get("notes", []).is_empty() == (g == 0), "deuda: aviso con %d de oro %s" % [g, rew.get("notes", [])])
+
+
+## «El jefe final…» y «el próximo élite o jefe…» no alcanzan a sus acompañantes.
+func _only_boss() -> void:
+	for pact in ["jalea", "humo", "faro"]:
+		var G := _run(3)
+		Pacts.add(G, pact, 2)
+		var st: String = "weak" if pact == "humo" else "strength"
+		var C0 := Eng.start_combat(_run(3), ["queen", "drone"], {"tier": "boss"})
+		var C := Eng.start_combat(G, ["queen", "drone"], {"tier": "boss"})
+		ok(Eng.get_s(C.enemies[0], st) == Eng.get_s(C0.enemies[0], st) + 2, pact + ": afecta al jefe")
+		ok(C.enemies[1].status == C0.enemies[1].status, "%s: no afecta al súbdito %s" % [pact, C.enemies[1].status])
+	var G := _run(1)
+	Pacts.add(G, "faro", 2)
+	G["eliteTrait"] = {"enc": "sirena", "id": "escolta"}
+	var C := Eng.start_combat(G, ["sirena"], {"tier": "elite"})
+	ok(C.enemies.size() == 2 and Eng.get_s(C.enemies[0], "strength") == 2 and Eng.get_s(C.enemies[1], "strength") == 0, "faro: el élite sí, su escolta no")
 
 
 func _save() -> void:

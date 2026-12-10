@@ -27,7 +27,8 @@ func _ready() -> void:
 	_list = VBoxContainer.new()
 	_list.add_theme_constant_override("separation", 10)
 	col.add_child(_list)
-	_item("ui:gold", tr("%d de oro") % rew.gold, func(): Eng.gain_gold(G, rew.gold); Sfx.play("coin"))
+	if rew.gold > 0:   # una deuda puede quedarse con todo
+		_item("ui:gold", tr("%d de oro") % rew.gold, func(): Eng.gain_gold(G, rew.gold); Sfx.play("coin"))
 	if rew.potion != null:
 		var p: Dictionary = DB.potions[rew.potion]
 		_item("potion:" + rew.potion, "%s\n[font_size=16][color=#a79fc0]%s[/color][/font_size]" % [p.n, p.d], func():

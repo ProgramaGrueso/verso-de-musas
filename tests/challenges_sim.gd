@@ -9,7 +9,7 @@ func _favor(G) -> void:
 	super(G)
 
 
-## Bolsa Llena: el mazo solo crece en la tienda, así que el bot compra cartas antes que reliquias.
+## Mecenazgo (id bolsa_llena): el mazo solo crece en la tienda, así que el bot compra cartas antes que reliquias.
 func _shop(G) -> void:
 	if Challenges.active(G) == "bolsa_llena":
 		var sh := RunGen.gen_shop(G)

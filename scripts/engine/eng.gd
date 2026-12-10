@@ -1115,14 +1115,14 @@ static func play_card(C, uid: int, target = null) -> bool:
 	if cuts:
 		for e in living(C):
 			deal_to_enemy(C, e, cuts, {"noReflect": true})
+	if fleeting and C.over == "" and not living(C).is_empty():
+		draw_cards(C, 1)
 	if d.type == "power":
 		pass   # se consume
-	elif fleeting or d.flags.get("exhaust", false):
+	elif (fleeting and Challenges.ink_exhausts(C, inst)) or d.flags.get("exhaust", false):
 		exhaust_card(C, inst, true)
 	else:
 		C.discard.append(inst)
-	if fleeting and C.over == "" and not living(C).is_empty():
-		draw_cards(C, 1)
 	if living(C).is_empty() and C.over == "":
 		C.over = "win"
 	return true
