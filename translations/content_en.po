@@ -5495,6 +5495,126 @@ msgstr "Skill"
 msgid "Estado"
 msgstr "Status"
 
+#: data/cards_extra.json cards/zafiro_hungry_blade/name
+msgid "Hoja Sedienta"
+msgstr "Thirsty Blade"
+
+#: data/cards_extra.json cards/zafiro_wall_breaker/name
+msgid "Derribo de Muralla"
+msgstr "Rampart Breaker"
+
+#: data/cards_extra.json cards/zafiro_crimson_roar/name
+msgid "Rugido Escarlata"
+msgstr "Crimson Roar"
+
+#: data/cards_extra.json cards/zafiro_colossus_wrath/name
+msgid "Ira del Coloso"
+msgstr "Colossus Wrath"
+
+#: data/cards_extra.json cards/lia_sow_blades/name
+msgid "Siembra de Cuchillas"
+msgstr "Sow Shivs"
+
+#: data/cards_extra.json cards/lia_melt_arms/name
+msgid "Fundir Armas"
+msgstr "Smelt Arms"
+
+#: data/cards_extra.json cards/lia_chain_edges/name
+msgid "Encadenar Filos"
+msgstr "Chained Edges"
+
+#: data/cards_extra.json cards/lia_armory/name
+msgid "Sala de Armas"
+msgstr "Armory Hall"
+
+#: data/cards_extra.json cards/claudia_last_breath/name
+msgid "Último Suspiro"
+msgstr "Last Breath"
+
+#: data/cards_extra.json cards/claudia_paper_offering/name
+msgid "Ofrenda de Papel"
+msgstr "Paper Offering"
+
+#: data/cards_extra.json cards/claudia_somber_feast/name
+msgid "Banquete Sombrío"
+msgstr "Somber Feast"
+
+#: data/cards_extra.json cards/claudia_living_crypt/name
+msgid "Cripta Viviente"
+msgstr "Living Crypt"
+
+#: data/cards_extra.json cards/aurora_fleeting_glint/name
+msgid "Reflejo Fugaz"
+msgstr "Fleeting Glint"
+
+#: data/cards_extra.json cards/aurora_solar_dome/name
+msgid "Cúpula Solar"
+msgstr "Solar Dome"
+
+#: data/cards_extra.json cards/aurora_broken_prism/name
+msgid "Prisma Quebrado"
+msgstr "Broken Prism"
+
+#: data/cards_extra.json cards/aurora_sun_verdict/name
+msgid "Veredicto del Sol"
+msgstr "Sun Verdict"
+
+#: data/cards_extra.json cards/irene_brass_gag/name
+msgid "Mordaza de Latón"
+msgstr "Brass Gag"
+
+#: data/cards_extra.json cards/irene_bench_tuning/name
+msgid "Ajuste de Banco"
+msgstr "Bench Tuning"
+
+#: data/cards_extra.json cards/irene_mechanical_det/name
+msgid "Detonación Mecánica"
+msgstr "Mechanical Blast"
+
+#: data/cards_extra.json cards/irene_chain_mechanism/name
+msgid "Mecanismo de Cadena"
+msgstr "Chain Mechanism"
+
+#: data/cards_extra.json cards/selene_tide_relay/name
+msgid "Relevo de Mareas"
+msgstr "Tide Relay"
+
+#: data/cards_extra.json cards/selene_sunken_hollow/name
+msgid "Sima Cavada"
+msgstr "Sunken Hollow"
+
+#: data/cards_extra.json cards/selene_burst_pearl/name
+msgid "Perla Reventada"
+msgstr "Burst Pearl"
+
+#: data/cards_extra.json cards/selene_final_torrent/name
+msgid "Torrente Final"
+msgstr "Final Torrent"
+
+#: data/cards_extra.json cards/neu_chained_strike/name
+msgid "Golpe Encadenado"
+msgstr "Chained Strike"
+
+#: data/cards_extra.json cards/neu_bramble/name
+msgid "Zarzal"
+msgstr "Bramble"
+
+#: data/cards_extra.json cards/neu_fencing_step/name
+msgid "Paso de Esgrima"
+msgstr "Fencing Step"
+
+#: data/cards_extra.json cards/neu_red_iron/name
+msgid "Hierro al Rojo"
+msgstr "Iron at Red Heat"
+
+#: data/cards_extra.json cards/neu_slow_sap/name
+msgid "Savia Lenta"
+msgstr "Slow Sap"
+
+#: data/cards_extra.json cards/neu_war_harvest/name
+msgid "Cosecha de Guerra"
+msgstr "War Harvest"
+
 #~ msgid "Los enemigos infligen +3% de daño."
 #~ msgstr "Enemies deal +3% damage."
 
