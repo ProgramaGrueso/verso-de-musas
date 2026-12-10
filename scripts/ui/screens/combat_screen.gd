@@ -359,7 +359,7 @@ func _build_player() -> void:
 	ltw.tween_property(lethal_box, "modulate", Color(1.35, 1.15, 1.15), 0.45).set_trans(Tween.TRANS_SINE)
 	ltw.tween_property(lethal_box, "modulate", Color(0.85, 0.85, 0.85), 0.45).set_trans(Tween.TRANS_SINE)
 	player_status = HFlowContainer.new()
-	player_status.position = Vector2(-5, 380)   # más ancha que la barra de PV: 6 fichas por fila, 12 estados caben en 2 filas sobre la mano
+	player_status.position = Vector2(-5, 364.0 + hp_h + 1.0)   # bajo el borde real de la barra de PV   # más ancha que la barra de PV: 6 fichas por fila, 12 estados caben en 2 filas sobre la mano
 	player_status.size = Vector2(350, 34)
 	player_status.alignment = FlowContainer.ALIGNMENT_CENTER
 	player_status.add_theme_constant_override("h_separation", 4)
@@ -1197,7 +1197,7 @@ func _update_player() -> void:
 
 ## Fichas de estado de la jugadora: 2 filas como mucho (escala mínima 0,8); lo que no cabe pasa a «+N».
 func _fit_player_status() -> void:
-	EnemyView.fit_status_box(player_status, 350.0, 170.0, 2, 0.8)
+	EnemyView.fit_status_box(player_status, 350.0, 170.0, 2, 0.7, 34.0)
 
 
 ## Vista previa: daño total anunciado por los enemigos y cuánto llegaría a tus PV con el Bloqueo actual.
@@ -1747,6 +1747,13 @@ func _input(ev: InputEvent) -> void:
 			_cancel_drag()
 		else:
 			_cancel_sel()
+
+
+## Cancela un gesto de carta a medias (pulsada o arrastrada); lo usa la inspección por teclado para que soltar el ratón después no juegue la carta.
+func cancel_gesture() -> void:
+	if _dragging:
+		_cancel_drag()
+	_press_card = null
 
 
 func _begin_drag(v: CardView) -> void:

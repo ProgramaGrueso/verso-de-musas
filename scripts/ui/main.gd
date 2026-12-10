@@ -160,6 +160,8 @@ func _insp_start(keyboard := false) -> void:
 
 
 func _insp_stop_input_state() -> void:
+	if is_instance_valid(screen) and screen.has_method("cancel_gesture"):
+		screen.cancel_gesture()
 	_insp_sh = 0.0
 	_insp_sv = 0.0
 

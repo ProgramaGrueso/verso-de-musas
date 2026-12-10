@@ -33,6 +33,7 @@ var intent_box: Control
 var status_box: HFlowContainer
 var _view_w := 150.0   ## ancho de la vista
 var slot_w := 0.0
+var _name_size := 15
 const STATUS_MAX_H := 48.0
 var target_icon: Control
 var dying := false
@@ -142,6 +143,9 @@ func setup(p_e: Dictionary, k: float) -> void:
 	UIK.outlined(name_lbl, 5)
 	# nombres largos («Contramaestre Espectral» con 3 enemigos): la fuente baja antes de fijar el tamaño,
 	# así la etiqueta no crece por encima del ancho de la vista (el contorno también ocupa)
+	name_lbl.clip_text = true
+	name_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_name_size = name_lbl.get_theme_font_size("font_size")
 	UIK.fit_title(name_lbl, w - 10.0, 11)
 	# anclada a lo ancho de la vista: si su mínimo cambia al entrar en el árbol, Godot la recoloca a partir
 	# de las anclas (no se queda con un ancho mayor que la vista, como pasaba con size fijo)
@@ -281,8 +285,21 @@ func _fit_status() -> void:
 func set_slot_w(w: float) -> void:
 	if not is_equal_approx(slot_w, w):
 		slot_w = w
+		_fit_name()
 		if status_box != null and is_instance_valid(status_box):
 			_fit_status()
+
+
+## El nombre se ciñe al hueco del enemigo: primero baja la fuente (mínimo 11) y, si aun así no cabe, puntos suspensivos
+## (el tooltip y la inspección siguen dando el nombre entero).
+func _fit_name() -> void:
+	if name_lbl == null or not is_instance_valid(name_lbl):
+		return
+	var avail := minf((slot_w if slot_w > 0.0 else _view_w) - 8.0, _view_w)
+	name_lbl.offset_left = (_view_w - avail) / 2.0
+	name_lbl.offset_right = -(_view_w - avail) / 2.0
+	name_lbl.add_theme_font_size_override("font_size", _name_size)
+	UIK.fit_title(name_lbl, avail - 6.0, 10)
 
 
 ## Orden de las fichas: primero lo que cambia el daño de este turno, luego el resto en el orden del diccionario.

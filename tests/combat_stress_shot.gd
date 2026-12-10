@@ -155,6 +155,35 @@ func _scenario(tag: String, nm: int, ids: Array, hand_n: int, ch: String, potion
 					miss.append(k)
 			_check(more and miss.is_empty(), "%s: %s con %d estados: «+N» y los que cambian el daño visibles (faltan %s)" % [tag, e.name, e.status.size(), str(miss)])
 			_check(vis_keys.slice(0, 6) == must, "%s: %s orden por importancia %s" % [tag, e.name, str(vis_keys.slice(0, 6))])
+	# PV de la jugadora: ninguna ficha de estado suya toca la barra
+	var hp_r: Rect2 = cs.player_hp.get_global_rect()
+	for c in cs.player_status.get_children():
+		if c is Control and (c as Control).visible and not c.is_queued_for_deletion():
+			var cr: Rect2 = (c as Control).get_global_rect()
+			if hp_r.intersects(cr.grow(-1.0)):
+				_check(false, "%s: ficha de la jugadora tapa la barra de PV (%s vs %s)" % [tag, str(cr), str(hp_r)])
+				break
+	# nombres de enemigos: caben en su hueco, no se pisan entre sí ni tocan fichas ni barra propia
+	var name_boxes := []
+	for e in C.enemies:
+		var ev3: EnemyView = cs._enemy_view(e)
+		var nl: Label = ev3.name_lbl
+		var nb: Rect2 = nl.get_global_rect()
+		var nfont: Font = nl.get_theme_font("font")
+		var nfs := nl.get_theme_font_size("font_size")
+		var ntw := nfont.get_string_size(nl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, nfs).x
+		var ntxt := Rect2(nb.position.x + (nb.size.x - minf(ntw, nb.size.x)) / 2.0, nb.position.y, minf(ntw, nb.size.x), nb.size.y)
+		name_boxes.append([e.name, ntxt, nb])
+		_check(ntw <= nb.size.x + 1.0 or (nl.clip_text and nl.text_overrun_behavior == TextServer.OVERRUN_TRIM_ELLIPSIS), "%s: nombre «%s» cabe en su caja (%.0f de %.0f, fuente %d)" % [tag, e.name, ntw, nb.size.x, nfs])
+		for c in ev3.status_box.get_children():
+			if c is Control and (c as Control).visible and not c.is_queued_for_deletion() and ntxt.intersects((c as Control).get_global_rect().grow(-1.0)):
+				_check(false, "%s: nombre «%s» pisa una ficha" % [tag, e.name])
+				break
+		if ev3.hp_bar.get_global_rect().intersects(ntxt.grow(-1.0)):
+			_check(false, "%s: nombre «%s» pisa su barra de PV" % [tag, e.name])
+	for i in name_boxes.size():
+		for j in range(i + 1, name_boxes.size()):
+			_check(not name_boxes[i][1].intersects(name_boxes[j][1]), "%s: nombres «%s» y «%s» no se pisan (%s / %s)" % [tag, name_boxes[i][0], name_boxes[j][0], str(name_boxes[i][1]), str(name_boxes[j][1])])
 	# botón de fin de turno y contadores: ninguna carta los tapa y el texto cabe entero
 	_hand_checks(cs, tag)
 	if relics > 0:
@@ -198,6 +227,20 @@ func _tip_checks(cs: CombatScreen, tag: String) -> void:
 	cs.pending = null
 	cs.sel_uid = -1
 	Meta.settings["confirm"] = true
+
+
+func _longest_names(n: int) -> Array:
+	## ids de los n enemigos normales con el nombre más largo en el idioma actual (ES o EN)
+	var arr := []
+	for id in DB.enemies.keys():
+		var d: Dictionary = DB.enemies[id]
+		if d.get("tier", "normal") in ["normal", "elite"]:
+			arr.append([str(d.name).length(), id])
+	arr.sort_custom(func(a, b): return a[0] > b[0])
+	var out := []
+	for i in mini(n, arr.size()):
+		out.append(arr[i][1])
+	return out
 
 
 func _poly(c: Control) -> PackedVector2Array:
@@ -304,6 +347,10 @@ func _ready() -> void:
 	await _scenario("pot3_3en_mano7", 0, ["dockrat", "jelly", "crab"], 7, "irene", 3, 8, 3)
 	await _scenario("pot2_5en_mano10", 5, ["dockrat", "jelly", "crab", "ghostpirate", "minicrab"], 10, "irene", 2, 12, 3)
 	await _pause_checks()
+	var longest := _longest_names(5)
+	await _scenario("100_5en_nombres_largos", 8, longest, 10, "claudia", 1, 4, 5)
+	for ps in [1, 4, 6, 10]:
+		await _scenario("100_pl%dest" % ps, 8, ["wasp", "drone"], 7, "claudia", 2, ps, 2)
 	for rn in [7, 10, 15]:
 		await _scenario("100_%drel_pista" % rn, 8, ["wasp", "drone"], 7, "claudia", 2, 2, 2, rn)
 	for hn in [5, 7, 10]:
@@ -314,6 +361,9 @@ func _ready() -> void:
 		await _scenario("130_%dx%d_enemigo12est" % [w.x, w.y], 8, ["wasp", "drone", "drone", "nurse"], 10, "claudia", 1, 12, 12)
 		for hn in [5, 7, 10]:
 			await _scenario("130_%dx%d_mano%d_4en_6est" % [w.x, w.y, hn], 8, ["wasp", "drone", "drone", "nurse"], hn, "claudia", 1, 4, 6)
+		await _scenario("130_%dx%d_5en_nombres_largos" % [w.x, w.y], 8, longest, 10, "claudia", 1, 4, 5)
+		for ps in [1, 4, 6, 10]:
+			await _scenario("130_%dx%d_pl%dest" % [w.x, w.y, ps], 8, ["wasp", "drone"], 7, "claudia", 2, ps, 2)
 		for rn in [7, 10, 15]:
 			await _scenario("130_%dx%d_%drel_pista" % [w.x, w.y, rn], 8, ["wasp", "drone"], 7, "claudia", 2, 2, 2, rn)
 		await _scenario("130_%dx%d_5en_5est_mano10" % [w.x, w.y], 8, ["wasp", "drone", "drone", "nurse", "drone"], 10, "irene", 2, 4, 5)
