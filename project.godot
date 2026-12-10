@@ -48,7 +48,7 @@ locale/fallback="es"
 [importer_defaults]
 
 texture={
-"compress/lossy_quality": 0.9,
+"compress/lossy_quality": 0.8,
 "compress/mode": 1,
 "mipmaps/generate": false
 }
