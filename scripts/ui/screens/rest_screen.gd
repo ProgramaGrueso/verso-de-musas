@@ -39,7 +39,8 @@ func _ready() -> void:
 		b1.disabled = true
 		ref.b2.disabled = true
 		await get_tree().create_timer(0.5).timeout
-		done.call())
+		if is_inside_tree():
+			done.call())
 	row.add_child(b1)
 	if Eng.has_relic(G, "reloj_roto"):
 		b1.disabled = true
@@ -51,15 +52,22 @@ func _ready() -> void:
 		ref.b1.disabled = true
 		ref.b2.disabled = true
 		var pick: Array = await Dlg.pick_cards({"title": tr("Elige una carta para mejorar"), "sub": tr("Pasa el ratón (o el foco) por una carta para ver al lado cómo queda mejorada."), "upgradePreview": true, "cards": cands, "n": 1, "cancel": tr("Cancelar"), "confirmLabel": tr("Mejorar")})
+		if not is_inside_tree():
+			return
 		if pick.is_empty():
 			ref.b1.disabled = Eng.has_relic(G, "reloj_roto")
 			ref.b2.disabled = not G.deck.any(func(c): return Eng.can_upgrade(c))
 			return
-		var c = G.deck.filter(func(x): return x.uid == pick[0].uid)[0]
+		var found: Array = G.deck.filter(func(x): return x.uid == pick[0].uid)
+		if found.is_empty():
+			done.call()
+			return
+		var c = found[0]
 		c.up = true
 		Sfx.play("buff")
 		await Dlg.view_cards(tr("¡Carta mejorada!"), [c])
-		done.call())
+		if is_inside_tree():
+			done.call())
 	row.add_child(b2)
 	ref.b1 = b1
 	ref.b2 = b2

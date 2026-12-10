@@ -9,6 +9,9 @@ var seed_txt := ""
 var _bg: TextureRect
 var _panel: VBoxContainer
 var _nm_box: VBoxContainer
+var _nm_list: Control            # panel con los efectos acumulados de la Pesadilla elegida (o null)
+const NM_LIST_W := 430.0
+const NM_LIST_BOTTOM := 590.0
 var _avatars := {}
 var _go: Button
 var _mid: HBoxContainer
@@ -308,17 +311,71 @@ func _render_nm() -> void:
 		up.focus_neighbor_left = dn.get_path()
 		for x in [dn, up]:
 			(x as Control).focus_neighbor_bottom = _avatars[pick].get_path()
-		var fx := ("[b]%s[/b] %s%s" % [tr("Nv.%d") % nm, DB.nm_texts[nm], (" [i]%s[/i]" % tr("(y los niveles anteriores)")) if nm > 1 else ""]) if nm > 0 else tr("Nivel disponible para %s: hasta %d.") % [m.name, nm_max]
-		var r := UIK.rich(fx, 17, Color("#ece6ff"))
-		r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		r.custom_minimum_size = Vector2(640, 0)
-		_nm_box.add_child(r)
+		if nm == 0:
+			var r := UIK.rich(tr("Nivel disponible para %s: hasta %d.") % [m.name, nm_max], 17, Color("#ece6ff"))
+			r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			r.custom_minimum_size = Vector2(640, 0)
+			_nm_box.add_child(r)
+		# con Pesadilla > 0 los efectos (todos los acumulados) los lista el panel de la derecha, que no choca
+		# con la fila de avatares
 	else:
 		var no_nm := UIK.label(tr("Termina el juego con %s para desbloquear su Pesadilla") % m.name, 16, UIK.DIM)
 		no_nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		no_nm.custom_minimum_size = Vector2(640, 0)
 		_nm_box.add_child(no_nm)
+	_render_nm_list()
 	_refocus_in(_nm_box, had)
+
+
+## Panel de la derecha con TODOS los efectos acumulados del nivel elegido, uno por línea: el del propio nivel
+## en dorado y negrita, los anteriores en tono tenue (se ve qué añade este paso y qué arrastra). Solo existe
+## con Pesadilla > 0; la fuente cede hasta caber entre el borde superior y la fila de botones.
+func _render_nm_list() -> void:
+	if _nm_list != null and is_instance_valid(_nm_list):
+		remove_child(_nm_list)
+		_nm_list.queue_free()
+	_nm_list = null
+	if nm <= 0 or not DB.characters[pick].implemented or nm > Meta.nm_unlocked(pick):
+		return
+	var pn := PanelContainer.new()
+	pn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pn.add_theme_stylebox_override("panel", UIK.stylebox(Color("#0a0714", 0.82), Color("#6b4fa0"), 2, 12, 0))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(UIK.label(tr("Efectos acumulados"), 18, Color("#caa5ff"), "bold"))
+	var lines := PackedStringArray()
+	for i in range(1, mini(nm, DB.nm_texts.size() - 1) + 1):
+		var txt := str(DB.nm_texts[i])
+		if i == nm:
+			lines.append("[b][color=#f0cf7a]%s[/color] %s[/b]" % [tr("Nv.%d") % i, txt])
+		else:
+			lines.append("[color=#c4bbdc]%s %s[/color]" % [tr("Nv.%d") % i, txt])
+	var r := UIK.rich("\n".join(lines), 15, Color("#ece6ff"))
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	r.custom_minimum_size = Vector2(NM_LIST_W - 28, 0)
+	v.add_child(r)
+	pn.add_child(v)
+	pn.position = Vector2(1280 - NM_LIST_W - 24, 70)
+	pn.size = Vector2(NM_LIST_W, 0)
+	add_child(pn)
+	_nm_list = pn
+	_fit_nm_list.call_deferred(pn, r)
+
+
+func _fit_nm_list(pn: PanelContainer, r: RichTextLabel) -> void:
+	for step in 6:
+		await get_tree().process_frame
+		if not is_instance_valid(pn) or not is_instance_valid(r) or not is_inside_tree():
+			return
+		pn.size.y = 0.0
+		if pn.position.y + pn.get_combined_minimum_size().y <= NM_LIST_BOTTOM:
+			return
+		var fs: int = r.get_theme_font_size("normal_font_size")
+		if fs <= 11:
+			return
+		r.add_theme_font_size_override("normal_font_size", fs - 1)
+		r.add_theme_font_size_override("bold_font_size", fs - 1)
 
 
 func _render_toggle() -> void:
