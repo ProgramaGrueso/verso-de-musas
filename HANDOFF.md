@@ -1,3 +1,23 @@
+# ESTADO DE LA OLEADA 4 (2026-12-09, parada por límite de uso)
+
+Petición de Juan: «sigue hasta terminar y avísame cuando esté listo». Solo commits locales, sin push.
+
+**Integrado en `mejoras-w4`:** arte, peso, 30 cartas, sus nombres en inglés y arreglos del motor.
+
+**Sin integrar:**
+- `w4-combate` (4cdd526): tercera revisión sin terminar. Aclarar por qué `ui_layout_test -- only combat` bajó de 892 a 438 comprobaciones.
+- `w4-pantallas` (341a97b): revisión sin terminar. Nombres de carta recortados en el compendio, sin confirmar.
+- `w4-rejuego` (9493b43): revisión sin terminar; nadie ha visto los retos en pantalla. El reto «Bolsa Llena» se llama igual que un modificador de `daily.gd:9`: cambiarlo.
+- `w4-balance` (3847d60 o posterior): fase 2 a medias, mirar `git status` en su worktree. En la fase 1: Claudia 45,9 %, Zafiro 16,9 %; meta, 15 puntos o menos.
+- `w4-union` (worktree `textos`): une todo lo anterior salvo balance, con las traducciones (revisadas). Falta cambiar «Iron at Red Heat» por «Glowing Iron».
+- `w4-peso`: descartada, no integrar.
+
+**Después:** integrar lo aprobado, balance y su revisión, revisión final (suite completa, soak, tamaño del .pck, capturas en inglés) y `ENTREGA.md`.
+
+**Tests:** `XDG_DATA_HOME=$(mktemp -d) timeout 400 godot --headless --path <worktree> --script tests/run_traces.gd`; `soak_test` solo como escena. Worktree nuevo: antes `--import`.
+
+---
+
 # HANDOFF · Verso de Musas · cierre de la noche 2026-11-19/20
 
 Proyecto: `/home/juang/projects/IngenieriaInversa/VersoDeMusas-w2` (Godot 4.7.2), rama `ccr-a7209c0c-soukyo`.
