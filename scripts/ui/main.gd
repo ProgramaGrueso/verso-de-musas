@@ -22,9 +22,9 @@ const KEY_ACTIONS := [
 	["agotadas", "Agotadas", KEY_X],   # loc
 	["deshacer", "Deshacer la última carta", KEY_Z],   # loc
 ]
-## No se pueden asignar: navegación, confirmar/cancelar, 1–9 (elegir carta), F1, F11 y modificadores.
+## No se pueden asignar: navegación, confirmar/cancelar, 0–9 (elegir carta), F1, F11 y modificadores.
 const KEYS_RESERVED := [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_TAB, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE,
-	KEY_ESCAPE, KEY_F1, KEY_F11, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9,
+	KEY_ESCAPE, KEY_F1, KEY_F11, KEY_0, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9,
 	KEY_SHIFT, KEY_CTRL, KEY_ALT, KEY_META, KEY_CAPSLOCK, KEY_NUMLOCK, KEY_BACKSPACE, KEY_UNKNOWN]
 ## Tope del tamaño del texto al construir ciertas pantallas (vacío: combate, eventos y el resto escalan hasta 130 %).
 const SCREEN_MAX_TEXT_SCALE := {}
@@ -483,12 +483,54 @@ static func key_default(id: String) -> int:
 	return KEY_NONE
 
 
+## Teclas efectivas de todas las acciones (id -> tecla), con el perfil guardado ya saneado: una tecla reservada (p. ej.
+## el 0 de un perfil antiguo) se descarta y la acción vuelve a su tecla por defecto, salvo que otra acción ya la use;
+## en ese caso (o si dos acciones acabarían con la misma) se le busca la primera tecla por defecto libre. Cada acción
+## queda con una tecla única y se conservan las demás elecciones del jugador.
+static func resolved_keys(saved) -> Dictionary:
+	var out := {}
+	var used := {}
+	var pending := []
+	# 1) elecciones válidas del perfil (en orden de acciones: la primera que reclama una tecla se la queda)
+	for a in KEY_ACTIONS:
+		var k := -1
+		if saved is Dictionary and saved.has(a[0]):
+			k = int(saved[a[0]])
+		if k >= 0 and not (k in KEYS_RESERVED) and k != KEY_NONE and not used.has(k):
+			out[a[0]] = k
+			used[k] = true
+		elif k < 0:
+			pending.append(a)   # sin elección: tecla por defecto, si sigue libre
+		else:
+			pending.append(a)   # elección inválida o repetida
+	# 2) el resto recibe su tecla por defecto si está libre
+	var left := []
+	for a in pending:
+		if not used.has(a[2]):
+			out[a[0]] = a[2]
+			used[a[2]] = true
+		else:
+			left.append(a)
+	# 3) conflicto con la de defecto (otra acción la reclamó): la primera tecla por defecto de otra acción que nadie use,
+	#    y si no queda ninguna, una letra libre
+	var spare := []
+	for a in KEY_ACTIONS:
+		spare.append(a[2])
+	spare.append_array([KEY_A, KEY_B, KEY_C, KEY_F, KEY_G, KEY_H, KEY_V, KEY_Y])
+	for a in left:
+		for k in spare:
+			if not used.has(k) and not (k in KEYS_RESERVED):
+				out[a[0]] = k
+				used[k] = true
+				break
+	return out
+
+
 ## Tecla que usa ahora la acción `id` (la elegida en Opciones o la de defecto).
 static func key_of(id: String) -> int:
 	var m = Meta.settings.get("keys", {})
-	if m is Dictionary and m.has(id):
-		return int(m[id])
-	return key_default(id)
+	var r := resolved_keys(m)
+	return int(r.get(id, key_default(id)))
 
 
 static func key_name(id: String) -> String:

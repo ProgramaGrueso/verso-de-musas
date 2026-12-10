@@ -358,8 +358,8 @@ func _build_player() -> void:
 	ltw.tween_property(lethal_box, "modulate", Color(1.35, 1.15, 1.15), 0.45).set_trans(Tween.TRANS_SINE)
 	ltw.tween_property(lethal_box, "modulate", Color(0.85, 0.85, 0.85), 0.45).set_trans(Tween.TRANS_SINE)
 	player_status = HFlowContainer.new()
-	player_status.position = Vector2(40, 386)
-	player_status.size = Vector2(260, 34)
+	player_status.position = Vector2(-5, 380)   # más ancha que la barra de PV: 6 fichas por fila, 12 estados caben en 2 filas sobre la mano
+	player_status.size = Vector2(350, 34)
 	player_status.alignment = FlowContainer.ALIGNMENT_CENTER
 	player_status.add_theme_constant_override("h_separation", 4)
 	player_status.add_theme_constant_override("v_separation", 3)
@@ -484,8 +484,8 @@ func _build_hud() -> void:
 	ui_layer.add_child(undo_btn)
 	var tip_h := roundf(34.0 * UIK.text_scale)
 	tipbar = UIK.label("", 18, Color.WHITE, "bold", HORIZONTAL_ALIGNMENT_CENTER)
-	tipbar.position = Vector2(160, 62)
-	tipbar.size = Vector2(960, tip_h)
+	tipbar.position = Vector2(160, 62)   # 160..940: deja libre la esquina derecha para «Acto…» y la línea «Reto: …»
+	tipbar.size = Vector2(780, tip_h)
 	UIK.outlined(tipbar, 6)
 	ui_layer.add_child(tipbar)
 
@@ -540,6 +540,23 @@ func _living() -> Array:
 
 func _sleep(secs: float) -> void:
 	await UIK.sleep(self, secs)
+	# con el menú de pausa abierto el combate no avanza (el temporizador del motor no se detiene con el overlay)
+	while _running and _pause_open():
+		await get_tree().process_frame
+
+
+## La pantalla se cerró (o el combate se vació) mientras una corrutina esperaba.
+func _gone() -> bool:
+	return not _running or C.is_empty()
+
+
+func _pause_open() -> bool:
+	if Main.I == null or Main.I.overlay_host == null:
+		return false
+	for o in Main.I.overlay_host.get_children():
+		if o.has_meta("pause"):
+			return true
+	return false
 
 
 func _enemy_view(e) -> EnemyView:
@@ -1170,10 +1187,16 @@ func _update_player() -> void:
 	if st_sig != _pl_status_sig:
 		_pl_status_sig = st_sig
 		EnemyView.sync_status_box(player_status, C.pl.status)
+		_fit_player_status()
 	var low: bool = float(G.hp) / G.maxHp <= 0.3 and G.hp > 0
 	vignette.visible = low
 	_update_incoming()
 	UIK.prof_add("CS._update_player", _pt)
+
+
+## Fichas de estado de la jugadora: 2 filas como mucho (escala mínima 0,8); lo que no cabe pasa a «+N».
+func _fit_player_status() -> void:
+	EnemyView.fit_status_box(player_status, 350.0, 170.0, 2, 0.8)
 
 
 ## Vista previa: daño total anunciado por los enemigos y cuánto llegaría a tus PV con el Bloqueo actual.
@@ -1450,7 +1473,8 @@ func _update_tip() -> void:
 	if tipbar.text != t:
 		tipbar.text = t
 		if t != "":
-			UIK.fit_title(tipbar, 940.0, 12)
+			tipbar.remove_theme_font_size_override("font_size")   # fit_title solo baja: el texto largo anterior no debe dejarlo pequeño
+			UIK.fit_title(tipbar, 770.0, 11)
 	tipbar.visible = t != ""
 
 
@@ -1534,6 +1558,11 @@ func _sync_hand_next_frame() -> void:
 func _discard_anim(v: CardView) -> void:
 	if v == _drag_view:
 		_drag_view = null
+	if v.has_meta("lay_tw"):
+		var old = v.get_meta("lay_tw")
+		if old is Tween and old.is_valid():
+			old.kill()
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var tw := v.create_tween().set_parallel(true)
 	var dest := discard_btn.position + discard_btn.size / 2.0 - v.size / 2.0
 	tw.tween_property(v, "position", dest, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -1668,7 +1697,7 @@ func _input(ev: InputEvent) -> void:
 		var mp := get_viewport().get_mouse_position()
 		if not _dragging and _press_pos.distance_to(mp) > 14.0 and is_instance_valid(_press_card):
 			_begin_drag(_press_card)
-		if _dragging and _drag_view != null:
+		if _dragging and _drag_view != null and is_instance_valid(_drag_view):
 			_drag_view.position = mp - _drag_view.size / 2.0
 			var tgt = _enemy_at(mp)
 			_highlight_target(tgt)
@@ -1751,7 +1780,13 @@ func _end_drag() -> void:
 	_dragging = false
 	_drag_view = null
 	_highlight_target(null)
-	if v == null or not is_instance_valid(v):
+	if v == null or not is_instance_valid(v) or busy or C.over != "":
+		# la carta arrastrada ya no existe (se descartó) o el combate está resolviendo algo: se limpia el gesto
+		for e in C.enemies:
+			var ev0 := _enemy_view(e)
+			if ev0:
+				ev0.set_target_ok(pending != null and e.hp > 0)
+		_layout_hand(true)
 		return
 	var inst: Dictionary = v.inst
 	var d := Eng.card_def(inst)
@@ -1901,12 +1936,17 @@ func _on_potion(slot: int) -> void:
 
 
 func _use_potion_now(slot: int, target) -> void:
+	if _dragging:
+		_cancel_drag()
+	_press_card = null
 	busy = true
 	_undo = {}
 	_play_sfx("potion")
 	Eng.use_potion(C, slot, target)
 	_render_all()
 	await _sleep(0.35)
+	if _gone():
+		return
 	if await _check_end():
 		return
 	busy = false
@@ -2067,8 +2107,8 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 	if Main.I.overlay_host.get_child_count() > 0 or busy or C.over != "":
 		return
 	var k: int = ev.keycode
-	if k >= KEY_1 and k <= KEY_9:
-		var idx := k - KEY_1
+	if (k >= KEY_1 and k <= KEY_9) or k == KEY_0:
+		var idx := 9 if k == KEY_0 else k - KEY_1   # la décima carta lleva el 0 (ver num_key)
 		if idx < C.hand.size():
 			_on_card_click(C.hand[idx])
 		get_viewport().set_input_as_handled()
@@ -2192,6 +2232,8 @@ func _play_now(inst: Dictionary, target) -> void:
 	sprite.play(_anim_for(d))
 	if d.type == "attack" or d.fx.get("ostyHit", 0):
 		await _sleep(0.26 if (not Eng.is_x(d.cost) and d.cost >= 2) else 0.18)
+		if _gone():
+			return
 	if not Eng.play_card(C, inst.uid, target):
 		busy = false
 		_undo = {}
@@ -2206,8 +2248,12 @@ func _play_now(inst: Dictionary, target) -> void:
 		_play_sfx("buff")
 	_render_all()
 	await _sleep(0.26)
+	if _gone():
+		return
 	if C.prompt != null:
 		await _handle_prompt()
+		if _gone():
+			return
 	if await _check_end():
 		return
 	busy = false
@@ -2229,6 +2275,9 @@ func _handle_prompt() -> void:
 func _end_turn() -> void:
 	if C.is_empty() or busy or C.over != "" or C.prompt != null:
 		return
+	if _dragging:
+		_cancel_drag()   # fin de turno con una carta en la mano del ratón: se suelta
+	_press_card = null
 	_cancel_sel()
 	busy = true
 	_hold_process(1.0)
@@ -2243,7 +2292,7 @@ func _end_turn() -> void:
 	_play_sfx("enemyTurn")
 	await _sleep(0.8)
 	for e in C.enemies.duplicate():
-		if C.is_empty():
+		if _gone():
 			return
 		if e.hp <= 0 or C.over != "":
 			continue
@@ -2256,9 +2305,13 @@ func _end_turn() -> void:
 			else:
 				ev.act_buff()
 		await _sleep(0.28 if atk else 0.2)
+		if _gone():
+			return   # «Guardar y salir» desde la pausa a mitad del turno enemigo: la pantalla ya no existe
 		Eng.run_enemy_turn(C, e)
 		_render_all()
 		await _sleep((it.get("hits", 1) * 0.26 + 0.28) if atk else 0.38)
+		if _gone():
+			return
 		if C.over != "":
 			break
 	if C.is_empty():
@@ -2288,6 +2341,8 @@ func _check_end() -> bool:
 		_play_sfx("win")
 		_banner(tr("¡Victoria!"))
 		await _sleep(1.1)
+		if _gone():
+			return true
 		_finish_win()
 	else:
 		# ids, no nombres: el historial se lee luego en el idioma activo (DB.death_by_text)
@@ -2312,6 +2367,8 @@ func _check_end() -> bool:
 			if _running:
 				_play_sfx("lose"))
 		await _sleep(2.3)
+		if _gone():
+			return true
 		Nav.game_over()
 	return true
 
