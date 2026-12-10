@@ -89,7 +89,8 @@ Salida real (extracto):
     elite_variants_test   2554 comprobaciones, 0 fallan
     engine_fixes_test     185 comprobaciones, 0 fallan
     content_loc_test      4826 comprobaciones, 0 fallan
-    ui_layout ES 100/130  2066 ok, 0 fallan / 2046 ok, 0 fallan
+    ui_layout ES 100/130  2066 ok, 0 fallan / 2046 ok, 0 fallan (lanzado con el guion ui.sh de la revisión; el guion suite.sh falló
+                          por espacios en el nombre del log: rc=1 en suite_out.txt, así que estas cifras son de ui_out.txt)
     ui_layout EN 100/130  2055 ok, 0 fallan / 2035 ok, 0 fallan
     combat_stress ES/EN   1352 ok, 0 fallan / 1400 ok, 0 fallan (el EN solo se vio en sesión; no quedó log)
     shop_relics 100/130   44 ok, 0 fallan / 44 ok, 0 fallan
@@ -109,9 +110,19 @@ Medido en el repo principal después de `git merge --no-ff w4-peso3` y de `tools
 - Humo: `VersoDeMusas.x86_64 --headless --quit-after 600` con `XDG_DATA_HOME` temporal: rc=0, 0 `SCRIPT ERROR`. Un aviso al
   cerrar: `ERROR: 2 resources still in use at exit`.
 - run_traces: 350 ok, 0 fallan de 350. muse_mem_test: 13 ok, 0 fallan. muse_async_test: 163 ok, 0 fallan.
-- ui_layout ES 100 %: 2062 ok, 0 fallan. Son 4 menos que los 2066 de `e183508`; no está explicado.
-- ui_layout ES 130, EN 100 y EN 130 se repitieron aparte: `suite.sh` falló por espacios en el nombre del log (rc=1, no
-  llegaron a ejecutarse). Según el orquestador, la repetición dio 0 fallos; no lo he vuelto a comprobar.
+- ui_layout, mismos argumentos que en `e183508` (`scale 1.0`, `scale 1.3`, `lang en scale 1.0`, `lang en scale 1.3`),
+  cada uno con su perfil temporal. Ejecutado en el repo principal:
+  - ES 100 %: 2062 ok, 0 fallan (4 ejecuciones: la primera y 3 repeticiones; siempre 2062).
+  - ES 130 %: 2042 ok, 0 fallan.
+  - EN 100 %: 2055 ok, 0 fallan.
+  - EN 130 %: 2035 ok, 0 fallan.
+- Frente a `e183508`: ES 100 % pasó de 2066 a 2062, y ES 130 % de 2046 a 2042. EN 100 % y EN 130 % no cambian (2055 y 2035).
+  Al repetir ES 100 % en la copia de `e183508` (`final2/copia`) dio 2062 en 3 de 3 repeticiones, no 2066. La copia da 2066
+  solo en la ejecución original. Así que el 2066 no se reproduce con esa copia hoy.
+- Causa: no encontrada. Lo medido: el número es estable dentro de cada sesión (3 de 3 en el repo y 3 de 3 en la copia)
+  y cambia entre sesiones (la copia dio 2066 una vez y 2062 después). La prueba usa la fecha del sistema para el calendario
+  diario (`scripts/engine/daily.gd`, `tests/ui_layout_test.gd` línea 291), así que es posible una dependencia de fecha u
+  hora. No lo he comprobado. No instrumenté el test: fuera de alcance del encargo.
 - Logs: `/tmp/claude-1000/s/114535013320/scratchpad/integracion_peso/`.
 
 ## Decisiones tuyas
