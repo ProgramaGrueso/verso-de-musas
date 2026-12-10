@@ -171,7 +171,7 @@ BALANCE = {
         # Élites base: hoy son gratis (0-6%); se suben a la banda 8-12%.
         # Fase 4 (Agente E, ronda 5): con el pool podado los élites bajaron a 7 % de derrotas; +8 % PV a los 6 más flojos
         # (ronda 6: treant y royalguard +5 %).
-        "chainwarden": {"hp": [78, 82], "moves": {"chain": {"dmg": 11}, "lash": {"dmg": 6}}},
+        "chainwarden": {"hp": [72, 76], "moves": {"chain": {"dmg": 11}, "lash": {"dmg": 6}}},
         "tentacle": {"hp": [96, 100], "moves": {"whip": {"dmg": 18}, "drain": {"dmg": 11}, "drown": {"dmg": 9}}},
         "treant": {"hp": [125, 129], "moves": {"slam": {"dmg": 23}, "splinter": {"dmg": 9}}},
         "stag": {"hp": [123, 127], "moves": {"gore": {"dmg": 22}, "gallop": {"dmg": 13}}},
@@ -219,6 +219,18 @@ BALANCE = {
     "nm_base": NM_BASE,
     "nm": NM_ROWS,
     "nm_texts": NM_TEXTS,
+}
+
+# Rejuego · variantes de élite (solo DB.extra). RunGen sortea entre «sin variante» y las de su acto; Eng las aplica al
+# empezar el combate. Se ven en el primer turno: estados en la ficha del élite o un acompañante con su intención.
+# hp: multiplicador de PV del élite (compensa el rasgo) · status: estados iniciales · with: acompañantes · not: élites que no la usan.
+BALANCE["elite_traits"] = {
+    "escolta": {"act": 1, "hp": 0.86, "with": ["dockrat"]},
+    "erizado": {"act": 1, "hp": 0.88, "status": {"thorns": 1}},
+    "rebrote": {"act": 2, "hp": 0.84, "status": {"rebrote": 4}},
+    "vivero": {"act": 2, "hp": 0.86, "with": ["sprout"], "not": ["rootwarden"]},
+    "encerado": {"act": 3, "hp": 0.86, "status": {"encerado": 7}},
+    "impaciente": {"act": 3, "hp": 0.92, "status": {"impaciencia": 3}},
 }
 
 # Fase 4 · Jefes con fases (solo DB.extra): al bajar de «at»% de PV el jefe entra en fase 2 una sola vez,
@@ -312,6 +324,42 @@ CARD_TUNING = {
     "selene_maremoto": {"cost": 1, "up": {"cost": 0}},
     # Claudia (ronda 3): «agotar» 33 %. Presagio (Δ −5) sin coste.
     "claudia_omen": {"cost": 0},
+    # FASE 2 (oleada 4), ronda 1. Claudia 45 % vs Zafiro 17 %: el Osty base baja un punto en 3 cartas; coraza y
+    # cuchillas suben con cartas base (Embestida/Metalizar, Puñal/Danza de Filos).
+    "claudia_twin_bite": {"fx": {"ostyHit": 3}, "up": {"fx": {"ostyHit": 5}}},
+    "claudia_moon": {"fx": {"ostyPow": 3}, "up": {"fx": {"ostyPow": 5}}},
+    "zafiro_shoulder": {"fx": {"dmg": 7, "block": 7}, "up": {"fx": {"dmg": 9, "block": 9}}},
+    "zafiro_metal": {"fx": {"pw": {"metallicize": 4}}, "up": {"fx": {"pw": {"metallicize": 5}}}},
+    "lia_blade_dance": {"fx": {"dmg": 4}, "up": {"fx": {"dmg": 5}}},
+    # Ronda 6 (Cuchilla base se queda en 4: cards_w4_test lo exige): más Cuchillas y más Precisión.
+    "lia_blade": {"fx": {"add": {"id": "lia_shiv", "n": 4, "to": "hand"}}, "up": {"fx": {"add": {"id": "lia_shiv", "n": 5, "to": "hand"}}}},
+    "lia_ambush": {"fx": {"dmg": 10}, "up": {"fx": {"dmg": 13, "vuln": 2}}},
+    # Revisión: Puntería se queda en 4/6 (con Cuchillas, 2 Puntería+ + Cuchillo Escondido+ ya rozaban los 160 de daño en un turno).
+    "claudia_pact": {"up": {"fx": {"draw": 3, "selfdmg": 1}}},
+    "lia_steel_burst": {"fx": {"add": {"id": "lia_shiv", "n": 3, "to": "hand"}}, "up": {"fx": {"add": {"id": "lia_shiv", "n": 4, "to": "hand"}, "block": 8}}},
+    # Ronda 2: Osty escala con el poder (cada golpe suma ostyPow): bajan los golpes grandes; Selene evocar sube.
+    "claudia_charge": {"fx": {"ostyHit": 4}, "up": {"fx": {"ostyHit": 6}}},
+    "claudia_osty_claw": {"fx": {"ostyHit": 5}, "up": {"fx": {"ostyHit": 8}}},
+    "claudia_violet_eclipse": {"fx": {"ostyHit": 6}, "up": {"fx": {"dmg": 26, "ostyHit": 8}}},
+    "selene_ripple": {"fx": {"dmg": 6}, "up": {"fx": {"dmg": 9}}},
+    "selene_frost": {"fx": {"dmg": 7}, "up": {"fx": {"dmg": 10}}},
+    # Ronda 3
+    "claudia_shade": {"fx": {"block": 5}, "up": {"fx": {"block": 8}}},
+    "claudia_bone_throne": {"fx": {"pw": {"ostyRegen": 3}}, "up": {"fx": {"ostyPow": 3, "pw": {"ostyRegen": 5}}}},
+    "claudia_double": {"fx": {"ostyHit": 2}, "up": {"fx": {"ostyHit": 3}}},
+    # Ronda 4: Zafiro (Δ negativo: Torbellino, Sacudida, Atrincherarse, Aliento) sube; Toque y Guardián de Claudia bajan.
+    "zafiro_whirl": {"fx": {"dmg": 6}, "up": {"fx": {"dmg": 9}}},
+    "zafiro_dragon_breath": {"fx": {"selfdmg": 1}},
+    "claudia_touch": {"fx": {"dmg": 6}, "up": {"fx": {"dmg": 9, "weak": 2}}},
+    "claudia_skeletal_guard": {"fx": {"summon": 7, "block": 7}, "up": {"fx": {"summon": 9, "block": 10}}},
+    # Ronda 5: Claudia baja el regeneración/invocación de Osty; Irene sube con cartas base.
+    "claudia_necro": {"fx": {"pw": {"ostyRegen": 2}}, "up": {"fx": {"pw": {"ostyRegen": 4}}}},
+    "claudia_legion": {"fx": {"summon": 9}, "up": {"fx": {"summon": 13}}},
+    "irene_pendulum_blow": {"fx": {"dmg": 6}, "up": {"fx": {"dmg": 8, "vuln": 2}}},
+    "irene_reinforced_spring": {"fx": {"block": 9}, "up": {"fx": {"block": 12}}},
+    "irene_clock_tower": {"fx": {"block": 11}, "up": {"fx": {"block": 15}}},
+    "zafiro_shrug": {"fx": {"block": 9}, "up": {"fx": {"block": 12}}},
+    "zafiro_flamebarrier": {"fx": {"block": 14}, "up": {"fx": {"block": 18, "pw": {"tthorns": 6}}}},
     # Neutrales (ronda 3; Δcoger medio de las 6 musas entre paréntesis). Carga Desesperada (−10) y Pausa Estratégica
     # (−7) salen del pool en tools/make_cards_w1.py (RETIRADAS). Las dos que dominan bajan; las flojas, más baratas.
     "neu_second_chance": {"fx": {"heal": 10, "block": 10}, "up": {"fx": {"heal": 14, "block": 14}}},   # +16
@@ -377,6 +425,9 @@ STATES = {
     "regen": {"n": "Regeneración", "i": "🌿", "d": "Al inicio de tu turno recuperas {n} PV y la Regeneración baja 1.", "negp": False, "negn": False},
     "rootShield": {"n": "Escudo de Raíces", "i": "🌳", "d": "Recibe la mitad de daño por golpe mientras viva al menos un Brote. Cantidad de Brotes protectores: {n}.", "negp": False, "negn": False},
     "carapace": {"n": "Coraza", "i": "🪲", "d": "Ningún golpe le quita más de {n} PV. Los ataques de varios golpes atraviesan mejor su defensa.", "negp": False, "negn": False},
+    "rebrote": {"n": "Rebrote", "i": "🌱", "d": "Al final de su turno recupera {n} PV. Los combates largos le favorecen.", "negp": False, "negn": False},
+    "encerado": {"n": "Encerado", "i": "🕯️", "d": "Al final de su turno gana {n} de Bloqueo, que conserva durante el tuyo.", "negp": False, "negn": False},
+    "impaciencia": {"n": "Impaciencia", "i": "⏳", "d": "Cuando llegue a 0 ganará 3 de Fuerza y volverá a empezar. Turnos que faltan: {n}.", "negp": False, "negn": False},
 }
 
 # ------------------------------------------------------------------ eventos
@@ -454,6 +505,19 @@ EVENTS = [
     {"id": "cera_memoria", "title": "La Cera Recuerda", "img": "🕯️", "act": 3, "once": True, "weight": 0.22,
      "text": "Un banco de cera tibia conserva la forma de las cartas que tocas. Las figuras cambian bajo tus dedos como si el panal recordara otra versión de tu viaje.",
      "ap": "a warm beeswax worktable holding luminous card shaped impressions, gentle golden steam, amber workshop inside a giant hive"},
+    # --- Rejuego: raros con consecuencia posterior (scripts/engine/pacts.gd). «bg»: fondo ya existente que reutilizan.
+    {"id": "faro_sumergido", "title": "El Faro Sumergido", "img": "🗼", "act": 1, "once": True, "weight": 0.3, "bg": "kraken",
+     "text": "Bajo el muelle, la torre de un faro sigue en pie con la lámpara apagada. La escalera está seca. El mecanismo gira sin hacer ruido, como si alguien lo engrasara cada noche."},
+    {"id": "prestamista", "title": "Prestamista de las Mareas", "img": "📜", "act": 1, "once": True, "weight": 0.3, "bg": "jugador",
+     "text": "Una voz amable te llama por tu nombre desde una mesa llena de contratos. \"Todo el mundo me debe algo. Es lo más parecido que tengo a una familia.\""},
+    {"id": "semilla_dormida", "title": "La Semilla Dormida", "img": "🌰", "act": 2, "once": True, "weight": 0.3, "bg": "hadas",
+     "text": "En el centro de un claro, una semilla del tamaño de un puño respira. Está tibia. Cabe un bosque entero dentro, si alguien le presta tiempo y un poco de sangre."},
+    {"id": "cazador_sin_sombra", "title": "El Cazador sin Sombra", "img": "🏹", "act": 2, "once": True, "weight": 0.3, "bg": "duelo",
+     "text": "El sol cae de lleno sobre el cazador y el suelo a sus pies sigue claro. \"La perdí apostando. Puedes cazar por mí o prestarme la tuya. Pago bien en ambos casos.\""},
+    {"id": "ultima_vela", "title": "La Última Vela", "img": "🕯️", "act": 3, "once": True, "weight": 0.3, "bg": "altar",
+     "text": "Miles de velas apagadas cubren una galería de cera. Solo queda una encendida y su llama se inclina hacia ti, aunque no hay corriente."},
+    {"id": "heredera_dormida", "title": "La Heredera Dormida", "img": "🐝", "act": 3, "once": True, "weight": 0.3, "bg": "panal",
+     "text": "En una celda sellada duerme una larva con una corona diminuta. La rodea la jalea más pura de la colmena. Al acercarte, mueve los labios: pide un cuento."},
 ]
 
 # Descripciones para los iconos (se copian a tools/gen_icons.py).

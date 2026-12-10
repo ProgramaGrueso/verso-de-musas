@@ -4,6 +4,8 @@ extends Control
 
 var _shop: Dictionary
 var _root: VBoxContainer          # contenido que se reconstruye en cada compra
+var _title_w := 860.0
+var _leaving := false
 var _deferred_grab: Control       # control que se queda con el foco en el siguiente proceso (o null)
 
 
@@ -90,9 +92,22 @@ func _render() -> void:
 	Main.I.update_top()
 	for c in _root.get_children():
 		c.queue_free()
-	var t := UIK.label(tr("La Tienda del Mercader · tienes %d de oro") % G.gold, 32, UIK.GOLD, "title", HORIZONTAL_ALIGNMENT_CENTER)
+	var t := UIK.label(tr("La Tienda del Mercader"), 32, UIK.GOLD, "title", HORIZONTAL_ALIGNMENT_CENTER)
 	UIK.outlined(t, 8)
-	_root.add_child(t)
+	# centrado en la pantalla; si la fila de reliquias de la barra (varias filas de iconos, hasta 20+) llega bajo
+	# el rótulo, este se desplaza a su derecha (nunca la pisa) y encoge si hace falta; a la derecha respeta «Acto I · …»
+	var m := maxf(0.0, Main.I.relics_end() + 16.0 - _root.position.x)
+	var tm := MarginContainer.new()
+	if m * 2.0 <= _root.size.x - 470.0:
+		tm.add_theme_constant_override("margin_left", int(m))
+		tm.add_theme_constant_override("margin_right", int(m))
+		_title_w = _root.size.x - 2.0 * m
+	else:
+		tm.add_theme_constant_override("margin_left", int(m))
+		tm.add_theme_constant_override("margin_right", 170)
+		_title_w = _root.size.x - m - 170.0
+	tm.add_child(t)
+	_root.add_child(tm)
 	var cards := HBoxContainer.new()
 	cards.alignment = BoxContainer.ALIGNMENT_CENTER
 	cards.add_theme_constant_override("separation", 18)
@@ -118,7 +133,7 @@ func _render() -> void:
 	_render_service(mid)
 	var leave := UIK.button(tr("Salir de la tienda ➜"), "big")
 	leave.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	leave.pressed.connect(func(): Nav.node_done(false))
+	leave.pressed.connect(_leave)
 	_root.add_child(leave)
 	_fit_root(t, leave)
 	# Al terminar, el foco vuelve al primer artículo en venta (o a «Salir de la tienda»): tras vender algo
@@ -136,7 +151,7 @@ func _render() -> void:
 const ROOT_BOTTOM := 712.0
 
 func _fit_root(title: Label, leave: Button) -> void:
-	UIK.fit_title(title, 860.0, 22)
+	UIK.fit_title(title, _title_w, 22)
 	for step in 3:
 		await get_tree().process_frame
 		if not is_instance_valid(title) or not is_instance_valid(leave) or leave.is_queued_for_deletion():
@@ -193,6 +208,8 @@ func _card_item(it: Dictionary, w: float) -> Control:
 				Main.I.toast(tr("No tienes suficiente oro."))
 				return
 			if await Dlg.confirm(tr("¿Comprar [b][color=#f0cf7a]%s[/color][/b] por %d de oro?") % [DB.cards[item.id].name, item.price]):
+				if not is_inside_tree() or item.sold or G.gold < item.price:
+					return   # se salió de la tienda, o ya se compró, mientras el diálogo estaba abierto
 				G.gold -= item.price
 				item.sold = true
 				Eng.gain_card(G, item.id)
@@ -215,7 +232,7 @@ func _render_service(mid: Control) -> void:
 			Main.I.toast(tr("No tienes suficiente oro."))
 			return
 		var pick: Array = await Dlg.pick_cards({"title": tr("Elige una carta para eliminar"), "cards": G.deck.duplicate(), "n": 1, "cancel": tr("Cancelar"), "confirmLabel": tr("Eliminar")})
-		if pick.is_empty():
+		if pick.is_empty() or not is_inside_tree() or rm.used or G.gold < rm.price:
 			return
 		G.deck = G.deck.filter(func(c): return c.uid != pick[0].uid)
 		G.gold -= rm.price
@@ -231,8 +248,16 @@ func _render_service(mid: Control) -> void:
 	mid.add_child(_box_wrap(sv))
 
 
-func on_escape() -> void:
+## Salir una sola vez: un doble clic (o clic + Esc) no navega dos veces.
+func _leave() -> void:
+	if _leaving or not is_inside_tree():
+		return
+	_leaving = true
 	Nav.node_done(false)
+
+
+func on_escape() -> void:
+	_leave()
 
 
 func _box_wrap(inner: Control) -> Control:
@@ -305,6 +330,8 @@ func _items(list: Array, kind: String) -> Array:
 				return
 			var extra := "\n[font_size=16]%s[/font_size]" % info.d if kind == "relic" else ""
 			if await Dlg.confirm(tr("¿Comprar [b][color=#f0cf7a]%s[/color][/b] por %d de oro?") % [info.n, item.price] + extra):
+				if not is_inside_tree() or item.sold or G.gold < item.price or (kind == "potion" and not G.potions.has(null)):
+					return
 				G.gold -= item.price
 				item.sold = true
 				if kind == "relic":

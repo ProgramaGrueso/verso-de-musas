@@ -1004,7 +1004,7 @@ Sube la torre superando 3 zonas. Elige tu camino en el mapa, derrota enemigos y 
 [b][color=#f0cf7a]Teclado[/color][/b]
 ← → eligen carta · ↑ ↓ cambian de enemigo · Enter o Espacio juegan · {terminar_turno} termina el turno · Esc cancela. También 1–9 para elegir una carta.
 {pocion_1} / {pocion_2} / {pocion_3} / {pocion_4}: usar la poción del hueco 1 / 2 / 3 / 4 · {robo}: mazo de robo · {descarte}: descarte · {agotadas}: agotadas · {deshacer}: deshacer la última carta (modo fácil).
-{ver_mazo}: ver tu mazo · {ayuda} o F1: esta ayuda · F11: pantalla completa. Las teclas se cambian en Opciones ▸ Controles.
+{ver_mazo}: ver tu mazo · {inspeccionar}: inspeccionar estados, intenciones y reliquias · {ayuda} o F1: esta ayuda · F11: pantalla completa. Las teclas se cambian en Opciones ▸ Controles.
 
 [b][color=#f0cf7a]Mando (Xbox / Gamepad)[/color][/b]
 Stick izquierdo / D-Pad: navegar cartas y menús · LB / RB: pasar cartas · A: jugar / confirmar · B: cancelar / volver · Y: terminar turno · X: mazo de robo · LT: poción · RT: descarte · Back / View: ver mazo · Start: menú de pausa.

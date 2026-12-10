@@ -6,9 +6,14 @@ var pick := ""
 var easy := false
 var nm := 0
 var seed_txt := ""
+var chal := ""          # reto elegido ("" = sin reto)
+var _ch: Button
 var _bg: TextureRect
 var _panel: VBoxContainer
 var _nm_box: VBoxContainer
+var _nm_list: Control            # panel con los efectos acumulados de la Pesadilla elegida (o null)
+const NM_LIST_W := 430.0
+const NM_LIST_BOTTOM := 590.0
 var _avatars := {}
 var _go: Button
 var _mid: HBoxContainer
@@ -191,6 +196,9 @@ func _fit_bottom() -> void:
 			_sd_fs = _sd.get_theme_font_size("font_size") - 2
 			_sd.set_meta("fit_base", _sd_fs)
 			_sd.add_theme_font_size_override("font_size", _sd_fs)
+		elif _ch.get_theme_font_size("font_size") > 13:
+			_ch.set_meta("fit_base", _ch.get_theme_font_size("font_size") - 1)
+			_ch.add_theme_font_size_override("font_size", _ch.get_theme_font_size("font_size") - 1)
 		else:
 			break
 		_bot.update_minimum_size()
@@ -212,7 +220,7 @@ func _choose(id: String) -> void:
 func _start() -> void:
 	if not DB.characters[pick].implemented:
 		return
-	var G := Eng.new_run(pick, {"easy": easy, "nm": nm, "seed": Eng.seed_from_text(seed_txt)})
+	var G := Eng.new_run(pick, {"easy": easy, "nm": nm, "seed": Eng.seed_from_text(seed_txt), "chal": chal})
 	G["seeded"] = true   # cada acto arranca de un RNG propio: la misma semilla repite los mismos mapas
 	Meta.run = G
 	Meta.clear_save()
@@ -308,26 +316,91 @@ func _render_nm() -> void:
 		up.focus_neighbor_left = dn.get_path()
 		for x in [dn, up]:
 			(x as Control).focus_neighbor_bottom = _avatars[pick].get_path()
-		var fx := ("[b]%s[/b] %s%s" % [tr("Nv.%d") % nm, DB.nm_texts[nm], (" [i]%s[/i]" % tr("(y los niveles anteriores)")) if nm > 1 else ""]) if nm > 0 else tr("Nivel disponible para %s: hasta %d.") % [m.name, nm_max]
-		var r := UIK.rich(fx, 17, Color("#ece6ff"))
-		r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		r.custom_minimum_size = Vector2(640, 0)
-		_nm_box.add_child(r)
+		if nm == 0:
+			var r := UIK.rich(tr("Nivel disponible para %s: hasta %d.") % [m.name, nm_max], 17, Color("#ece6ff"))
+			r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			r.custom_minimum_size = Vector2(640, 0)
+			_nm_box.add_child(r)
+		# con Pesadilla > 0 los efectos (todos los acumulados) los lista el panel de la derecha, que no choca
+		# con la fila de avatares
 	else:
 		var no_nm := UIK.label(tr("Termina el juego con %s para desbloquear su Pesadilla") % m.name, 16, UIK.DIM)
 		no_nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		no_nm.custom_minimum_size = Vector2(640, 0)
 		_nm_box.add_child(no_nm)
+	_render_nm_list()
 	_refocus_in(_nm_box, had)
+
+
+## Panel de la derecha con TODOS los efectos acumulados del nivel elegido, uno por línea: el del propio nivel
+## en dorado y negrita, los anteriores en tono tenue (se ve qué añade este paso y qué arrastra). Solo existe
+## con Pesadilla > 0; la fuente cede hasta caber entre el borde superior y la fila de botones.
+func _render_nm_list() -> void:
+	if _nm_list != null and is_instance_valid(_nm_list):
+		remove_child(_nm_list)
+		_nm_list.queue_free()
+	_nm_list = null
+	if nm <= 0 or not DB.characters[pick].implemented or nm > Meta.nm_unlocked(pick):
+		return
+	var pn := PanelContainer.new()
+	pn.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pn.add_theme_stylebox_override("panel", UIK.stylebox(Color("#0a0714", 0.82), Color("#6b4fa0"), 2, 12, 0))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(UIK.label(tr("Efectos acumulados"), 18, Color("#caa5ff"), "bold"))
+	var lines := PackedStringArray()
+	for i in range(1, mini(nm, DB.nm_texts.size() - 1) + 1):
+		var txt := str(DB.nm_texts[i])
+		if i == nm:
+			lines.append("[b][color=#f0cf7a]%s[/color] %s[/b]" % [tr("Nv.%d") % i, txt])
+		else:
+			lines.append("[color=#c4bbdc]%s %s[/color]" % [tr("Nv.%d") % i, txt])
+	var r := UIK.rich("\n".join(lines), 15, Color("#ece6ff"))
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	r.custom_minimum_size = Vector2(NM_LIST_W - 28, 0)
+	v.add_child(r)
+	pn.add_child(v)
+	pn.position = Vector2(1280 - NM_LIST_W - 24, 70)
+	pn.size = Vector2(NM_LIST_W, 0)
+	add_child(pn)
+	_nm_list = pn
+	_fit_nm_list.call_deferred(pn, r)
+
+
+func _fit_nm_list(pn: PanelContainer, r: RichTextLabel) -> void:
+	for step in 6:
+		await get_tree().process_frame
+		if not is_instance_valid(pn) or not is_instance_valid(r) or not is_inside_tree():
+			return
+		pn.size.y = 0.0
+		if pn.position.y + pn.get_combined_minimum_size().y <= NM_LIST_BOTTOM:
+			return
+		var fs: int = r.get_theme_font_size("normal_font_size")
+		if fs <= 11:
+			return
+		r.add_theme_font_size_override("normal_font_size", fs - 1)
+		r.add_theme_font_size_override("bold_font_size", fs - 1)
 
 
 func _render_toggle() -> void:
 	var f := get_viewport().gui_get_focus_owner() if is_inside_tree() else null
 	var had_cb := f != null and f == _cb
 	var had_sd := f != null and f == _sd
+	var had_ch := f != null and f == _ch
 	for c in _mid.get_children():
 		_mid.remove_child(c)
 		c.queue_free()
+	_ch = UIK.button(ChallengeDlg.button_text(chal), "small")
+	_ch.pressed.connect(func():
+		var id = await ChallengeDlg.choose(chal, pick)
+		if id != null:
+			chal = id
+			_render_toggle()
+			_ch.grab_focus.call_deferred())
+	if chal != "":
+		UIK.tip(_ch, "[b][color=#f0cf7a]%s[/color][/b]\n%s" % [Challenges.DEFS[chal].n, Challenges.DEFS[chal].d])
+	_mid.add_child(_ch)
 	var cb := CheckButton.new()
 	cb.text = tr("Modo fácil")
 	cb.button_pressed = easy and nm == 0
@@ -358,7 +431,9 @@ func _render_toggle() -> void:
 	_bottom_last = sd
 	_wire_bottom()
 	_place_rows.call_deferred()
-	if had_sd:
+	if had_ch:
+		_ch.grab_focus()
+	elif had_sd:
 		sd.grab_focus()
 	elif had_cb:
 		(cb if not cb.disabled else sd).grab_focus()
@@ -394,14 +469,16 @@ func _seed_label() -> String:
 func _wire_bottom() -> void:
 	if _back == null or _go == null or _bottom_first == null:
 		return
-	_back.focus_neighbor_right = _bottom_first.get_path()
-	_bottom_first.focus_neighbor_left = _back.get_path()
+	_back.focus_neighbor_right = _ch.get_path()
+	_ch.focus_neighbor_left = _back.get_path()
+	_ch.focus_neighbor_right = _bottom_first.get_path()
+	_bottom_first.focus_neighbor_left = _ch.get_path()
 	if _bottom_first != _bottom_last:
 		_bottom_first.focus_neighbor_right = _bottom_last.get_path()
 		_bottom_last.focus_neighbor_left = _bottom_first.get_path()
 	_bottom_last.focus_neighbor_right = _go.get_path()
 	_go.focus_neighbor_left = _bottom_last.get_path()
-	for b in [_back, _bottom_first, _bottom_last, _go]:
+	for b in [_back, _ch, _bottom_first, _bottom_last, _go]:
 		(b as Control).focus_neighbor_top = _avatars[pick].get_path()
 	for b in _avatars.values():
 		(b as Button).focus_neighbor_bottom = _bottom_first.get_path()

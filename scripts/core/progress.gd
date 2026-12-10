@@ -277,6 +277,8 @@ static func share_text(G, won: bool) -> String:
 		tags.append(DB.tl("Pesadilla {n}").format({"n": nm}))
 	if G.get("easy", false):
 		tags.append(DB.tl("modo fácil"))
+	if Challenges.active(G) != "":
+		tags.append(Challenges.title(G))
 	var head := DB.tl("Verso de Musas · Victoria con {muse}" if won else "Verso de Musas · Derrota con {muse}").format({"muse": name})
 	if not tags.is_empty():
 		head += " · " + ", ".join(tags)

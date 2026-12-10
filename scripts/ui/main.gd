@@ -21,10 +21,11 @@ const KEY_ACTIONS := [
 	["descarte", "Descarte", KEY_S],   # loc
 	["agotadas", "Agotadas", KEY_X],   # loc
 	["deshacer", "Deshacer la última carta", KEY_Z],   # loc
+	["inspeccionar", "Inspeccionar estados e intenciones", KEY_I],   # loc
 ]
-## No se pueden asignar: navegación, confirmar/cancelar, 1–9 (elegir carta), F1, F11 y modificadores.
+## No se pueden asignar: navegación, confirmar/cancelar, 0–9 (elegir carta), F1, F11 y modificadores.
 const KEYS_RESERVED := [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_TAB, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE,
-	KEY_ESCAPE, KEY_F1, KEY_F11, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9,
+	KEY_ESCAPE, KEY_F1, KEY_F11, KEY_0, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9,
 	KEY_SHIFT, KEY_CTRL, KEY_ALT, KEY_META, KEY_CAPSLOCK, KEY_NUMLOCK, KEY_BACKSPACE, KEY_UNKNOWN]
 ## Tope del tamaño del texto al construir ciertas pantallas (vacío: combate, eventos y el resto escalan hasta 130 %).
 const SCREEN_MAX_TEXT_SCALE := {}
@@ -47,6 +48,7 @@ var _tb_potions: HBoxContainer
 var _tb_relics: HFlowContainer
 var _tb_who_key := ""             # se reconstruye solo si cambia musa/bendiciones/reto diario
 var _tb_potions_key := "-"        # se reconstruyen solo si cambian las pociones
+var _tb_relics_end := 0.0           # borde derecho de la fila de reliquias (0 = sin reliquias): las pantallas lo respetan
 var _tb_relics_key := "-"         # se reconstruyen solo si cambia la lista (así el pulso de una reliquia no se corta)
 var _relic_last := {}             # id -> ms del último pulso
 var _relic_tags := 0              # rótulos de reliquia visibles a la vez (se apilan)
@@ -130,7 +132,7 @@ func _insp_collect(n: Node, out: Array) -> void:
 		_insp_collect(ch, out)
 
 
-func _insp_start() -> void:
+func _insp_start(keyboard := false) -> void:
 	var root: Node = self
 	if overlay_host.get_child_count() > 0:
 		root = overlay_host.get_child(overlay_host.get_child_count() - 1)
@@ -155,10 +157,12 @@ func _insp_start() -> void:
 	_insp_scr = current
 	_insp_stop_input_state()
 	_insp_show(best)
-	toast(tr("Inspeccionar: D-Pad / Stick mover · B o R3 salir"))
+	toast(tr("Inspeccionar: flechas mover · Esc o I salir") if keyboard else tr("Inspeccionar: D-Pad / Stick mover · B o R3 salir"))
 
 
 func _insp_stop_input_state() -> void:
+	if is_instance_valid(screen) and screen.has_method("cancel_gesture"):
+		screen.cancel_gesture()
 	_insp_sh = 0.0
 	_insp_sv = 0.0
 
@@ -208,6 +212,24 @@ func _insp_move(dir: Vector2) -> void:
 
 
 func _insp_input(ev: InputEvent) -> bool:
+	if ev is InputEventKey:
+		if ev.pressed and not ev.echo:
+			match ev.keycode:
+				KEY_LEFT:
+					_insp_move(Vector2.LEFT)
+				KEY_RIGHT:
+					_insp_move(Vector2.RIGHT)
+				KEY_UP:
+					_insp_move(Vector2.UP)
+				KEY_DOWN:
+					_insp_move(Vector2.DOWN)
+				KEY_I, KEY_ESCAPE, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
+					var cur = _insp_list[_insp_idx] if _insp_idx < _insp_list.size() else null
+					var rid: String = cur.get_meta("relic_id", "") if cur != null and is_instance_valid(cur) else ""
+					_insp_end()
+					if rid != "" and ev.keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
+						Dlg.relic_info(rid)
+		return true
 	if ev is InputEventJoypadButton:
 		if not ev.pressed:
 			return true
@@ -461,6 +483,8 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 			_toggle_fullscreen()
 		elif ev.keycode == KEY_M and can_open_deck():
 			open_deck_dialog()
+		elif ev.keycode == KEY_I and not _insp_on and not (current in ["select", "title"]):
+			_insp_start(true)
 		elif ev.keycode in [KEY_H, KEY_F1] and overlay_host.get_child_count() == 0 and not (current in ["select"]):
 			Dlg.help()
 		elif ev.keycode == KEY_ESCAPE:
@@ -483,12 +507,54 @@ static func key_default(id: String) -> int:
 	return KEY_NONE
 
 
+## Teclas efectivas de todas las acciones (id -> tecla), con el perfil guardado ya saneado: una tecla reservada (p. ej.
+## el 0 de un perfil antiguo) se descarta y la acción vuelve a su tecla por defecto, salvo que otra acción ya la use;
+## en ese caso (o si dos acciones acabarían con la misma) se le busca la primera tecla por defecto libre. Cada acción
+## queda con una tecla única y se conservan las demás elecciones del jugador.
+static func resolved_keys(saved) -> Dictionary:
+	var out := {}
+	var used := {}
+	var pending := []
+	# 1) elecciones válidas del perfil (en orden de acciones: la primera que reclama una tecla se la queda)
+	for a in KEY_ACTIONS:
+		var k := -1
+		if saved is Dictionary and saved.has(a[0]):
+			k = int(saved[a[0]])
+		if k >= 0 and not (k in KEYS_RESERVED) and k != KEY_NONE and not used.has(k):
+			out[a[0]] = k
+			used[k] = true
+		elif k < 0:
+			pending.append(a)   # sin elección: tecla por defecto, si sigue libre
+		else:
+			pending.append(a)   # elección inválida o repetida
+	# 2) el resto recibe su tecla por defecto si está libre
+	var left := []
+	for a in pending:
+		if not used.has(a[2]):
+			out[a[0]] = a[2]
+			used[a[2]] = true
+		else:
+			left.append(a)
+	# 3) conflicto con la de defecto (otra acción la reclamó): la primera tecla por defecto de otra acción que nadie use,
+	#    y si no queda ninguna, una letra libre
+	var spare := []
+	for a in KEY_ACTIONS:
+		spare.append(a[2])
+	spare.append_array([KEY_A, KEY_B, KEY_C, KEY_F, KEY_G, KEY_H, KEY_V, KEY_Y])
+	for a in left:
+		for k in spare:
+			if not used.has(k) and not (k in KEYS_RESERVED):
+				out[a[0]] = k
+				used[k] = true
+				break
+	return out
+
+
 ## Tecla que usa ahora la acción `id` (la elegida en Opciones o la de defecto).
 static func key_of(id: String) -> int:
 	var m = Meta.settings.get("keys", {})
-	if m is Dictionary and m.has(id):
-		return int(m[id])
-	return key_default(id)
+	var r := resolved_keys(m)
+	return int(r.get(id, key_default(id)))
 
 
 static func key_name(id: String) -> String:
@@ -626,6 +692,11 @@ func set_screen(node: Control, name: String) -> void:
 	update_top()
 
 
+## Borde derecho (x) de la fila de reliquias de la barra superior; 0 si no hay ninguna.
+func relics_end() -> float:
+	return _tb_relics_end
+
+
 func update_top() -> void:
 	var _pt := UIK.prof_t()
 	var G = Meta.run
@@ -636,7 +707,8 @@ func update_top() -> void:
 		return
 	# retrato (solo se reconstruye si cambia musa, bendiciones permanentes o reto diario)
 	var perm := Eng.perm_text(G)
-	var who_key := "%s|%s|%s|%s" % [G.char, perm, str(G.get("daily", "")), str(G.get("dailyMod", ""))]
+	var extra_tip := ChallengeDlg.who_lines(G)
+	var who_key := "%s|%s|%s|%s|%s" % [G.char, perm, str(G.get("daily", "")), str(G.get("dailyMod", "")), extra_tip]
 	if who_key != _tb_who_key:
 		_tb_who_key = who_key
 		for c in _tb_who.get_children():
@@ -658,7 +730,7 @@ func update_top() -> void:
 			who_tip += "\n[color=#8bf0a4]%s[/color]" % (tr("Bendiciones permanentes: %s.") % perm)
 		if G.get("daily", "") != "":
 			who_tip += "\n[color=#caa5ff]%s[/color]" % (tr("Reto diario %s: %s") % [G.daily, Daily.mod_name(G.get("dailyMod", ""))])
-		UIK.tip(pic, who_tip)
+		UIK.tip(pic, who_tip + extra_tip)
 		_tb_who.add_child(pic)
 	var hp_txt := "%d/%d" % [G.hp, G.maxHp]
 	if _tb_hp.text != hp_txt:
@@ -671,6 +743,8 @@ func update_top() -> void:
 	var fv := Favors.active(G)
 	if not fv.is_empty():
 		act_txt += "  [%s]" % fv.name
+	if Challenges.active(G) != "":
+		act_txt += "\n" + ChallengeDlg.status_text(G, screen.get("C") if current == "combat" and screen != null else null)
 	if _tb_act.text != act_txt:
 		_tb_act.text = act_txt
 	var deck_txt := str(G.deck.size())
@@ -682,12 +756,22 @@ func update_top() -> void:
 		_tb_relics_key = rkey
 		for c in _tb_relics.get_children():
 			c.queue_free()
+		# hasta 7 reliquias: iconos de 44 px en una fila de 380 px; con más, iconos de 32 px en una sola fila
+		# (hasta 21) para que la fila no baje a pisar el contenido de la pantalla
+		var nr: int = G.relics.size()
+		var isz := 44 if nr <= 7 else 32
+		var rsep := 6 if nr <= 7 else 3
+		var rw := 380.0 if nr <= 7 else minf(float(nr * (isz + rsep)), 21.0 * (isz + rsep))
+		_tb_relics.add_theme_constant_override("h_separation", rsep)
+		_tb_relics.custom_minimum_size = Vector2(rw, 0)
+		_tb_relics.size = Vector2(rw, isz)
+		_tb_relics_end = _tb_relics.position.x + minf(float(nr * (isz + rsep)), rw) if nr > 0 else 0.0
 		for id in G.relics:
 			var r: Dictionary = DB.relics[id]
-			var l: Control = Icons.frame("relic", id, 44, Color("#c9a24a"), true) if Icons.has("relic", id) else UIK.label(r.i, 26, Color.WHITE, "sans", HORIZONTAL_ALIGNMENT_CENTER)
-			l.custom_minimum_size = Vector2(44, 44)   # tamaño fijo: la columna de reliquias no mete empujones
+			var l: Control = Icons.frame("relic", id, isz, Color("#c9a24a"), true) if Icons.has("relic", id) else UIK.label(r.i, int(isz * 0.6), Color.WHITE, "sans", HORIZONTAL_ALIGNMENT_CENTER)
+			l.custom_minimum_size = Vector2(isz, isz)   # tamaño fijo: la columna de reliquias no mete empujones
 			if l is Label:
-				(l as Label).size = Vector2(44, 44)
+				(l as Label).size = Vector2(isz, isz)
 				(l as Label).vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			UIK.tip(l, "[b][color=#f0cf7a]%s[/color][/b]\n%s\n[i][color=#a79fc0]%s[/color][/i]" % [r.n, r.d, tr("Clic o A (con R3): ficha y origen.")])
 			l.set_meta("relic_id", id)
@@ -797,7 +881,7 @@ func _build_top() -> void:
 	tray.add_child(_tb_potions)
 	left.add_child(tray)
 	_tb_relics = HFlowContainer.new()
-	_tb_relics.position = Vector2(14, 76)
+	_tb_relics.position = Vector2(14, 72)
 	_tb_relics.custom_minimum_size = Vector2(380, 0)
 	_tb_relics.size = Vector2(380, 44)
 	_tb_relics.add_theme_constant_override("h_separation", 6)

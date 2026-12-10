@@ -376,6 +376,7 @@ func record_run(G, won: bool) -> void:
 	for id in played.keys():
 		data.cardsPlayed[id] = data.cardsPlayed.get(id, 0) + played[id]
 	st["bestAct_" + G.char] = maxi(int(st.get("bestAct_" + G.char, 0)), 4 if won else int(G.act))
+	Challenges.record(st, G, won)
 	if won and not G.easy:
 		_feats(G.deck.size(), G.relics.size(), int(G.gold), int(G.hp), int(G.maxHp))
 	if str(G.get("daily", "")) != "":
@@ -541,6 +542,10 @@ func _build_run(G):
 	var perm = G.get("perm")
 	if perm != null and not (perm is Dictionary):
 		G.erase("perm")
+	Pacts.sanitize(G)
+	Challenges.sanitize(G)
+	if G.has("eliteTrait") and not (G.eliteTrait is Dictionary and G.eliteTrait.get("enc") is String and G.eliteTrait.get("id") is String):
+		G.erase("eliteTrait")
 	return G
 
 

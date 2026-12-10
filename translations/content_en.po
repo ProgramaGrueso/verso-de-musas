@@ -5605,7 +5605,7 @@ msgstr "Fencing Step"
 
 #: data/cards_extra.json cards/neu_red_iron/name
 msgid "Hierro al Rojo"
-msgstr "Iron at Red Heat"
+msgstr "Glowing Iron"
 
 #: data/cards_extra.json cards/neu_slow_sap/name
 msgid "Savia Lenta"
@@ -5614,6 +5614,414 @@ msgstr "Slow Sap"
 #: data/cards_extra.json cards/neu_war_harvest/name
 msgid "Cosecha de Guerra"
 msgstr "War Harvest"
+
+#: data/events_extra.json events/20/title
+msgid "El Faro Sumergido"
+msgstr "The Sunken Lighthouse"
+
+#: data/events_extra.json events/21/title
+msgid "Prestamista de las Mareas"
+msgstr "Tide Moneylender"
+
+#: data/events_extra.json events/22/title
+msgid "La Semilla Dormida"
+msgstr "The Dormant Seed"
+
+#: data/events_extra.json events/23/title
+msgid "El Cazador sin Sombra"
+msgstr "The Shadowless Hunter"
+
+#: data/events_extra.json events/24/title
+msgid "La Última Vela"
+msgstr "The Last Candle"
+
+#: data/events_extra.json events/25/title
+msgid "La Heredera Dormida"
+msgstr "The Sleeping Heiress"
+
+#: data/events_extra.json events/20/text
+msgid "Bajo el muelle, la torre de un faro sigue en pie con la lámpara apagada. La escalera está seca. El mecanismo gira sin hacer ruido, como si alguien lo engrasara cada noche."
+msgstr "Under the pier, a lighthouse tower still stands with its lamp dark. The stairs are dry. The mechanism turns without a sound, as if someone oiled it every night."
+
+#: data/events_extra.json events/21/text
+msgid "Una voz amable te llama por tu nombre desde una mesa llena de contratos. \"Todo el mundo me debe algo. Es lo más parecido que tengo a una familia.\""
+msgstr "A kind voice calls your name from a table buried in contracts. \"Everyone owes me something. It is the closest thing I have to a family.\""
+
+#: data/events_extra.json events/22/text
+msgid "En el centro de un claro, una semilla del tamaño de un puño respira. Está tibia. Cabe un bosque entero dentro, si alguien le presta tiempo y un poco de sangre."
+msgstr "In the middle of a clearing, a seed the size of a fist breathes. It is warm. A whole forest could fit inside, if someone lends it time and a little blood."
+
+#: data/events_extra.json events/23/text
+msgid "El sol cae de lleno sobre el cazador y el suelo a sus pies sigue claro. \"La perdí apostando. Puedes cazar por mí o prestarme la tuya. Pago bien en ambos casos.\""
+msgstr "Sunlight falls full on the hunter, yet the ground at his feet stays clear. \"I lost it betting. Hunt for me, or lend me yours. I pay well either way.\""
+
+#: data/events_extra.json events/24/text
+msgid "Miles de velas apagadas cubren una galería de cera. Solo queda una encendida y su llama se inclina hacia ti, aunque no hay corriente."
+msgstr "Thousands of snuffed candles line a wax gallery. Only one still burns, and its flame leans toward you, though there is no draft."
+
+#: data/events_extra.json events/25/text
+msgid "En una celda sellada duerme una larva con una corona diminuta. La rodea la jalea más pura de la colmena. Al acercarte, mueve los labios: pide un cuento."
+msgstr "In a sealed cell a larva sleeps beneath a tiny crown, surrounded by the purest royal jelly of the hive. As you approach, its lips move: it asks for a story."
+
+#: data/states_extra.json st/rebrote/n
+msgid "Rebrote"
+msgstr "Regrowth"
+
+#: data/states_extra.json st/encerado/n
+msgid "Encerado"
+msgstr "Waxed"
+
+#: data/states_extra.json st/impaciencia/n
+msgid "Impaciencia"
+msgstr "Impatience"
+
+#: data/states_extra.json st/rebrote/d
+msgid "Al final de su turno recupera {n} PV. Los combates largos le favorecen."
+msgstr "At the end of its turn, it recovers {n} HP. Long fights favor it."
+
+#: data/states_extra.json st/encerado/d
+msgid "Al final de su turno gana {n} de Bloqueo, que conserva durante el tuyo."
+msgstr "At the end of its turn, it gains {n} Block, which it keeps during your turn."
+
+#: data/states_extra.json st/impaciencia/d
+msgid "Cuando llegue a 0 ganará 3 de Fuerza y volverá a empezar. Turnos que faltan: {n}."
+msgstr "When it reaches 0, it gains 3 Strength and starts over. Turns left: {n}."
+
+#: data/progress.json achievements/31/n
+msgid "Otras Reglas"
+msgstr "Other Rules"
+
+#: data/progress.json achievements/32/n
+msgid "Maestra de las Formas"
+msgstr "Mistress of Forms"
+
+#: data/progress.json achievements/31/d
+msgid "Supera un reto (sin modo fácil)."
+msgstr "Clear one challenge (not on easy mode)."
+
+#: data/progress.json achievements/32/d
+msgid "Supera los 6 retos, con cualquier musa (sin modo fácil)."
+msgstr "Clear all 6 challenges with any muse (not on easy mode)."
+
+#: scripts/engine/challenges.gd:74
+msgid "Tres Voces: ya has jugado 3 cartas este turno."
+msgstr "Three Voices: you have already played 3 cards this turn."
+
+#: scripts/engine/challenges.gd:77
+msgid "Contrapunto: la carta anterior era del mismo tipo."
+msgstr "Counterpoint: the previous card was of the same type."
+
+#: scripts/engine/challenges.gd:9
+msgid "Verso Breve"
+msgstr "Short Verse"
+
+#: scripts/engine/challenges.gd:9
+msgid "Tu mazo no crece: cada carta que añades sustituye a la más antigua. Las maldiciones no cuentan."
+msgstr "Your deck does not grow: each card you add replaces the oldest one. Curses do not count."
+
+#: scripts/engine/challenges.gd:10
+msgid "Solo puedes jugar 3 cartas por turno, pero tienes 1 de Energía más."
+msgstr "You can play only 3 cards per turn, but you have 1 extra Energy."
+
+#: scripts/engine/challenges.gd:11
+msgid "Lengua Común"
+msgstr "Common Tongue"
+
+#: scripts/engine/challenges.gd:11
+msgid "Los combates y la tienda solo ofrecen cartas neutrales. Empiezas con 3 cartas mejoradas."
+msgstr "Fights and the shop offer only neutral cards. You start with 3 upgraded cards."
+
+#: scripts/engine/challenges.gd:12
+msgid "Tinta Fugaz"
+msgstr "Fading Ink"
+
+#: scripts/engine/challenges.gd:12
+msgid "La primera carta que juegas cada turno se Agota y robas 1 carta."
+msgstr "The first card you play each turn is Exhausted, and you draw 1 card."
+
+#: scripts/engine/challenges.gd:13
+msgid "Contrapunto"
+msgstr "Counterpoint"
+
+#: scripts/engine/challenges.gd:13
+msgid "No puedes jugar seguidas dos cartas del mismo tipo en un turno. Robas 1 carta más por turno."
+msgstr "You cannot play two cards of the same type in a row in one turn. You draw 1 extra card each turn."
+
+#: scripts/engine/challenges.gd:14
+msgid "Los combates no ofrecen cartas, pero dan el doble de oro. Empiezas con 250 de oro."
+msgstr "Fights offer no cards, but they pay double gold. You start with 250 gold."
+
+#: scripts/engine/events.gd:371
+msgid "Encender la lámpara"
+msgstr "Light the Lamp"
+
+#: scripts/engine/events.gd:371
+msgid "Obtienes una reliquia. El próximo élite o jefe empieza con 2 de Fuerza."
+msgstr "Gain a relic. The next elite or boss starts with 2 Strength."
+
+#: scripts/engine/events.gd:373
+msgid "El haz barre el fondo y descubre **{r}**. También te descubre a ti: algo grande ha visto la luz."
+msgstr "The beam sweeps the depths and reveals **{r}**. It also reveals you: something vast has seen the light."
+
+#: scripts/engine/events.gd:373
+msgid "El haz barre el fondo y no descubre nada. Algo grande, en cambio, ha visto la luz."
+msgstr "The beam sweeps the depths and reveals nothing. Yet something vast has seen the light."
+
+#: scripts/engine/events.gd:374
+msgid "Vaciar el depósito de aceite"
+msgstr "Empty the Oil Tank"
+
+#: scripts/engine/events.gd:374
+msgid "Ganas 60 de oro. Pierdes 6 PV."
+msgstr "Gain 60 gold. Lose 6 HP."
+
+#: scripts/engine/events.gd:377
+msgid "El aceite te quema las manos, pero en el muelle lo pagan bien: 60 de oro."
+msgstr "The oil burns your hands, but the pier pays well for it: 60 gold."
+
+#: scripts/engine/events.gd:381
+msgid "Firmar el préstamo"
+msgstr "Sign the Loan"
+
+#: scripts/engine/events.gd:381
+msgid "Ganas {a} de oro. El oro de tus combates pagará una deuda de {b}."
+msgstr "Gain {a} gold. The gold from your fights will pay off a debt of {b}."
+
+#: scripts/engine/events.gd:384
+msgid "La tinta aún está húmeda cuando las monedas caen en tu bolsa. \"Ya nos veremos. Siempre nos vemos.\""
+msgstr "The ink is still wet when the coins drop into your purse. \"We will meet again. We always do.\""
+
+#: scripts/engine/events.gd:385
+msgid "Comprar un pagaré ajeno"
+msgstr "Buy Someone Else's IOU"
+
+#: scripts/engine/events.gd:385
+msgid "Pagas {a} de oro. Cobras {b} al derrotar al próximo jefe."
+msgstr "Pay {a} gold. Collect {b} when you defeat the next boss."
+
+#: scripts/engine/events.gd:388
+msgid "El nombre del deudor es el del jefe de esta zona. Cobrarlo será cosa tuya."
+msgstr "The debtor's name is that of this area's boss. Collecting it is up to you."
+
+#: scripts/engine/events.gd:392
+msgid "Plantarla junto a tu corazón"
+msgstr "Plant It Beside Your Heart"
+
+#: scripts/engine/events.gd:392
+msgid "Pierdes 9 PV. Tras ganar {a} combates, +{b} PV máx."
+msgstr "Lose 9 HP. After winning {a} fights, +{b} Max HP."
+
+#: scripts/engine/events.gd:395
+msgid "La semilla echa una raíz fina bajo tu piel. Duele, y luego late contigo."
+msgstr "The seed sends a fine root under your skin. It hurts, and then it beats with you."
+
+#: scripts/engine/events.gd:396
+msgid "Comerla"
+msgstr "Eat It"
+
+#: scripts/engine/events.gd:396
+msgid "Recuperas el 35% de tus PV máx."
+msgstr "Recover 35% of your Max HP."
+
+#: scripts/engine/events.gd:398
+msgid "Sabe a lluvia y a tierra. El bosque que pudo ser te cierra las heridas."
+msgstr "It tastes of rain and earth. The forest it could have been closes your wounds."
+
+#: scripts/engine/events.gd:402
+msgid "Jurar la caza"
+msgstr "Swear the Hunt"
+
+#: scripts/engine/events.gd:402
+msgid "Si derrotas a un élite antes que al jefe: {a} de oro y una mejora al azar. Si no, añades una Duda."
+msgstr "If you defeat an elite before the boss: {a} gold and a random upgrade. If not, add a Doubt."
+
+#: scripts/engine/events.gd:404
+msgid "El cazador marca tu palma con ceniza. La marca señala hacia la presa más grande del bosque."
+msgstr "The hunter marks your palm with ash. The mark points toward the largest prey in the forest."
+
+#: scripts/engine/events.gd:405
+msgid "Venderle tu sombra"
+msgstr "Sell Him Your Shadow"
+
+#: scripts/engine/events.gd:405
+msgid "Elimina hasta 2 cartas. Hasta vencer al jefe, empiezas cada combate con 1 de Vulnerable."
+msgstr "Remove up to 2 cards. Until you defeat the boss, you start each fight with 1 Vulnerable."
+
+#: scripts/engine/events.gd:413
+msgid "Te aferras a tu sombra. El cazador se encoge de hombros."
+msgstr "You cling to your shadow. The hunter shrugs."
+
+#: scripts/engine/events.gd:415
+msgid "Tu sombra se marcha con él y se lleva **%s**. Te sientes ligera y muy visible."
+msgstr "Your shadow leaves with him, taking **%s**. You feel light and very visible."
+
+#: scripts/engine/events.gd:419
+msgid "Llevarla encendida"
+msgstr "Carry It Lit"
+
+#: scripts/engine/events.gd:419
+msgid "Empiezas cada combate con 2 de Fuerza, pero pierdes {a} PV al ganarlo."
+msgstr "Start each fight with 2 Strength, but lose {a} HP when you win it."
+
+#: scripts/engine/events.gd:421
+msgid "La llama no quema la cera: te quema a ti, despacio, y a cambio ilumina cada golpe."
+msgstr "The flame does not burn the wax: it burns you, slowly, and in return lights every blow."
+
+#: scripts/engine/events.gd:422
+msgid "Soplarla"
+msgstr "Blow It Out"
+
+#: scripts/engine/events.gd:422
+msgid "Pierdes 10 PV. El jefe final empieza con 2 de Débil y 2 de Vulnerable."
+msgstr "Lose 10 HP. The final boss starts with 2 Weak and 2 Vulnerable."
+
+#: scripts/engine/events.gd:425
+msgid "El humo se lleva parte de tu aliento y sube por los túneles, hacia la cámara más alta."
+msgstr "The smoke takes part of your breath and rises through the tunnels, toward the highest chamber."
+
+#: scripts/engine/events.gd:429
+msgid "Contarle una historia"
+msgstr "Tell It a Story"
+
+#: scripts/engine/events.gd:429
+msgid "Entregas una carta poco común o rara. +1 de Fuerza y +1 de Destreza en cada combate."
+msgstr "Give up an uncommon or rare card. +1 Strength and +1 Dexterity in each fight."
+
+#: scripts/engine/events.gd:430
+msgid "Elige la carta que entregas"
+msgstr "Choose the Card to Give"
+
+#: scripts/engine/events.gd:432
+msgid "Callas. La larva sigue soñando sin ti."
+msgstr "You say nothing. The larva keeps dreaming without you."
+
+#: scripts/engine/events.gd:436
+msgid "**%s** pasa a ser su primer recuerdo. En sueños, la heredera te presta su fuerza."
+msgstr "**%s** becomes its first memory. In dreams, the heiress lends you her strength."
+
+#: scripts/engine/events.gd:437
+msgid "Robar su jalea"
+msgstr "Steal Its Jelly"
+
+#: scripts/engine/events.gd:437
+msgid "+6 PV máx. y recuperas todos tus PV. El jefe final empieza con 2 de Fuerza."
+msgstr "+6 Max HP and recover all your HP. The final boss starts with 2 Strength."
+
+#: scripts/engine/events.gd:441
+msgid "La jalea cierra tus heridas. En lo alto de la colmena, un zumbido furioso pregunta quién ha sido."
+msgstr "The jelly closes your wounds. High in the hive, a furious buzzing asks who did it."
+
+#: scripts/engine/pacts.gd:99
+msgid "La vela se consume: pierdes {n} PV."
+msgstr "The candle burns down: lose {n} HP."
+
+#: scripts/engine/pacts.gd:108
+msgid "La semilla germina: +{n} PV máx."
+msgstr "The seed sprouts: +{n} Max HP."
+
+#: scripts/engine/pacts.gd:114
+msgid "Juramento cumplido: +{n} de oro."
+msgstr "Oath fulfilled: +{n} gold."
+
+#: scripts/engine/pacts.gd:115
+msgid "Juramento cumplido: +{n} de oro y {c} mejora."
+msgstr "Oath fulfilled: +{n} gold and {c} upgrade."
+
+#: scripts/engine/pacts.gd:119
+msgid "Juramento roto: añades una Duda a tu mazo."
+msgstr "Oath broken: add a Doubt to your deck."
+
+#: scripts/engine/pacts.gd:124
+msgid "Cobras el pagaré: +{n} de oro."
+msgstr "You collect the IOU: +{n} gold."
+
+#: scripts/engine/pacts.gd:132
+msgid "Pagas {n} de oro y saldas la deuda."
+msgstr "Pay {n} gold and settle the debt."
+
+#: scripts/engine/pacts.gd:134
+msgid "Pagas {n} de oro de tu deuda. Quedan {r}."
+msgstr "Pay {n} gold toward your debt. {r} remaining."
+
+#: scripts/engine/pacts.gd:18
+msgid "Luz del faro"
+msgstr "Lighthouse Light"
+
+#: scripts/engine/pacts.gd:18
+msgid "El próximo élite o jefe empieza con {n} de Fuerza."
+msgstr "The next elite or boss starts with {n} Strength."
+
+#: scripts/engine/pacts.gd:19
+msgid "Deuda de las mareas"
+msgstr "Tide Debt"
+
+#: scripts/engine/pacts.gd:19
+msgid "El oro de tus combates paga la deuda: quedan {n}."
+msgstr "Your fights' gold pays the debt: {n} remaining."
+
+#: scripts/engine/pacts.gd:20
+msgid "Pagaré"
+msgstr "IOU"
+
+#: scripts/engine/pacts.gd:20
+msgid "Cobras {n} de oro al derrotar al próximo jefe."
+msgstr "Collect {n} gold when you defeat the next boss."
+
+#: scripts/engine/pacts.gd:21
+msgid "Semilla plantada"
+msgstr "Seed Planted"
+
+#: scripts/engine/pacts.gd:21
+msgid "Combates ganados que faltan para que germine: {n}."
+msgstr "Fights won until it sprouts: {n}."
+
+#: scripts/engine/pacts.gd:22
+msgid "Juramento de caza"
+msgstr "Oath of the Hunt"
+
+#: scripts/engine/pacts.gd:22
+msgid "Derrota a un élite antes que al jefe del acto o añadirás una Duda."
+msgstr "Defeat an elite before the act's boss or you will add a Doubt."
+
+#: scripts/engine/pacts.gd:23
+msgid "Sin sombra"
+msgstr "No Shadow"
+
+#: scripts/engine/pacts.gd:23
+msgid "Hasta derrotar al jefe del acto, empiezas cada combate con {n} de Vulnerable."
+msgstr "Until you defeat the act's boss, you start each fight with {n} Vulnerable."
+
+#: scripts/engine/pacts.gd:24
+msgid "Vela encendida"
+msgstr "Lit Candle"
+
+#: scripts/engine/pacts.gd:24
+msgid "Empiezas cada combate con {n} de Fuerza. Al ganarlo pierdes 3 PV."
+msgstr "Start each fight with {n} Strength. Lose 3 HP when you win it."
+
+#: scripts/engine/pacts.gd:25
+msgid "Humo de la vela"
+msgstr "Candle Smoke"
+
+#: scripts/engine/pacts.gd:25
+msgid "El jefe final empieza con {n} de Débil y {n} de Vulnerable."
+msgstr "The final boss starts with {n} Weak and {n} Vulnerable."
+
+#: scripts/engine/pacts.gd:26
+msgid "Jalea robada"
+msgstr "Stolen Jelly"
+
+#: scripts/engine/pacts.gd:26
+msgid "El jefe final empieza con {n} de Fuerza."
+msgstr "The final boss starts with {n} Strength."
+
+#: scripts/engine/challenges.gd:12
+msgid "La primera carta de cada turno se Agota y robas 1. No se Agota si en el combate tienes 5 cartas o menos, contándola a ella y sin contar estados ni maldiciones. Si la carta es un estado o una maldición, siempre se Agota."
+msgstr "The first card each turn is Exhausted and you draw 1. It is not Exhausted if you have 5 cards or fewer in the fight, counting it and not counting statuses or curses. If the card is a status or a curse, it is always Exhausted."
+
+#: scripts/engine/challenges.gd:14
+msgid "Mecenazgo"
+msgstr "Patronage"
 
 #~ msgid "Los enemigos infligen +3% de daño."
 #~ msgstr "Enemies deal +3% damage."

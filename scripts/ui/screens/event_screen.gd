@@ -67,6 +67,8 @@ func _ready() -> void:
 				if c is Button:
 					c.disabled = true
 			var res: String = await opt.run.call(ctx)
+			if not is_inside_tree():
+				return   # la pantalla se cambió durante el diálogo del evento
 			Main.I.update_top()
 			if G.hp <= 0:
 				G.hp = 1
@@ -74,11 +76,13 @@ func _ready() -> void:
 			for c in _opts.get_children():
 				c.queue_free()
 			var cb := _banner(tr("Continuar ➜"), "")
-			cb.pressed.connect(func(): Nav.node_done(false))
+			cb.pressed.connect(func(): cb.disabled = true; Nav.node_done(false))
 			_opts.add_child(cb)
 			# el resultado suele ser corto: las opciones nuevas caben sin más ajustes
 			await get_tree().process_frame
 			await get_tree().process_frame
+			if not is_inside_tree():
+				return
 			fit_layout()
 			cb.grab_focus.call_deferred())
 		_opts.add_child(b)
@@ -191,7 +195,7 @@ static func _banner_text(b: Button) -> RichTextLabel:
 
 func _build_art(ev: Dictionary) -> void:
 	var rect := ART_RECT
-	var tex := UIK.tex("res://assets/bg/ev_%s.webp" % ev.id)
+	var tex := UIK.tex("res://assets/bg/ev_%s.webp" % ev.get("bg", ev.id))
 	var holder := Control.new()
 	holder.position = rect.position
 	holder.size = rect.size

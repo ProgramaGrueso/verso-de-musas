@@ -281,6 +281,7 @@ static func new_run(char: String, opts: Dictionary = {}) -> Dictionary:
 		G.deck.append(make_card(G, id))
 	if G.nm and nmods(G).doubt:
 		G.deck.append(make_card(G, "doubt"))
+	Challenges.start(G, opts.get("chal", ""))
 	if DB.extra and meta_locked.is_valid():
 		var lk: Array = meta_locked.call()
 		if not lk.is_empty():
@@ -315,6 +316,7 @@ static func start_combat(G, ids: Array, opts: Dictionary = {}) -> Dictionary:
 	}
 	for id in ids:
 		C.enemies.append(spawn_enemy(C, id))
+	_apply_elite_trait(C, ids)
 	_sync_root_shields(C)
 	if G.nm or DB.extra:
 		var m := nmods(G)
@@ -340,6 +342,8 @@ static func start_combat(G, ids: Array, opts: Dictionary = {}) -> Dictionary:
 	relic_hook(C, "onCombatStart")
 	Favors.on_combat_start(C)
 	apply_perm(C)
+	Pacts.on_combat_start(C)
+	Challenges.on_combat_start(C)
 	if (G.nm or DB.extra) and nmods(G).wound:
 		add_cards(C, "wound", int(nmods(G).wound), "draw")
 	for e in C.enemies:
@@ -347,6 +351,43 @@ static func start_combat(G, ids: Array, opts: Dictionary = {}) -> Dictionary:
 	start_turn(C)
 	Favors.on_first_turn(C)
 	return C
+
+## Rejuego · variante del élite sorteada por RunGen.encounter_game (estados iniciales, PV y acompañantes).
+static func _apply_elite_trait(C, ids: Array) -> void:
+	var tr_ = C.G.get("eliteTrait")
+	if not DB.extra or C.tier != "elite" or not (tr_ is Dictionary) or tr_.get("enc", "") != "+".join(ids):
+		return
+	var T: Dictionary = DB.bal.get("elite_traits", {}).get(tr_.get("id", ""), {})
+	if T.is_empty():
+		return
+	C["eliteTrait"] = tr_.id
+	for e in C.enemies:
+		if e.def.tier != "elite":
+			continue
+		e.maxHp = maxi(1, floori(e.maxHp * float(T.get("hp", 1.0)) + 0.5))
+		e.hp = e.maxHp
+		for k in T.get("status", {}).keys():
+			e.status[k] = int(T.status[k])
+	for id in T.get("with", []):
+		C.enemies.append(spawn_enemy(C, id))
+
+## Estados de las variantes que actúan al final del turno del élite.
+static func _elite_trait_turn(C, e) -> void:
+	if e.hp <= 0 or C.over != "":
+		return
+	if get_s(e, "rebrote") and e.hp < e.maxHp:
+		var h := mini(get_s(e, "rebrote"), e.maxHp - e.hp)
+		e.hp += h
+		_fx(C, "enemyHeal", {"e": e, "n": h})
+	if get_s(e, "encerado"):
+		e.block += get_s(e, "encerado")
+		_fx(C, "enemyBlock", {"e": e, "n": get_s(e, "encerado")})
+	if get_s(e, "impaciencia"):
+		if get_s(e, "impaciencia") <= 1:
+			e.status["impaciencia"] = 3
+			add_status(C, e, "strength", 3)
+		else:
+			e.status["impaciencia"] -= 1
 
 ## Bendiciones permanentes de la partida (eventos exclusivos de cada musa): G.perm = {estado: n, ostyMax, ostyPow}.
 static func apply_perm(C) -> void:
@@ -836,6 +877,8 @@ static func run_enemy_turn(C, e) -> void:
 			add_status(C, C.pl, k, it.apply[k])
 	if it.has("add") and C.over == "":
 		add_cards(C, it.add.id, it.add.n, it.add.to)
+	if DB.extra and C.has("eliteTrait"):
+		_elite_trait_turn(C, e)
 	e.turn += 1
 
 # tras actuar todos los enemigos
@@ -1011,6 +1054,9 @@ static func can_play(C, inst: Dictionary) -> Dictionary:
 		return {"ok": false, "why": DB.tl("Esta carta no se puede jugar.")}
 	if not is_x(d.cost) and eff_cost(C, d) > C.energy:
 		return {"ok": false, "why": DB.tl("No tienes suficiente energía.")}
+	var why := Challenges.blocks(C, d)
+	if why != "":
+		return {"ok": false, "why": why}
 	return {"ok": true}
 
 static func play_card(C, uid: int, target = null) -> bool:
@@ -1039,6 +1085,8 @@ static func play_card(C, uid: int, target = null) -> bool:
 		C.energy -= eff_cost(C, d)
 	C.hand.remove_at(idx)
 	C.playedThisTurn += 1
+	C["lastType"] = d.type
+	var fleeting := Challenges.is_fleeting(C)
 	_mt("cards")
 	_mx("maxTurnCards", C.playedThisTurn)
 	var stt: Dictionary = C.G.stats
@@ -1067,9 +1115,11 @@ static func play_card(C, uid: int, target = null) -> bool:
 	if cuts:
 		for e in living(C):
 			deal_to_enemy(C, e, cuts, {"noReflect": true})
+	if fleeting and C.over == "" and not living(C).is_empty():
+		draw_cards(C, 1)
 	if d.type == "power":
 		pass   # se consume
-	elif d.flags.get("exhaust", false):
+	elif (fleeting and Challenges.ink_exhausts(C, inst)) or d.flags.get("exhaust", false):
 		exhaust_card(C, inst, true)
 	else:
 		C.discard.append(inst)
@@ -1419,7 +1469,7 @@ static func reward_cards(G, n: int, bonus_rare: float = 0.0, neutral_chance: flo
 		var r := rnd(G)
 		var rar := "common" if r < 0.6 - bonus_rare else ("uncommon" if r < 0.97 - bonus_rare / 2 else "rare")
 		var pl: Array = unlocked(G, DB.pool[G.char])
-		if DB.extra and neutral_chance > 0.0 and rnd(G) < neutral_chance:
+		if Challenges.active(G) == "lengua_comun" or (DB.extra and neutral_chance > 0.0 and rnd(G) < neutral_chance):
 			pl = unlocked(G, DB.neutral)
 		var cands := pl.filter(func(id): return DB.cards[id].rarity == rar and not (id in out))
 		if cands.is_empty():
@@ -1446,6 +1496,8 @@ static func combat_reward(G, tier: String) -> Dictionary:
 	var roll := rnd(G) < (0.4 if tier == "normal" else 0.6)
 	if roll and G.potions.has(null):
 		rew.potion = pick(G, DB.potions.keys())
+	Challenges.on_reward(G, rew)
+	Pacts.on_reward(G, tier, rew)
 	return rew
 
 static func _relic_candidates(G, rarity: String) -> Array:
@@ -1497,11 +1549,14 @@ static func add_relic(G, id: String, source: String = "") -> void:
 
 
 ## Añade una carta al mazo desde recompensas, tiendas o eventos (el Huevo de Grifo la mejora).
-static func gain_card(G, id: String, up: bool = false) -> Dictionary:
+## `swap`: la carta sustituye a otra ya retirada (transformar); el reto Verso Breve no retira una segunda.
+static func gain_card(G, id: String, up: bool = false, swap: bool = false) -> Dictionary:
 	var c := make_card(G, id, up)
 	if not c.up and has_relic(G, "huevo") and can_upgrade(c):
 		c.up = true
 	G.deck.append(c)
+	if not swap:
+		Challenges.on_gain(G, c)
 	return c
 
 

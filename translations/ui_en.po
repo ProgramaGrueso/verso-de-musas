@@ -524,8 +524,8 @@ msgid "Otras"
 msgstr "Other"
 
 #: scripts/ui/dlg.gd:988
-msgid "[b][color=#f0cf7a]Objetivo[/color][/b]\nSube la torre superando 3 zonas. Elige tu camino en el mapa, derrota enemigos y jefes, y mejora tu mazo de cartas.\n\n[b][color=#f0cf7a]Tu turno[/color][/b]\n• Tienes ⚡ energía (3 por turno). Cada carta tiene un coste en la esquina.\n• Haz clic en una carta para elegirla y otra vez para jugarla (o arrástrala hacia arriba). Si la carta ataca a un enemigo concreto, haz clic en el enemigo.\n• Encima de cada enemigo ves su intención: ⚔️ ataque (con el daño), 🛡️ defensa, ⬇️ te debilita, ⬆️ se fortalece.\n• Sobre tu barra de vida verás el daño total que llega este turno y cuántos PV perderías con tu Bloqueo actual.\n• Pulsa Terminar turno cuando acabes. El Bloqueo 🛡️ te protege del daño solo durante un turno.\n\n[b][color=#f0cf7a]Teclado[/color][/b]\n← → eligen carta · ↑ ↓ cambian de enemigo · Enter o Espacio juegan · {terminar_turno} termina el turno · Esc cancela. También 1–9 para elegir una carta.\n{pocion_1} / {pocion_2} / {pocion_3} / {pocion_4}: usar la poción del hueco 1 / 2 / 3 / 4 · {robo}: mazo de robo · {descarte}: descarte · {agotadas}: agotadas · {deshacer}: deshacer la última carta (modo fácil).\n{ver_mazo}: ver tu mazo · {ayuda} o F1: esta ayuda · F11: pantalla completa. Las teclas se cambian en Opciones ▸ Controles.\n\n[b][color=#f0cf7a]Mando (Xbox / Gamepad)[/color][/b]\nStick izquierdo / D-Pad: navegar cartas y menús · LB / RB: pasar cartas · A: jugar / confirmar · B: cancelar / volver · Y: terminar turno · X: mazo de robo · LT: poción · RT: descarte · Back / View: ver mazo · Start: menú de pausa.\nR3 (clic del stick derecho): inspeccionar estados, intenciones, reliquias y pociones (D-Pad mueve · A abre la ficha de una reliquia · B sale) · Stick derecho: desplazar listas largas.\n\n[b][color=#f0cf7a]Tus personajes[/color][/b]\n• [color=#ff8a93]Zafiro[/color]: Fuerza, Bloqueo y fuego. Sacrifica vida para golpear más fuerte.\n• [color=#8bf0a4]Lia[/color]: Veneno, Cuchillas y robar cartas. Rápida y letal.\n• [color=#caa5ff]Claudia[/color]: invoca a Osty, su mano espectral, que absorbe daño y ataca cada turno.\n• [color=#ffc46b]Aurora[/color]: Resplandor y Calor. Ciega a los enemigos y remata con cartas de Danza.\n• [color=#ffa6dc]Irene[/color]: acumula Cuerda; con ella, las cartas de Engranaje se repiten.\n• [color=#9cc9ff]Selene[/color]: canaliza orbes de agua (Ola, Bruma, Abismo, Perla) que actúan cada turno y se evocan.\n\n[b][color=#f0cf7a]Consejos[/color][/b]\n• Pasa el ratón sobre cualquier estado, reliquia o carta para ver qué hace. Haz clic en una reliquia para ver su ficha.\n• Descansa 🔥 cuando tu vida esté baja. Las tiendas 💰 permiten eliminar cartas malas.\n• Si pierdes, ¡vuelve a intentarlo! Cada partida es distinta. El modo fácil da más vida, enemigos más débiles y permite deshacer la última carta.\n• Cada partida tiene una semilla: escríbela al elegir musa para repetir los mismos mapas, o juega el Reto diario, igual para todo el mundo."
-msgstr "[b][color=#f0cf7a]Goal[/color][/b]\nClimb the tower through 3 zones. Choose your path on the map, defeat enemies and bosses, and improve your deck.\n\n[b][color=#f0cf7a]Your turn[/color][/b]\n• You have ⚡ energy (3 per turn). Each card shows its cost in the corner.\n• Click a card to select it and click again to play it (or drag it upward). If the card targets a specific enemy, click that enemy.\n• Above each enemy you see its intent: ⚔️ attack (with damage), 🛡️ defend, ⬇️ weakens you, ⬆️ powers up.\n• Above your health bar you'll see the total damage coming this turn and how much HP you'd lose with your current Block.\n• Press End turn when you're done. Block 🛡️ only protects you from damage for one turn.\n\n[b][color=#f0cf7a]Keyboard[/color][/b]\n← → pick a card · ↑ ↓ switch enemy · Enter or Space plays · {terminar_turno} ends the turn · Esc cancels. You can also use 1–9 to pick a card.\n{pocion_1} / {pocion_2} / {pocion_3} / {pocion_4}: use the potion in slot 1 / 2 / 3 / 4 · {robo}: draw pile · {descarte}: discard pile · {agotadas}: exhausted · {deshacer}: undo the last card (easy mode).\n{ver_mazo}: view your deck · {ayuda} or F1: this help · F11: fullscreen. Keys can be changed in Options ▸ Controls.\n\n[b][color=#f0cf7a]Gamepad (Xbox / controller)[/color][/b]\nLeft stick / D-Pad: browse cards and menus · LB / RB: cycle cards · A: play / confirm · B: cancel / back · Y: end turn · X: draw pile · LT: potion · RT: discard pile · Back / View: view deck · Start: pause menu.\nR3 (click the right stick): inspect statuses, intents, relics and potions (D-Pad moves · A opens a relic's details · B exits) · Right stick: scroll long lists.\n\n[b][color=#f0cf7a]Your characters[/color][/b]\n• [color=#ff8a93]Zafiro[/color]: Strength, Block and fire. Sacrifices health to hit harder.\n• [color=#8bf0a4]Lia[/color]: Poison, Blades and card draw. Fast and deadly.\n• [color=#caa5ff]Claudia[/color]: summons Osty, her spectral hand, which absorbs damage and attacks every turn.\n• [color=#ffc46b]Aurora[/color]: Radiance and Heat. Blinds enemies and finishes them with Dance cards.\n• [color=#ffa6dc]Irene[/color]: builds up Spring; with it, her Gear cards repeat.\n• [color=#9cc9ff]Selene[/color]: channels water orbs (Wave, Mist, Abyss, Pearl) that act every turn and can be evoked.\n\n[b][color=#f0cf7a]Tips[/color][/b]\n• Hover over any status, relic or card to see what it does. Click a relic to see its details.\n• Rest 🔥 when your health is low. Shops 💰 let you remove bad cards.\n• If you lose, try again! Every run is different. Easy mode gives you more health, weaker enemies and lets you undo the last card.\n• Every run has a seed: type it in when choosing a muse to replay the same maps, or play the Daily Challenge, the same for everyone."
+msgid "[b][color=#f0cf7a]Objetivo[/color][/b]\nSube la torre superando 3 zonas. Elige tu camino en el mapa, derrota enemigos y jefes, y mejora tu mazo de cartas.\n\n[b][color=#f0cf7a]Tu turno[/color][/b]\n• Tienes ⚡ energía (3 por turno). Cada carta tiene un coste en la esquina.\n• Haz clic en una carta para elegirla y otra vez para jugarla (o arrástrala hacia arriba). Si la carta ataca a un enemigo concreto, haz clic en el enemigo.\n• Encima de cada enemigo ves su intención: ⚔️ ataque (con el daño), 🛡️ defensa, ⬇️ te debilita, ⬆️ se fortalece.\n• Sobre tu barra de vida verás el daño total que llega este turno y cuántos PV perderías con tu Bloqueo actual.\n• Pulsa Terminar turno cuando acabes. El Bloqueo 🛡️ te protege del daño solo durante un turno.\n\n[b][color=#f0cf7a]Teclado[/color][/b]\n← → eligen carta · ↑ ↓ cambian de enemigo · Enter o Espacio juegan · {terminar_turno} termina el turno · Esc cancela. También 1–9 para elegir una carta.\n{pocion_1} / {pocion_2} / {pocion_3} / {pocion_4}: usar la poción del hueco 1 / 2 / 3 / 4 · {robo}: mazo de robo · {descarte}: descarte · {agotadas}: agotadas · {deshacer}: deshacer la última carta (modo fácil).\n{ver_mazo}: ver tu mazo · {inspeccionar}: inspeccionar estados, intenciones y reliquias · {ayuda} o F1: esta ayuda · F11: pantalla completa. Las teclas se cambian en Opciones ▸ Controles.\n\n[b][color=#f0cf7a]Mando (Xbox / Gamepad)[/color][/b]\nStick izquierdo / D-Pad: navegar cartas y menús · LB / RB: pasar cartas · A: jugar / confirmar · B: cancelar / volver · Y: terminar turno · X: mazo de robo · LT: poción · RT: descarte · Back / View: ver mazo · Start: menú de pausa.\nR3 (clic del stick derecho): inspeccionar estados, intenciones, reliquias y pociones (D-Pad mueve · A abre la ficha de una reliquia · B sale) · Stick derecho: desplazar listas largas.\n\n[b][color=#f0cf7a]Tus personajes[/color][/b]\n• [color=#ff8a93]Zafiro[/color]: Fuerza, Bloqueo y fuego. Sacrifica vida para golpear más fuerte.\n• [color=#8bf0a4]Lia[/color]: Veneno, Cuchillas y robar cartas. Rápida y letal.\n• [color=#caa5ff]Claudia[/color]: invoca a Osty, su mano espectral, que absorbe daño y ataca cada turno.\n• [color=#ffc46b]Aurora[/color]: Resplandor y Calor. Ciega a los enemigos y remata con cartas de Danza.\n• [color=#ffa6dc]Irene[/color]: acumula Cuerda; con ella, las cartas de Engranaje se repiten.\n• [color=#9cc9ff]Selene[/color]: canaliza orbes de agua (Ola, Bruma, Abismo, Perla) que actúan cada turno y se evocan.\n\n[b][color=#f0cf7a]Consejos[/color][/b]\n• Pasa el ratón sobre cualquier estado, reliquia o carta para ver qué hace. Haz clic en una reliquia para ver su ficha.\n• Descansa 🔥 cuando tu vida esté baja. Las tiendas 💰 permiten eliminar cartas malas.\n• Si pierdes, ¡vuelve a intentarlo! Cada partida es distinta. El modo fácil da más vida, enemigos más débiles y permite deshacer la última carta.\n• Cada partida tiene una semilla: escríbela al elegir musa para repetir los mismos mapas, o juega el Reto diario, igual para todo el mundo."
+msgstr "[b][color=#f0cf7a]Goal[/color][/b]\nClimb the tower through 3 zones. Choose your path on the map, defeat enemies and bosses, and improve your deck.\n\n[b][color=#f0cf7a]Your turn[/color][/b]\n• You have ⚡ energy (3 per turn). Each card shows its cost in the corner.\n• Click a card to select it and click again to play it (or drag it upward). If the card targets a specific enemy, click that enemy.\n• Above each enemy you see its intent: ⚔️ attack (with damage), 🛡️ defend, ⬇️ weakens you, ⬆️ powers up.\n• Above your health bar you'll see the total damage coming this turn and how much HP you'd lose with your current Block.\n• Press End turn when you're done. Block 🛡️ only protects you from damage for one turn.\n\n[b][color=#f0cf7a]Keyboard[/color][/b]\n← → pick a card · ↑ ↓ switch enemy · Enter or Space plays · {terminar_turno} ends the turn · Esc cancels. You can also use 1–9 to pick a card.\n{pocion_1} / {pocion_2} / {pocion_3} / {pocion_4}: use the potion in slot 1 / 2 / 3 / 4 · {robo}: draw pile · {descarte}: discard pile · {agotadas}: exhausted · {deshacer}: undo the last card (easy mode).\n{ver_mazo}: view your deck · {inspeccionar}: inspect statuses, intents and relics · {ayuda} or F1: this help · F11: fullscreen. Keys can be changed in Options ▸ Controls.\n\n[b][color=#f0cf7a]Gamepad (Xbox / controller)[/color][/b]\nLeft stick / D-Pad: browse cards and menus · LB / RB: cycle cards · A: play / confirm · B: cancel / back · Y: end turn · X: draw pile · LT: potion · RT: discard pile · Back / View: view deck · Start: pause menu.\nR3 (click the right stick): inspect statuses, intents, relics and potions (D-Pad moves · A opens a relic's details · B exits) · Right stick: scroll long lists.\n\n[b][color=#f0cf7a]Your characters[/color][/b]\n• [color=#ff8a93]Zafiro[/color]: Strength, Block and fire. Sacrifices health to hit harder.\n• [color=#8bf0a4]Lia[/color]: Poison, Blades and card draw. Fast and deadly.\n• [color=#caa5ff]Claudia[/color]: summons Osty, her spectral hand, which absorbs damage and attacks every turn.\n• [color=#ffc46b]Aurora[/color]: Radiance and Heat. Blinds enemies and finishes them with Dance cards.\n• [color=#ffa6dc]Irene[/color]: builds up Spring; with it, her Gear cards repeat.\n• [color=#9cc9ff]Selene[/color]: channels water orbs (Wave, Mist, Abyss, Pearl) that act every turn and can be evoked.\n\n[b][color=#f0cf7a]Tips[/color][/b]\n• Hover over any status, relic or card to see what it does. Click a relic to see its details.\n• Rest 🔥 when your health is low. Shops 💰 let you remove bad cards.\n• If you lose, try again! Every run is different. Easy mode gives you more health, weaker enemies and lets you undo the last card.\n• Every run has a seed: type it in when choosing a muse to replay the same maps, or play the Daily Challenge, the same for everyone."
 
 #: scripts/ui/enemy_view.gd:395
 msgid "Atacará por %d (%d veces)."
@@ -692,6 +692,14 @@ msgstr "Exhausted"
 #: scripts/ui/main.gd:23
 msgid "Deshacer la última carta"
 msgstr "Undo the last card"
+
+#: scripts/ui/main.gd:24
+msgid "Inspeccionar estados e intenciones"
+msgstr "Inspect statuses and intents"
+
+#: scripts/ui/main.gd:158
+msgid "Inspeccionar: flechas mover · Esc o I salir"
+msgstr "Inspect: arrow keys to move · Esc or I to exit"
 
 #: scripts/ui/unlock_banner.gd:21
 msgid "Nueva imagen en la Galería"
@@ -1878,8 +1886,8 @@ msgid "Semilla: %s"
 msgstr "Seed: %s"
 
 #: scripts/ui/screens/shop_screen.gd:93
-msgid "La Tienda del Mercader · tienes %d de oro"
-msgstr "The Merchant's Shop · you have %d gold"
+msgid "La Tienda del Mercader"
+msgstr "The Merchant's Shop"
 
 #: scripts/ui/screens/shop_screen.gd:113
 msgid "Cartas neutrales"
@@ -1967,6 +1975,43 @@ msgid "¿Salir del juego?"
 msgstr "Quit the game?"
 
 # ---- ya no están en el código (se conservan por si vuelven) ----
+
+
+#: scripts/ui/challenge_dlg.gd:14
+msgid "Elige un reto"
+msgstr "Choose a challenge"
+
+#: scripts/ui/challenge_dlg.gd:15
+msgid "Un reto cambia las reglas de toda la partida. En modo fácil no cuenta como superado."
+msgstr "A challenge changes the rules of the whole run. On easy mode it does not count as cleared."
+
+#: scripts/ui/challenge_dlg.gd:58
+msgid "Sin reto"
+msgstr "No challenge"
+
+#: scripts/ui/challenge_dlg.gd:58
+msgid "Las reglas de siempre."
+msgstr "The usual rules."
+
+#: scripts/ui/challenge_dlg.gd:64
+msgid "Superado con: %s"
+msgstr "Cleared with: %s"
+
+#: scripts/ui/challenge_dlg.gd:86
+msgid "Reto: %s"
+msgstr "Challenge: %s"
+
+#: scripts/ui/challenge_dlg.gd:86
+msgid "ninguno"
+msgstr "none"
+
+#: scripts/ui/screens/select_screen.gd:351
+msgid "Efectos acumulados"
+msgstr "Accumulated effects"
+
+#: scripts/ui/challenge_dlg.gd:100
+msgid "última: %s"
+msgstr "last: %s"
 
 #~ msgid "• Cuando un ataque atraviesa tu Bloqueo, [b]Osty[/b] recibe el golpe antes que tus PV.\n• Al final de tu turno, Osty ataca automáticamente al enemigo frontal con su [b]Poder[/b].\n• La [b]primera vez[/b] que Osty cae en cada combate vuelve solo con 1 PV al empezar tu siguiente turno. Si vuelve a caer, solo una carta de resurrección lo levanta (las curas normales no lo reviven)."
 #~ msgstr "• When an attack gets past your Block, [b]Osty[/b] takes the hit before your HP.\n• At the end of your turn, Osty automatically attacks the front enemy using its [b]Power[/b].\n• The [b]first time[/b] Osty falls each combat, it returns on its own with 1 HP at the start of your next turn. If it falls again, only a revive card can bring it back (normal heals do not revive it)."

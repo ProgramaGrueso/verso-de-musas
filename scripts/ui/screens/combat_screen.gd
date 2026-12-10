@@ -4,6 +4,7 @@ extends Control
 
 const HAND_CX := 635.0
 const HAND_W := 970.0
+const ENEMY_BASE_Y := 404.0    # base de la fila de enemigos (antes 420): deja 2 filas de estados sobre la mano
 const CARD_W := 168.0
 const CARD_H := 238.56
 const ARENA_POS := Vector2(0, 52)
@@ -358,8 +359,8 @@ func _build_player() -> void:
 	ltw.tween_property(lethal_box, "modulate", Color(1.35, 1.15, 1.15), 0.45).set_trans(Tween.TRANS_SINE)
 	ltw.tween_property(lethal_box, "modulate", Color(0.85, 0.85, 0.85), 0.45).set_trans(Tween.TRANS_SINE)
 	player_status = HFlowContainer.new()
-	player_status.position = Vector2(40, 386)
-	player_status.size = Vector2(260, 34)
+	player_status.position = Vector2(-5, 364.0 + hp_h + 1.0)   # bajo el borde real de la barra de PV   # más ancha que la barra de PV: 6 fichas por fila, 12 estados caben en 2 filas sobre la mano
+	player_status.size = Vector2(350, 34)
 	player_status.alignment = FlowContainer.ALIGNMENT_CENTER
 	player_status.add_theme_constant_override("h_separation", 4)
 	player_status.add_theme_constant_override("v_separation", 3)
@@ -446,14 +447,14 @@ func _build_hud() -> void:
 	discard_btn.pressed.connect(func(): Dlg.view_cards(tr("Pila de descarte"), C.discard, C))
 	ui_layer.add_child(discard_btn)
 	exhaust_btn = _pile_btn("exhaust", 60, tr("[b][color=#f0cf7a]Agotadas[/color][/b]\nSalen del combate. Clic para verlas."))
-	exhaust_btn.position = Vector2(1206, 548)
+	exhaust_btn.position = Vector2(1206, 554)
 	exhaust_btn.pressed.connect(func(): Dlg.view_cards(tr("Cartas agotadas"), C.exhaust, C))
 	ui_layer.add_child(exhaust_btn)
 	var ew := roundf(220.0 * minf(UIK.text_scale, 1.22))
 	var eh := roundf(54.0 * minf(UIK.text_scale, 1.15))
 	end_btn = Button.new()
 	end_btn.text = tr("Terminar turno (Y)")
-	end_btn.position = Vector2(1270.0 - ew, 534.0 - eh)
+	end_btn.position = Vector2(1270.0 - ew, 550.0 - eh)   # baja 16 px: deja sitio a 2 filas de estados del último enemigo
 	end_btn.custom_minimum_size = Vector2(ew, eh)
 	end_btn.size = Vector2(ew, eh)
 	end_btn.add_theme_font_override("font", UIK.font("title"))
@@ -484,8 +485,8 @@ func _build_hud() -> void:
 	ui_layer.add_child(undo_btn)
 	var tip_h := roundf(34.0 * UIK.text_scale)
 	tipbar = UIK.label("", 18, Color.WHITE, "bold", HORIZONTAL_ALIGNMENT_CENTER)
-	tipbar.position = Vector2(160, 62)
-	tipbar.size = Vector2(960, tip_h)
+	tipbar.position = Vector2(160, 62)   # 160..940: deja libre la esquina derecha para «Acto…» y la línea «Reto: …»
+	tipbar.size = Vector2(780, tip_h)
 	UIK.outlined(tipbar, 6)
 	ui_layer.add_child(tipbar)
 
@@ -540,6 +541,23 @@ func _living() -> Array:
 
 func _sleep(secs: float) -> void:
 	await UIK.sleep(self, secs)
+	# con el menú de pausa abierto el combate no avanza (el temporizador del motor no se detiene con el overlay)
+	while _running and _pause_open():
+		await get_tree().process_frame
+
+
+## La pantalla se cerró (o el combate se vació) mientras una corrutina esperaba.
+func _gone() -> bool:
+	return not _running or C.is_empty()
+
+
+func _pause_open() -> bool:
+	if Main.I == null or Main.I.overlay_host == null:
+		return false
+	for o in Main.I.overlay_host.get_children():
+		if o.has_meta("pause"):
+			return true
+	return false
 
 
 func _enemy_view(e) -> EnemyView:
@@ -1170,10 +1188,16 @@ func _update_player() -> void:
 	if st_sig != _pl_status_sig:
 		_pl_status_sig = st_sig
 		EnemyView.sync_status_box(player_status, C.pl.status)
+		_fit_player_status()
 	var low: bool = float(G.hp) / G.maxHp <= 0.3 and G.hp > 0
 	vignette.visible = low
 	_update_incoming()
 	UIK.prof_add("CS._update_player", _pt)
+
+
+## Fichas de estado de la jugadora: 2 filas como mucho (escala mínima 0,8); lo que no cabe pasa a «+N».
+func _fit_player_status() -> void:
+	EnemyView.fit_status_box(player_status, 350.0, 170.0, 2, 0.7, 34.0)
 
 
 ## Vista previa: daño total anunciado por los enemigos y cuánto llegaría a tus PV con el Bloqueo actual.
@@ -1391,7 +1415,8 @@ func _layout_enemies() -> void:
 	for i in n:
 		var v: EnemyView = vis[i]
 		var cx := 500.0 + (i + 0.5) * slot
-		v.position = Vector2(cx - v.size.x / 2.0, 420.0 - v.size.y)
+		v.position = Vector2(cx - v.size.x / 2.0, ENEMY_BASE_Y - v.size.y)
+		v.set_slot_w(minf(slot - 8.0, 260.0))
 
 
 func _update_hud() -> void:
@@ -1447,10 +1472,24 @@ func _update_tip() -> void:
 		t = tr("Pulsa A (o Enter) para jugar · Y: Terminar turno · LB/RB: Cartas") if Meta.settings.confirm else tr("Y: Terminar turno · LB/RB: Cartas")
 	else:
 		t = tr("Elige carta con Stick / D-Pad / LB / RB · A: Seleccionar · Y: Terminar turno · R3: Inspeccionar")
+	# el texto se reparte entre el final de la primera fila de reliquias (Main, a la izquierda) y la esquina de «Acto…»
+	var left := 160.0
+	if Main.I != null and Main.I._tb_relics != null:
+		for r in Main.I._tb_relics.get_children():
+			if r is Control and not r.is_queued_for_deletion() and (r as Control).visible:
+				var rr: Rect2 = (r as Control).get_global_rect()
+				if rr.end.y > tipbar.position.y and rr.position.y < tipbar.position.y + tipbar.size.y:
+					left = maxf(left, rr.end.x + 10.0)
+	if not is_equal_approx(tipbar.position.x, left):
+		tipbar.position.x = left
+		tipbar.size.x = 940.0 - left
+		tipbar.text = ""   # fuerza el reajuste de la fuente
 	if tipbar.text != t:
 		tipbar.text = t
 		if t != "":
-			UIK.fit_title(tipbar, 940.0, 12)
+			tipbar.remove_theme_font_size_override("font_size")   # fit_title solo baja: el texto largo anterior no debe dejarlo pequeño
+			UIK.fit_title(tipbar, 940.0 - left - 10.0, 11)
+		tipbar.size.x = 940.0 - left   # la etiqueta crece con el texto largo antes de bajar la fuente
 	tipbar.visible = t != ""
 
 
@@ -1534,6 +1573,11 @@ func _sync_hand_next_frame() -> void:
 func _discard_anim(v: CardView) -> void:
 	if v == _drag_view:
 		_drag_view = null
+	if v.has_meta("lay_tw"):
+		var old = v.get_meta("lay_tw")
+		if old is Tween and old.is_valid():
+			old.kill()
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var tw := v.create_tween().set_parallel(true)
 	var dest := discard_btn.position + discard_btn.size / 2.0 - v.size / 2.0
 	tw.tween_property(v, "position", dest, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -1542,12 +1586,30 @@ func _discard_anim(v: CardView) -> void:
 	tw.chain().tween_callback(v.queue_free)
 
 
-func _card_target(i: int, n: int, v: CardView) -> Dictionary:
-	var off := i - (n - 1) / 2.0
+func _hand_span(n: int) -> Vector2:
+	## (centro, paso) de la mano: simétrica sobre HAND_CX; si su borde derecho llegaría al botón de fin de turno,
+	## primero se desplaza a la izquierda (hasta el contador de energía) y después se aprieta el abanico.
 	var step := 0.0
 	if n > 1:
 		step = minf(CARD_W - 6.0, (HAND_W - CARD_W) / (n - 1))
-	var cx := HAND_CX + off * step
+	var w := (n - 1) * step + CARD_W
+	var cxm := HAND_CX
+	var hi := (end_btn.position.x if end_btn != null else 1050.0) - 16.0   # 16: la esquina girada de la última carta
+	var lo := 132.0                                                      # a la derecha del contador de energía (22..118)
+	if cxm + w / 2.0 > hi:
+		var left := maxf(lo, hi - w)
+		if left + w > hi and n > 1:
+			step = (hi - left - CARD_W) / (n - 1)
+			w = (n - 1) * step + CARD_W
+		cxm = left + w / 2.0
+	return Vector2(cxm, step)
+
+
+func _card_target(i: int, n: int, v: CardView) -> Dictionary:
+	var off := i - (n - 1) / 2.0
+	var sp := _hand_span(n)
+	var step := sp.y
+	var cx := sp.x + off * step
 	var cy := 720.0 - 6.0 - CARD_H / 2.0 + absf(off) * absf(off) * 1.3
 	var rot := deg_to_rad(off * 2.2)
 	var scale_v := 1.0
@@ -1668,7 +1730,7 @@ func _input(ev: InputEvent) -> void:
 		var mp := get_viewport().get_mouse_position()
 		if not _dragging and _press_pos.distance_to(mp) > 14.0 and is_instance_valid(_press_card):
 			_begin_drag(_press_card)
-		if _dragging and _drag_view != null:
+		if _dragging and _drag_view != null and is_instance_valid(_drag_view):
 			_drag_view.position = mp - _drag_view.size / 2.0
 			var tgt = _enemy_at(mp)
 			_highlight_target(tgt)
@@ -1685,6 +1747,13 @@ func _input(ev: InputEvent) -> void:
 			_cancel_drag()
 		else:
 			_cancel_sel()
+
+
+## Cancela un gesto de carta a medias (pulsada o arrastrada); lo usa la inspección por teclado para que soltar el ratón después no juegue la carta.
+func cancel_gesture() -> void:
+	if _dragging:
+		_cancel_drag()
+	_press_card = null
 
 
 func _begin_drag(v: CardView) -> void:
@@ -1751,7 +1820,13 @@ func _end_drag() -> void:
 	_dragging = false
 	_drag_view = null
 	_highlight_target(null)
-	if v == null or not is_instance_valid(v):
+	if v == null or not is_instance_valid(v) or busy or C.over != "":
+		# la carta arrastrada ya no existe (se descartó) o el combate está resolviendo algo: se limpia el gesto
+		for e in C.enemies:
+			var ev0 := _enemy_view(e)
+			if ev0:
+				ev0.set_target_ok(pending != null and e.hp > 0)
+		_layout_hand(true)
 		return
 	var inst: Dictionary = v.inst
 	var d := Eng.card_def(inst)
@@ -1901,12 +1976,17 @@ func _on_potion(slot: int) -> void:
 
 
 func _use_potion_now(slot: int, target) -> void:
+	if _dragging:
+		_cancel_drag()
+	_press_card = null
 	busy = true
 	_undo = {}
 	_play_sfx("potion")
 	Eng.use_potion(C, slot, target)
 	_render_all()
 	await _sleep(0.35)
+	if _gone():
+		return
 	if await _check_end():
 		return
 	busy = false
@@ -2067,8 +2147,8 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 	if Main.I.overlay_host.get_child_count() > 0 or busy or C.over != "":
 		return
 	var k: int = ev.keycode
-	if k >= KEY_1 and k <= KEY_9:
-		var idx := k - KEY_1
+	if (k >= KEY_1 and k <= KEY_9) or k == KEY_0:
+		var idx := 9 if k == KEY_0 else k - KEY_1   # la décima carta lleva el 0 (ver num_key)
 		if idx < C.hand.size():
 			_on_card_click(C.hand[idx])
 		get_viewport().set_input_as_handled()
@@ -2192,6 +2272,8 @@ func _play_now(inst: Dictionary, target) -> void:
 	sprite.play(_anim_for(d))
 	if d.type == "attack" or d.fx.get("ostyHit", 0):
 		await _sleep(0.26 if (not Eng.is_x(d.cost) and d.cost >= 2) else 0.18)
+		if _gone():
+			return
 	if not Eng.play_card(C, inst.uid, target):
 		busy = false
 		_undo = {}
@@ -2206,8 +2288,12 @@ func _play_now(inst: Dictionary, target) -> void:
 		_play_sfx("buff")
 	_render_all()
 	await _sleep(0.26)
+	if _gone():
+		return
 	if C.prompt != null:
 		await _handle_prompt()
+		if _gone():
+			return
 	if await _check_end():
 		return
 	busy = false
@@ -2229,6 +2315,9 @@ func _handle_prompt() -> void:
 func _end_turn() -> void:
 	if C.is_empty() or busy or C.over != "" or C.prompt != null:
 		return
+	if _dragging:
+		_cancel_drag()   # fin de turno con una carta en la mano del ratón: se suelta
+	_press_card = null
 	_cancel_sel()
 	busy = true
 	_hold_process(1.0)
@@ -2243,7 +2332,7 @@ func _end_turn() -> void:
 	_play_sfx("enemyTurn")
 	await _sleep(0.8)
 	for e in C.enemies.duplicate():
-		if C.is_empty():
+		if _gone():
 			return
 		if e.hp <= 0 or C.over != "":
 			continue
@@ -2256,9 +2345,13 @@ func _end_turn() -> void:
 			else:
 				ev.act_buff()
 		await _sleep(0.28 if atk else 0.2)
+		if _gone():
+			return   # «Guardar y salir» desde la pausa a mitad del turno enemigo: la pantalla ya no existe
 		Eng.run_enemy_turn(C, e)
 		_render_all()
 		await _sleep((it.get("hits", 1) * 0.26 + 0.28) if atk else 0.38)
+		if _gone():
+			return
 		if C.over != "":
 			break
 	if C.is_empty():
@@ -2288,6 +2381,8 @@ func _check_end() -> bool:
 		_play_sfx("win")
 		_banner(tr("¡Victoria!"))
 		await _sleep(1.1)
+		if _gone():
+			return true
 		_finish_win()
 	else:
 		# ids, no nombres: el historial se lee luego en el idioma activo (DB.death_by_text)
@@ -2312,6 +2407,8 @@ func _check_end() -> bool:
 			if _running:
 				_play_sfx("lose"))
 		await _sleep(2.3)
+		if _gone():
+			return true
 		Nav.game_over()
 	return true
 
