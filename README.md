@@ -8,6 +8,10 @@ Port a Godot 4.7 del deckbuilder roguelike web `../VersoDeMusas` (el web queda c
 ./jugar.sh --editor   # abre el editor
 ```
 
+## Lanzamiento en Steam
+Ver [`STEAM.md`](STEAM.md): bloqueantes, Steamworks (logros, nube, depots), Steam Deck y lista de lanzamiento.
+Builds: `tools/build_release.sh all release` (Windows y Linux en `export/`).
+
 ## Estructura
 ```
 data/            JSON exportado del web (cartas, enemigos, reliquias, eventos, retos, estados)

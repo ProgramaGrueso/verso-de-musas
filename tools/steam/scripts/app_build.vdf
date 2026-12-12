@@ -1,0 +1,14 @@
+"AppBuild"
+{
+	// Sustituye 0000000 por tu App ID y los depots por los que te da Steamworks (normalmente App ID + 1, + 2).
+	"AppID" "0000000"
+	"Desc" "Verso de Musas"
+	"ContentRoot" "../../../export/"
+	"BuildOutput" "../../../export/steam_output/"
+	"SetLive" ""   // vacío: se sube sin publicar; luego se pone en una rama (beta/default) desde Steamworks
+	"Depots"
+	{
+		"0000001" "depot_windows.vdf"
+		"0000002" "depot_linux.vdf"
+	}
+}

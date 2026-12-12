@@ -212,11 +212,12 @@ Objetivo: más decisiones, no más cartas.
 
 ## Fase 5 · Lanzamiento (2–3 semanas)
 
-- [ ] Exportar Linux además de Windows (`export_presets.cfg` solo tiene Windows).
+- [x] Exportar Linux además de Windows: `tools/build_release.sh [all|windows|linux]` (2026-12-12).
 - [ ] Revisión en Steam Deck: 720p, mando, suspensión, legibilidad.
 - [ ] Demo con el Acto I y página de tienda.
-- [ ] Logros de Steam y guardado en nube.
-- [ ] **Localización ES/EN**: hoy todo el texto está incrustado en español; preparar `tr()` antes de que crezca.
+- [~] Logros de Steam y guardado en nube: código listo (`scripts/core/steam_bridge.gd`, Auto-Cloud); falta instalar
+      GodotSteam y darlos de alta en Steamworks. Ver [`STEAM.md`](STEAM.md).
+- [x] **Localización ES/EN** (interfaz y contenido, `translations/*.po`).
 - [ ] Pipeline de build reproducible, soak test de 50 partidas seguidas y reporte de fallos opcional.
 
 **Salida:** build listo para tienda, 60 fps estables en Deck y cero crashes en el soak test.

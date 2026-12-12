@@ -1,0 +1,9 @@
+"lang"
+{
+	"Language"	"spanish"
+	"Tokens"
+	{
+		"#Menu"	"En el menú"
+		"#InRun"	"Jugando con {%muse%} · Acto {%act%}"
+	}
+}

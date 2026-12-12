@@ -1,0 +1,40 @@
+api_name,name_es,desc_es,name_en,desc_en,icon_art
+ACH_PRIMER_JEFE,Telón del Primer Acto,Derrota a tu primer jefe.,First Act Curtain,Defeat your first boss.,lore:ach_primer_jefe
+ACH_PRIMER_ELITE,Cazadora de Élites,Derrota a un élite.,Elite Huntress,Defeat an elite.,lore:savia
+ACH_ACTO2,Más Allá del Puerto,Llega al Acto II.,Beyond the Harbor,Reach Act II.,bg:overgrowth
+ACH_PRIMERA_VICTORIA,La Canción Sigue,Gana una partida.,The Song Goes On,Win a run.,lore:ach_primera_victoria
+ACH_CINCO_PARTIDAS,Oído Afinado,"Termina 5 partidas, ganes o pierdas.",Perfect Pitch,"Finish 5 runs, win or lose.",lore:canto
+ACH_VOZ_ZAFIRO,El Acero Canta,Gana una partida con Zafiro.,Steel Sings,Win a run with Zafiro.,lore:ach_voz_zafiro
+ACH_VOZ_LIA,Silbido Final,Gana una partida con Lia.,Final Whistle,Win a run with Lia.,lore:ach_voz_lia
+ACH_VOZ_CLAUDIA,Nombres Recordados,Gana una partida con Claudia.,Names Remembered,Win a run with Claudia.,lore:ach_voz_claudia
+ACH_VOZ_AURORA,Amanecer Eterno,Gana una partida con Aurora.,Eternal Dawn,Win a run with Aurora.,lore:ach_voz_aurora
+ACH_VOZ_IRENE,Cuerda Infinita,Gana una partida con Irene.,Endless Wind-Up,Win a run with Irene.,lore:ach_voz_irene
+ACH_VOZ_SELENE,Pleamar,Gana una partida con Selene.,High Water,Win a run with Selene.,lore:ach_voz_selene
+ACH_ACORDE,Acorde Completo,Gana una partida con cada una de las seis musas.,Full Chord,Win a run with each of the six muses.,lore:seis
+ACH_NM1,Melodía Invertida,Gana una partida en Pesadilla 1 o superior.,Inverted Melody,Win a run on Nightmare 1 or higher.,lore:ach_nm1
+ACH_NM5,Medianoche,Gana una partida en Pesadilla 5 o superior.,Midnight,Win a run on Nightmare 5 or higher.,lore:ach_nm5
+ACH_NM10,La Canción se Hereda,Gana una partida en Pesadilla 10.,The Song Lives On,Win a run on Nightmare 10.,lore:ach_nm10
+ACH_NM_CORAL,Pesadilla Coral,Gana en Pesadilla 1 o superior con las seis musas.,Choral Nightmare,Win on Nightmare 1 or higher with all six muses.,lore:pesadilla6
+ACH_INTOCABLE,Intocable,Derrota a un jefe sin perder PV en ese combate.,Untouchable,Defeat a boss without losing HP in that combat.,lore:sinrasguno
+ACH_PRESTISSIMO,Prestissimo,Derrota a un jefe en 3 turnos o menos.,Prestissimo,Defeat a boss in 3 turns or fewer.,bg:ev_coliseo
+ACH_BESTIARIO,Bestiario de la Aguja,Derrota a seis jefes distintos.,Bestiary of the Spire,Defeat six different bosses.,lore:cera
+ACH_GUARDIANES,Guardianes Caídos,Derrota a 25 élites.,Fallen Guardians,Defeat 25 elites.,bg:ev_duelo
+ACH_FORTISSIMO,Fortissimo,Inflige 60 de daño con un solo golpe.,Fortissimo,Deal 60 damage in a single hit.,lore:leyenda
+ACH_CATACLISMO,Cataclismo,Inflige 150 de daño con un solo golpe.,Cataclysm,Deal 150 damage in a single hit.,bg:ev_kraken
+ACH_CRESCENDO,Crescendo,Juega 10 cartas en un solo turno.,Crescendo,Play 10 cards in a single turn.,lore:notas
+ACH_PACIENCIA,Paciencia Letal,Aplica 1000 de Veneno en total.,Lethal Patience,Apply 1000 Poison in total.,lore:veneno
+ACH_MURALLA,Muralla Carmesí,Bloquea 5000 de daño en total.,Crimson Rampart,Block 5000 damage in total.,lore:escudo
+ACH_REQUIEM,Réquiem,Derrota a 500 enemigos en total.,Requiem,Defeat 500 enemies in total.,lore:matanza
+ACH_MINIMALISTA,Minimalista,Gana con 15 cartas o menos en el mazo (sin modo fácil).,Minimalist,Win with 15 cards or fewer in your deck (not in easy mode).,bg:ev_biblioteca
+ACH_ORQUESTA,Orquesta Completa,Gana con 40 cartas o más en el mazo (sin modo fácil).,Full Orchestra,Win with 40 cards or more in your deck (not in easy mode).,lore:movimientos
+ACH_DESAPEGO,Desapego,Gana con 4 reliquias o menos (sin modo fácil).,Detachment,Win with 4 relics or fewer (not in easy mode).,bg:ev_templo_sol
+ACH_TESORO,Bolsillos Llenos,Gana con 500 de oro o más sin gastar (sin modo fácil).,Deep Pockets,Win with 500 or more unspent gold (not in easy mode).,lore:oro2
+ACH_ILESO,Sin un Rasguño,Gana con el 90 % de tus PV o más (sin modo fácil).,Without a Scratch,Win with 90% of your HP or more (not in easy mode).,bg:ev_fuente
+ACH_OTRA_REGLA,Otras Reglas,Supera un reto (sin modo fácil).,Other Rules,Clear one challenge (not on easy mode).,bg:ev_jugador
+ACH_SEIS_REGLAS,Maestra de las Formas,"Supera los 6 retos, con cualquier musa (sin modo fácil).",Mistress of Forms,Clear all 6 challenges with any muse (not on easy mode).,bg:ev_hadas
+ACH_FIEL,Fiel al Día,Supera un reto diario el mismo día.,Faithful to the Day,Clear a daily challenge on the same day.,lore:ach_fiel
+ACH_CONSTANCIA,Constancia,Supera el reto diario 3 días seguidos.,Perseverance,Clear the daily challenge 3 days in a row.,bg:ev_recuerdo
+ACH_SEMANA,Semana Perfecta,Supera el reto diario 7 días seguidos.,Perfect Week,Clear the daily challenge 7 days in a row.,bg:ev_trono
+ACH_GABINETE,Gabinete de Curiosidades,Descubre 40 reliquias distintas.,Cabinet of Curiosities,Discover 40 different relics.,lore:reliquias
+ACH_ARCHIVO,Archivo Completo,Desbloquea todas las cartas y reliquias.,Complete Archive,Unlock every card and relic.,lore:aguja
+ACH_LEYENDA_VIVA,Leyenda Viva,Alcanza la Maestría «Maestra» con una musa.,Living Legend,"Reach the ""Maestro"" Mastery rank with a muse.",lore:ultima

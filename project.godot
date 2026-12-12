@@ -9,11 +9,19 @@ run/low_processor_mode=true
 run/main_scene="res://scenes/main.tscn"
 config/icon="res://assets/ui/claudia_icon.png"
 config/description="Deckbuilder roguelike de musas mágicas del verso"
+config/version="1.0.0"
+boot_splash/bg_color=Color(0.047, 0.039, 0.071, 1)
+boot_splash/show_image=false
 
 [autoload]
 
+SteamBridge="*res://scripts/core/steam_bridge.gd"
 Meta="*res://scripts/core/meta.gd"
 Sfx="*res://scripts/core/sfx.gd"
+
+[steam]
+
+app_id=480
 
 [display]
 
@@ -55,6 +63,7 @@ texture={
 
 [rendering]
 
+environment/defaults/default_clear_color=Color(0.047, 0.039, 0.071, 1)
 renderer/rendering_method="mobile"
 textures/canvas_textures/default_texture_filter=2
 

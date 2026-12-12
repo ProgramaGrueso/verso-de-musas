@@ -48,13 +48,20 @@ static func forced_lang() -> String:
 	return e if _known(e) else ""
 
 
-## Primer arranque: inglés si el sistema está en inglés, si no español. Solo en el juego exportado: desde el
+## Primer arranque: idioma del juego en Steam; si no, español si el sistema lo está y si no inglés. Solo en el juego exportado: desde el
 ## editor (`godot --path .`, tests) se arranca en español para que todo sea reproducible; VDM_LANG=en prueba el
 ## inglés.
 static func system_default() -> String:
-	if OS.has_feature("template") and OS.get_locale_language() == "en":
-		return "en"
-	return "es"
+	if not OS.has_feature("template"):
+		return "es"
+	# con Steam manda el idioma elegido para el juego en la biblioteca; sin él, el del sistema (español solo si lo es)
+	var tree := Engine.get_main_loop() as SceneTree
+	var sb: Node = tree.root.get_node_or_null("SteamBridge") if tree != null and tree.root != null else null
+	if sb != null and sb.has_method("game_language"):
+		var sl: String = sb.game_language()
+		if sl != "":
+			return sl
+	return "es" if OS.get_locale_language() == "es" else "en"
 
 
 static func _known(code: String) -> bool:

@@ -874,8 +874,11 @@ static func _options_fill(o: Overlay, focus_name: String) -> void:
 	col.add_child(kr)
 	var mr := UIK.button(Loc.t("Reiniciar música"))
 	mr.pressed.connect(func(): Sfx.restart_music())
-	var fs := UIK.button(Loc.t("Pantalla completa"))
-	fs.pressed.connect(func(): Main.I._toggle_fullscreen())
+	var fs := UIK.button(Loc.t("Modo ventana") if Main.I.is_fullscreen() else Loc.t("Pantalla completa"))
+	fs.name = "Fullscreen"
+	fs.pressed.connect(func():
+		Main.I._toggle_fullscreen()
+		_options_fill(o, "Fullscreen"))
 	var cl := UIK.button(Loc.t("Cerrar"))
 	cl.name = "Cerrar"
 	cl.pressed.connect(func(): o.close(null))
@@ -1084,6 +1087,52 @@ static func help() -> void:
 	v.add_child(p)
 	b.grab_focus.call_deferred()
 	await o.done
+
+
+## Créditos y licencias (Godot exige mostrar su licencia MIT; las fuentes van con OFL/Bitstream Vera).
+static func credits() -> void:
+	var o := _overlay()
+	var v := _center_col(o)
+	var p := UIK.panel(28)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 12)
+	col.add_child(_title(Loc.t("Créditos"), 32))
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(820, 440)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var g := "[color=#f0cf7a]"
+	var e := "[/color]"
+	var t := "[center][font_size=%d][b]Verso de Musas[/b][/font_size]\n%s %s\n\n" % [UIK.ts(28), Loc.t("Versión"), game_version()]
+	t += g + Loc.t("Un juego de") + e + "\nAsphero Games\n\n"
+	t += g + Loc.t("Motor") + e + "\nGodot Engine %s · godotengine.org\n\n" % Engine.get_version_info().get("string", "")
+	t += g + Loc.t("Tipografías") + e + "\nCinzel · Noto Sans · Noto Color Emoji (SIL Open Font License 1.1)\nDejaVu Sans (Bitstream Vera / dominio público)\n\n"
+	t += g + Loc.t("Gracias por jugar") + e + "[/center]\n\n"
+	t += "[font_size=%d][color=#a99cc2]" % UIK.ts(13)
+	t += "[b]Godot Engine[/b]\n" + Engine.get_license_text().strip_edges() + "\n\n"
+	t += "[b]" + Loc.t("Componentes de terceros incluidos en Godot") + "[/b]\n"
+	var names := PackedStringArray()
+	for c in Engine.get_copyright_info():
+		names.append(str(c.get("name", "")))
+	t += ", ".join(names) + "\n" + Loc.t("Textos completos de las licencias en THIRD_PARTY_LICENSES.txt, junto al ejecutable.")
+	t += "[/color][/font_size]"
+	var r := UIK.rich(t, 18)
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(r)
+	col.add_child(sc)
+	var b := UIK.button(Loc.t("Cerrar"))
+	b.pressed.connect(func(): o.close(null))
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	col.add_child(b)
+	p.add_child(col)
+	v.add_child(p)
+	b.grab_focus.call_deferred()
+	await o.done
+
+
+## Versión del juego (project.godot ▸ application/config/version).
+static func game_version() -> String:
+	return str(ProjectSettings.get_setting("application/config/version", "dev"))
 
 
 ## Tarjeta visual compacta para la guía de «Cómo jugar» (icono + pasos encadenados).

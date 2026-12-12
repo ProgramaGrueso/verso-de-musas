@@ -60,6 +60,7 @@ func _ready() -> void:
 	I = self
 	UIK.text_scale = float(Meta.settings.get("text_scale", 1.0))
 	rebuild_keymap()
+	_apply_display_settings()
 	for k in ["sans", "bold", "title"]:   # precarga fuentes (evita tirón en la primera pantalla)
 		UIK.font(k)
 	UIK.full_rect(self)
@@ -479,7 +480,7 @@ func _first_focusable(n: Node) -> Control:
 
 func _unhandled_key_input(ev: InputEvent) -> void:
 	if ev is InputEventKey and ev.pressed and not ev.echo:
-		if ev.keycode == KEY_F11:
+		if ev.keycode == KEY_F11 or (ev.keycode in [KEY_ENTER, KEY_KP_ENTER] and ev.alt_pressed):
 			_toggle_fullscreen()
 		elif ev.keycode == KEY_M and can_open_deck():
 			open_deck_dialog()
@@ -495,8 +496,36 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 
 
 func _toggle_fullscreen() -> void:
-	var w := get_window()
-	w.mode = Window.MODE_WINDOWED if w.mode == Window.MODE_FULLSCREEN else Window.MODE_FULLSCREEN
+	set_fullscreen(not is_fullscreen())
+
+
+func is_fullscreen() -> bool:
+	var m := get_window().mode
+	return m == Window.MODE_FULLSCREEN or m == Window.MODE_EXCLUSIVE_FULLSCREEN
+
+
+## Pantalla completa (se recuerda en settings.fullscreen). En Steam Deck siempre a pantalla completa.
+func set_fullscreen(on: bool, save: bool = true) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	get_window().mode = Window.MODE_FULLSCREEN if on else Window.MODE_WINDOWED
+	if save:
+		Meta.settings.fullscreen = on
+		Meta.save_settings()
+
+
+## Ajustes de ventana al arrancar: pantalla completa (por defecto en el primer arranque del juego exportado y siempre
+## en Steam Deck) y sincronización vertical.
+func _apply_display_settings() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	if not bool(Meta.settings.get("vsync", true)):   # activada por defecto en el proyecto; settings.json puede apagarla
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	var sb := get_node_or_null("/root/SteamBridge")
+	var deck: bool = sb != null and sb.on_deck
+	var fs_default := OS.has_feature("template")   # desde el editor/tests se arranca en ventana
+	if deck or bool(Meta.settings.get("fullscreen", fs_default)):
+		set_fullscreen(true, false)
 
 
 # ---------- Remapeo de teclas ----------
@@ -690,6 +719,19 @@ func set_screen(node: Control, name: String) -> void:
 	screen_host.add_child(node)
 	UIK.text_scale = ts
 	update_top()
+	_steam_presence(name)
+
+
+## Presencia de Steam («Jugando con Lia · Acto II»). Sin Steam no hace nada.
+func _steam_presence(name: String) -> void:
+	var sb := get_node_or_null("/root/SteamBridge")
+	if sb == null or not sb.active:
+		return
+	if Meta.run is Dictionary and name in ["map", "combat", "reward", "shop", "rest", "event", "favor"]:
+		var c: Dictionary = DB.characters.get(str(Meta.run.get("char", "")), {})
+		sb.presence("#InRun", {"muse": str(c.get("name", "")), "act": str(int(Meta.run.get("act", 1)))})
+	else:
+		sb.presence("#Menu")
 
 
 ## Borde derecho (x) de la fila de reliquias de la barra superior; 0 si no hay ninguna.

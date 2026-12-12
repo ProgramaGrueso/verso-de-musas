@@ -120,7 +120,7 @@ func _ready() -> void:
 	gear.pressed.connect(func():
 		Sfx.play("click")
 		_open_extras(gear))
-	UIK.tip(gear, "[b][color=#f0cf7a]%s[/color][/b]\n%s" % [tr("Menú y opciones"), tr("Opciones, Cómo jugar, Logros, Historial y Galería.")])
+	UIK.tip(gear, "[b][color=#f0cf7a]%s[/color][/b]\n%s" % [tr("Menú y opciones"), tr("Opciones, Cómo jugar, Logros, Historial, Galería y Créditos.")])
 	add_child(gear)
 	# navegación de mando: → desde cualquier botón principal lleva a la tuerca, ← vuelve al primer botón
 	for b in main_btns:
@@ -150,6 +150,14 @@ func _ready() -> void:
 	cred.minimum_size_changed.connect(place_cred)
 	place_cred.call_deferred()
 	_fit_column.call_deferred()
+	var ver := UIK.label("v" + Dlg.game_version(), 13, Color(UIK.DIM, 0.7))
+	ver.name = "Version"
+	ver.position = Vector2(1280 - 120 - 22, 74)
+	ver.size = Vector2(120, 18)
+	ver.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	ver.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UIK.outlined(ver, 4)
+	add_child(ver)
 	Sfx.music("menu", 1, ch)
 	first.grab_focus.call_deferred()
 	UIK.fade_in(self, 0.4)
@@ -224,6 +232,7 @@ func _open_extras(opener: Control) -> void:
 		[tr("Logros  %d/%d") % [Progress.ach_count(Meta.data), Progress.achievements().size()], func(): o.close(null); Nav.achievements()],
 		[tr("Historial"), func(): o.close(null); Nav.history()],
 		[tr("Galería  %d/%d") % [Meta.data.gal.size(), DB.lore.size()], func(): o.close(null); Nav.gallery()],
+		[tr("Créditos"), func(): o.close(null); Dlg.credits()],
 	]
 	for it in items:
 		var b := UIK.button(it[0])

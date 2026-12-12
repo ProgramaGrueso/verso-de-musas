@@ -1,0 +1,11 @@
+"DepotBuild"
+{
+	"DepotID" "0000002"
+	"FileMapping"
+	{
+		"LocalPath" "linux/*"
+		"DepotPath" "."
+		"Recursive" "1"
+	}
+	"FileExclusion" "*.sh"   // el envoltorio de consola de depuración no va al jugador
+}

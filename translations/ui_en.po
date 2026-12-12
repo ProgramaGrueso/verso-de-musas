@@ -8,30 +8,62 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 
+#: scripts/ui/challenge_dlg.gd:14
+msgid "Elige un reto"
+msgstr "Choose a challenge"
+
+#: scripts/ui/challenge_dlg.gd:15
+msgid "Un reto cambia las reglas de toda la partida. En modo fácil no cuenta como superado."
+msgstr "A challenge changes the rules of the whole run. On easy mode it does not count as cleared."
+
+#: scripts/ui/challenge_dlg.gd:37
+#: scripts/ui/dlg.gd:300
+#: scripts/ui/dlg.gd:753
+#: scripts/ui/dlg.gd:1313
+msgid "Cancelar"
+msgstr "Cancel"
+
+#: scripts/ui/challenge_dlg.gd:58
+msgid "Sin reto"
+msgstr "No challenge"
+
+#: scripts/ui/challenge_dlg.gd:58
+msgid "Las reglas de siempre."
+msgstr "The usual rules."
+
+#: scripts/ui/challenge_dlg.gd:64
+msgid "Superado con: %s"
+msgstr "Cleared with: %s"
+
+#: scripts/ui/challenge_dlg.gd:87
+msgid "Reto: %s"
+msgstr "Challenge: %s"
+
+#: scripts/ui/challenge_dlg.gd:87
+msgid "ninguno"
+msgstr "none"
+
+#: scripts/ui/challenge_dlg.gd:100
+msgid "última: %s"
+msgstr "last: %s"
+
 #: scripts/ui/dlg.gd:223
 msgid "Sí"
 msgstr "Yes"
 
 #: scripts/ui/dlg.gd:225
-#: scripts/ui/dlg.gd:823
+#: scripts/ui/dlg.gd:829
 msgid "No"
 msgstr "No"
 
 #: scripts/ui/dlg.gd:249
-#: scripts/ui/dlg.gd:1223
+#: scripts/ui/dlg.gd:1278
 msgid "Entendido"
 msgstr "Got it"
 
 #: scripts/ui/dlg.gd:299
 msgid "Aceptar"
 msgstr "OK"
-
-#: scripts/ui/dlg.gd:300
-#: scripts/ui/dlg.gd:747
-#: scripts/ui/dlg.gd:1258
-#: scripts/ui/screens/event_screen.gd:283
-msgid "Cancelar"
-msgstr "Cancel"
 
 #: scripts/ui/dlg.gd:318
 msgid "Obtenida de un élite"
@@ -79,8 +111,8 @@ msgstr "Exclusive to %s"
 
 #: scripts/ui/dlg.gd:387
 #: scripts/ui/dlg.gd:408
-#: scripts/ui/dlg.gd:873
-#: scripts/ui/dlg.gd:978
+#: scripts/ui/dlg.gd:882
+#: scripts/ui/dlg.gd:987
 msgid "Cerrar"
 msgstr "Close"
 
@@ -108,381 +140,418 @@ msgstr "Upgraded %d"
 msgid "Confirmar"
 msgstr "Confirm"
 
-#: scripts/ui/dlg.gd:664
+#: scripts/ui/dlg.gd:670
 msgid "Coste %s ➜ %s"
 msgstr "Cost %s ➜ %s"
 
-#: scripts/ui/dlg.gd:671
+#: scripts/ui/dlg.gd:677
 msgid "Agotar"
 msgstr "Exhaust"
 
-#: scripts/ui/dlg.gd:671
+#: scripts/ui/dlg.gd:677
 msgid "Retener"
 msgstr "Retain"
 
-#: scripts/ui/dlg.gd:671
+#: scripts/ui/dlg.gd:677
 msgid "Innata"
 msgstr "Innate"
 
-#: scripts/ui/dlg.gd:674
+#: scripts/ui/dlg.gd:680
 msgid "Pierde: %s"
 msgstr "Loses: %s"
 
-#: scripts/ui/dlg.gd:675
+#: scripts/ui/dlg.gd:681
 msgid "Mejora los valores de la carta."
 msgstr "Improves the card's numbers."
 
-#: scripts/ui/dlg.gd:696
+#: scripts/ui/dlg.gd:702
 msgid "Mejorada ➜"
 msgstr "Upgraded ➜"
 
-#: scripts/ui/dlg.gd:725
+#: scripts/ui/dlg.gd:731
 msgid "¿Mejorar esta carta?"
 msgstr "Upgrade this card?"
 
-#: scripts/ui/dlg.gd:730
+#: scripts/ui/dlg.gd:736
 msgid "Ahora"
 msgstr "Now"
 
-#: scripts/ui/dlg.gd:730
+#: scripts/ui/dlg.gd:736
 msgid "Mejorada"
 msgstr "Upgraded"
 
-#: scripts/ui/dlg.gd:746
-#: scripts/ui/screens/rest_screen.gd:47
-#: scripts/ui/screens/rest_screen.gd:53
+#: scripts/ui/dlg.gd:752
+#: scripts/ui/screens/rest_screen.gd:48
+#: scripts/ui/screens/rest_screen.gd:54
 msgid "Mejorar"
 msgstr "Upgrade"
 
-#: scripts/ui/dlg.gd:816
-#: scripts/ui/dlg.gd:1254
-#: scripts/ui/main.gd:832
-#: scripts/ui/screens/title_screen.gd:161
+#: scripts/ui/dlg.gd:822
+#: scripts/ui/dlg.gd:1309
+#: scripts/ui/main.gd:957
+#: scripts/ui/screens/title_screen.gd:229
 msgid "Opciones"
 msgstr "Options"
 
-#: scripts/ui/dlg.gd:817
+#: scripts/ui/dlg.gd:823
 msgid "Música"
 msgstr "Music"
 
-#: scripts/ui/dlg.gd:818
+#: scripts/ui/dlg.gd:824
 msgid "Sonidos"
 msgstr "Sound effects"
 
-#: scripts/ui/dlg.gd:821
+#: scripts/ui/dlg.gd:827
 msgid "Jugar carta"
 msgstr "Play cards"
 
-#: scripts/ui/dlg.gd:821
+#: scripts/ui/dlg.gd:827
 msgid "Elegir y confirmar (más seguro)"
 msgstr "Select, then confirm (safer)"
 
-#: scripts/ui/dlg.gd:821
+#: scripts/ui/dlg.gd:827
 msgid "Un solo clic"
 msgstr "Single click"
 
-#: scripts/ui/dlg.gd:822
+#: scripts/ui/dlg.gd:828
 msgid "Animaciones"
 msgstr "Animations"
 
-#: scripts/ui/dlg.gd:822
+#: scripts/ui/dlg.gd:828
 msgid "Rápidas"
 msgstr "Fast"
 
-#: scripts/ui/dlg.gd:822
+#: scripts/ui/dlg.gd:828
 msgid "Normales"
 msgstr "Normal"
 
-#: scripts/ui/dlg.gd:823
-#: scripts/ui/dlg.gd:824
+#: scripts/ui/dlg.gd:829
+#: scripts/ui/dlg.gd:830
 msgid "Reducir movimiento"
 msgstr "Reduce motion"
 
-#: scripts/ui/dlg.gd:823
+#: scripts/ui/dlg.gd:829
 msgid "Sí (sin sacudidas ni partículas)"
 msgstr "On (no shake or particles)"
 
-#: scripts/ui/dlg.gd:824
+#: scripts/ui/dlg.gd:830
 msgid "Apaga las sacudidas de pantalla, el hitstop de los golpes, los anillos y las partículas. Los colores y los sonidos se mantienen."
 msgstr "Turns off screen shake, hit-stop on impacts, rings and particles. Colors and sounds stay the same."
 
-#: scripts/ui/dlg.gd:828
+#: scripts/ui/dlg.gd:834
 msgid "Idioma"
 msgstr "Language"
 
-#: scripts/ui/dlg.gd:844
-#: scripts/ui/dlg.gd:858
+#: scripts/ui/dlg.gd:850
+#: scripts/ui/dlg.gd:864
 msgid "Tamaño del texto"
 msgstr "Text size"
 
-#: scripts/ui/dlg.gd:858
+#: scripts/ui/dlg.gd:864
 msgid "Agranda las letras de menús, diálogos, cartas y ayudas. Se aplica a cada pantalla al abrirla."
 msgstr "Enlarges the text in menus, dialogs, cards and tooltips. Applies to each screen when it opens."
 
-#: scripts/ui/dlg.gd:860
+#: scripts/ui/dlg.gd:866
 msgid "Controles"
 msgstr "Controls"
 
-#: scripts/ui/dlg.gd:861
+#: scripts/ui/dlg.gd:867
 msgid "Teclado…"
 msgstr "Keyboard…"
 
-#: scripts/ui/dlg.gd:865
+#: scripts/ui/dlg.gd:871
 msgid "Cambia las teclas de las acciones"
 msgstr "Rebind the keys for each action"
 
-#: scripts/ui/dlg.gd:869
+#: scripts/ui/dlg.gd:875
 msgid "Reiniciar música"
 msgstr "Restart music"
 
-#: scripts/ui/dlg.gd:871
+#: scripts/ui/dlg.gd:877
+msgid "Modo ventana"
+msgstr "Windowed"
+
+#: scripts/ui/dlg.gd:877
 msgid "Pantalla completa"
 msgstr "Fullscreen"
 
-#: scripts/ui/dlg.gd:928
+#: scripts/ui/dlg.gd:937
 msgid "Controles · teclado"
 msgstr "Controls · keyboard"
 
-#: scripts/ui/dlg.gd:929
+#: scripts/ui/dlg.gd:938
 msgid "Pulsa una acción y después la tecla nueva (Esc cancela). Si esa tecla ya era de otra acción, se intercambian. Las flechas, Enter, Espacio, Esc, 1–9, F1 y F11 son fijas; el mando no cambia."
 msgstr "Click an action, then press the new key (Esc cancels). If that key already belonged to another action, the two swap. Arrows, Enter, Space, Esc, 1–9, F1 and F11 are fixed; the gamepad doesn't change."
 
-#: scripts/ui/dlg.gd:954
+#: scripts/ui/dlg.gd:963
 msgid "Pulsa…"
 msgstr "Press…"
 
-#: scripts/ui/dlg.gd:955
+#: scripts/ui/dlg.gd:964
 msgid "Pulsa la tecla nueva para «%s» (Esc cancela)."
 msgstr "Press the new key for “%s” (Esc cancels)."
 
-#: scripts/ui/dlg.gd:972
+#: scripts/ui/dlg.gd:981
 msgid "Restablecer"
 msgstr "Reset"
 
-#: scripts/ui/dlg.gd:977
+#: scripts/ui/dlg.gd:986
 msgid "Teclas por defecto."
 msgstr "Default keys restored."
 
-#: scripts/ui/dlg.gd:1040
-#: scripts/ui/dlg.gd:1255
-#: scripts/ui/main.gd:817
-#: scripts/ui/screens/title_screen.gd:162
+#: scripts/ui/dlg.gd:1049
+#: scripts/ui/dlg.gd:1310
+#: scripts/ui/main.gd:942
+#: scripts/ui/screens/title_screen.gd:230
 msgid "Cómo jugar"
 msgstr "How to play"
 
-#: scripts/ui/dlg.gd:1051
+#: scripts/ui/dlg.gd:1060
 msgid "1. Tu turno"
 msgstr "1. Your turn"
 
-#: scripts/ui/dlg.gd:1052
+#: scripts/ui/dlg.gd:1061
 msgid "3 Energía"
 msgstr "3 Energy"
 
-#: scripts/ui/dlg.gd:1053
+#: scripts/ui/dlg.gd:1062
 msgid "Juega cartas"
 msgstr "Play cards"
 
-#: scripts/ui/dlg.gd:1054
+#: scripts/ui/dlg.gd:1063
 #: scripts/ui/main.gd:15
 msgid "Terminar turno"
 msgstr "End turn"
 
-#: scripts/ui/dlg.gd:1056
+#: scripts/ui/dlg.gd:1065
 msgid "2. Defensa"
 msgstr "2. Defense"
 
-#: scripts/ui/dlg.gd:1057
+#: scripts/ui/dlg.gd:1066
 msgid "Daño enemigo"
 msgstr "Enemy damage"
 
-#: scripts/ui/dlg.gd:1058
+#: scripts/ui/dlg.gd:1067
 msgid "Bloqueo cubre"
 msgstr "Block absorbs"
 
-#: scripts/ui/dlg.gd:1059
+#: scripts/ui/dlg.gd:1068
 msgid "PV restantes"
 msgstr "Remaining HP"
 
-#: scripts/ui/dlg.gd:1061
+#: scripts/ui/dlg.gd:1070
 msgid "3. Musas"
 msgstr "3. Muses"
 
-#: scripts/ui/dlg.gd:1062
+#: scripts/ui/dlg.gd:1071
 msgid "Cuerda"
 msgstr "Wind-Up"
 
-#: scripts/ui/dlg.gd:1063
+#: scripts/ui/dlg.gd:1072
 msgid "Orbes"
 msgstr "Orbs"
 
-#: scripts/ui/dlg.gd:1064
+#: scripts/ui/dlg.gd:1073
 msgid "Calor / Luz"
 msgstr "Heat / Glow"
 
-#: scripts/ui/dlg.gd:1073
+#: scripts/ui/dlg.gd:1082
 msgid "¡A jugar!"
 msgstr "Let's play!"
 
-#: scripts/ui/dlg.gd:1121
+#: scripts/ui/dlg.gd:1099
+#: scripts/ui/screens/title_screen.gd:234
+msgid "Créditos"
+msgstr "Credits"
+
+#: scripts/ui/dlg.gd:1105
+msgid "Versión"
+msgstr "Version"
+
+#: scripts/ui/dlg.gd:1106
+msgid "Un juego de"
+msgstr "A game by"
+
+#: scripts/ui/dlg.gd:1107
+msgid "Motor"
+msgstr "Engine"
+
+#: scripts/ui/dlg.gd:1108
+msgid "Tipografías"
+msgstr "Fonts"
+
+#: scripts/ui/dlg.gd:1109
+msgid "Gracias por jugar"
+msgstr "Thanks for playing"
+
+#: scripts/ui/dlg.gd:1112
+msgid "Componentes de terceros incluidos en Godot"
+msgstr "Third-party components included in Godot"
+
+#: scripts/ui/dlg.gd:1116
+msgid "Textos completos de las licencias en THIRD_PARTY_LICENSES.txt, junto al ejecutable."
+msgstr "Full license texts in THIRD_PARTY_LICENSES.txt, next to the executable."
+
+#: scripts/ui/dlg.gd:1176
 msgid "Mecánica de Irene: Cuerda"
 msgstr "Irene's Mechanic: Wind-Up"
 
-#: scripts/ui/dlg.gd:1122
+#: scripts/ui/dlg.gd:1177
 msgid "Cada carta de Engranaje aprovecha tu Cuerda para repetirse."
 msgstr "Every Gear card uses your Wind-Up to trigger twice."
 
-#: scripts/ui/dlg.gd:1125
+#: scripts/ui/dlg.gd:1180
 msgid "Ganas Cuerda\n(máx. 10)"
 msgstr "Gain Wind-Up\n(max 10)"
 
-#: scripts/ui/dlg.gd:1126
+#: scripts/ui/dlg.gd:1181
 msgid "Juegas carta\nde Engranaje"
 msgstr "Play a Gear\ncard"
 
-#: scripts/ui/dlg.gd:1127
+#: scripts/ui/dlg.gd:1182
 msgid "Gasta 1 Cuerda\ny se repite"
 msgstr "Spend 1 Wind-Up\nto repeat it"
 
-#: scripts/ui/dlg.gd:1129
+#: scripts/ui/dlg.gd:1184
 msgid "• [b]Cuerda[/b] es el recurso clave de Irene.\n• Cuando juegas una carta de [b]Engranaje[/b] teniendo al menos 1 de Cuerda, gastas 1 y su efecto se ejecuta [b]dos veces[/b].\n• Acumula Cuerda antes de tus Engranajes más fuertes para multiplicar daño y Bloqueo."
 msgstr "• [b]Wind-Up[/b] is Irene's core resource.\n• When you play a [b]Gear[/b] card with at least 1 Wind-Up, you spend 1 and its effect triggers [b]twice[/b].\n• Build up Wind-Up before your strongest Gear cards to multiply damage and Block."
 
-#: scripts/ui/dlg.gd:1131
+#: scripts/ui/dlg.gd:1186
 msgid "Mecánica de Selene: Orbes"
 msgstr "Selene's Mechanic: Orbs"
 
-#: scripts/ui/dlg.gd:1132
+#: scripts/ui/dlg.gd:1187
 msgid "Canaliza orbes de agua que actúan al final de tu turno y se evocan al rotar."
 msgstr "Channel water orbs that trigger at end of turn and Evoke when rotated out."
 
-#: scripts/ui/dlg.gd:1135
+#: scripts/ui/dlg.gd:1190
 msgid "Ola\nDaño 3 / Evocar 8"
 msgstr "Wave\n3 dmg / Evoke 8"
 
-#: scripts/ui/dlg.gd:1136
+#: scripts/ui/dlg.gd:1191
 msgid "Bruma\nBloqueo 2 / Evocar 5"
 msgstr "Mist\n2 Block / Evoke 5"
 
-#: scripts/ui/dlg.gd:1137
+#: scripts/ui/dlg.gd:1192
 msgid "Abismo\nCrece +3 / Evocar"
 msgstr "Abyss\nGrows +3 / Evoke"
 
-#: scripts/ui/dlg.gd:1138
+#: scripts/ui/dlg.gd:1193
 msgid "Perla\n+1 ⚡ / Evocar +2 ⚡"
 msgstr "Pearl\n+1 ⚡ / Evoke +2 ⚡"
 
-#: scripts/ui/dlg.gd:1140
+#: scripts/ui/dlg.gd:1195
 msgid "• [b]Canalizar[/b] coloca un orbe en el primer hueco libre.\n• Al final de tu turno, cada orbe activa su efecto [b]pasivo[/b].\n• Si todos los huecos están llenos, canalizar uno nuevo [b]Evoca[/b] el orbe frontal (el primero) con un efecto más potente."
 msgstr "• [b]Channeling[/b] places an orb in the first empty slot.\n• At the end of your turn, every orb triggers its [b]passive[/b] effect.\n• If all slots are full, channeling a new orb [b]Evokes[/b] the front (oldest) orb for a stronger effect."
 
-#: scripts/ui/dlg.gd:1142
+#: scripts/ui/dlg.gd:1197
 msgid "Mecánica de Claudia: Osty"
 msgstr "Claudia's Mechanic: Osty"
 
-#: scripts/ui/dlg.gd:1143
+#: scripts/ui/dlg.gd:1198
 msgid "Tu mano espectral te protege del daño y golpea cada turno."
 msgstr "Your spectral hand shields you from damage and strikes every turn."
 
-#: scripts/ui/dlg.gd:1146
+#: scripts/ui/dlg.gd:1201
 msgid "1. Tu Bloqueo\nabsorbe primero"
 msgstr "1. Your Block\nabsorbs first"
 
-#: scripts/ui/dlg.gd:1147
+#: scripts/ui/dlg.gd:1202
 msgid "2. Osty cubre\nel daño restante"
 msgstr "2. Osty takes\nremaining damage"
 
-#: scripts/ui/dlg.gd:1148
+#: scripts/ui/dlg.gd:1203
 msgid "3. Fin de turno:\nataca con su Poder"
 msgstr "3. End of turn:\nstrikes with Power"
 
-#: scripts/ui/dlg.gd:1150
+#: scripts/ui/dlg.gd:1205
 msgid "• Cuando un ataque atraviesa tu Bloqueo, [b]Osty[/b] recibe el golpe antes que tus PV.\n• Al final de tu turno, Osty ataca automáticamente al enemigo frontal con su [b]Poder[/b].\n• Si Osty cae, vuelve solo con 1 PV tras [b]2 turnos[/b] (o al instante con una carta de resurrección; las curas normales no lo reviven)."
 msgstr "• When an attack gets past your Block, [b]Osty[/b] takes the hit before your HP.\n• At the end of your turn, Osty automatically attacks the front enemy using its [b]Power[/b].\n• If Osty falls, it returns on its own with 1 HP after [b]2 turns[/b] (or immediately with a revive card; normal heals do not revive it)."
 
-#: scripts/ui/dlg.gd:1152
+#: scripts/ui/dlg.gd:1207
 msgid "Mecánica de Aurora: Calor y Resplandor"
 msgstr "Aurora's Mechanic: Heat & Glow"
 
-#: scripts/ui/dlg.gd:1153
+#: scripts/ui/dlg.gd:1208
 msgid "Combina Danzas para acumular Calor y ciega a los enemigos con Resplandor."
 msgstr "Chain Dances to build Heat and blind enemies with Glow."
 
-#: scripts/ui/dlg.gd:1156
+#: scripts/ui/dlg.gd:1211
 msgid "Cartas de Danza\nacumulan Calor"
 msgstr "Dance cards\nbuild Heat"
 
-#: scripts/ui/dlg.gd:1157
+#: scripts/ui/dlg.gd:1212
 msgid "Remates consumen\nCalor → +daño"
 msgstr "Finishers spend\nHeat → +damage"
 
-#: scripts/ui/dlg.gd:1158
+#: scripts/ui/dlg.gd:1213
 msgid "Resplandor: daña y\nreduce el golpe rival"
 msgstr "Glow: damages &\nweakens enemy hits"
 
-#: scripts/ui/dlg.gd:1160
+#: scripts/ui/dlg.gd:1215
 msgid "• [b]Calor[/b]: las cartas de Danza lo acumulan; tus remates lo consumen para golpear mucho más fuerte.\n• [b]Resplandor[/b]: cuando un enemigo con Resplandor ataca, sufre daño igual a su Resplandor y su ataque inflige menos daño (baja 1 por turno)."
 msgstr "• [b]Heat[/b]: Dance cards build it up; your finishers consume it to hit much harder.\n• [b]Glow[/b]: when an enemy with Glow attacks, it takes damage equal to its Glow and deals less damage (decays by 1 each turn)."
 
-#: scripts/ui/dlg.gd:1244
-#: scripts/ui/main.gd:818
+#: scripts/ui/dlg.gd:1299
+#: scripts/ui/main.gd:943
 msgid "Pausa"
 msgstr "Pause"
 
-#: scripts/ui/dlg.gd:1253
+#: scripts/ui/dlg.gd:1308
 msgid "Seguir jugando"
 msgstr "Keep playing"
 
-#: scripts/ui/dlg.gd:1256
-#: scripts/ui/dlg.gd:1258
+#: scripts/ui/dlg.gd:1311
+#: scripts/ui/dlg.gd:1313
 msgid "Guardar y salir"
 msgstr "Save and quit"
 
-#: scripts/ui/dlg.gd:1257
+#: scripts/ui/dlg.gd:1312
 msgid "Tu partida está guardada en este punto del mapa."
 msgstr "Your run is saved at this point on the map."
 
-#: scripts/ui/dlg.gd:1257
+#: scripts/ui/dlg.gd:1312
 msgid "Tu partida se guarda al inicio de esta sala, y la sala se repetirá al continuar."
 msgstr "Your run is saved at the start of this room, and the room will replay when you continue."
 
-#: scripts/ui/dlg.gd:1258
+#: scripts/ui/dlg.gd:1313
 msgid "¿Guardar y salir al menú?"
 msgstr "Save and return to the menu?"
 
-#: scripts/ui/dlg.gd:1264
+#: scripts/ui/dlg.gd:1319
 msgid "Partida guardada. Puedes continuar desde el menú."
 msgstr "Run saved. You can continue from the menu."
 
-#: scripts/ui/dlg.gd:1265
+#: scripts/ui/dlg.gd:1320
 msgid "Rendirse"
 msgstr "Give up"
 
-#: scripts/ui/dlg.gd:1266
+#: scripts/ui/dlg.gd:1321
 msgid "¿Seguro que quieres rendirte?"
 msgstr "Are you sure you want to give up?"
 
-#: scripts/ui/dlg.gd:1266
+#: scripts/ui/dlg.gd:1321
 msgid "La partida terminará como una derrota."
 msgstr "The run will end as a defeat."
 
-#: scripts/ui/dlg.gd:1266
+#: scripts/ui/dlg.gd:1321
 msgid "Rendirme"
 msgstr "Give up"
 
-#: scripts/ui/dlg.gd:1266
+#: scripts/ui/dlg.gd:1321
 msgid "Seguir luchando"
 msgstr "Keep fighting"
 
-#: scripts/ui/dlg.gd:1273
+#: scripts/ui/dlg.gd:1328
 #: scripts/ui/screens/end_screen.gd:64
 msgid "Semilla: %d"
 msgstr "Seed: %d"
 
-#: scripts/ui/dlg.gd:1276
+#: scripts/ui/dlg.gd:1331
 msgid "Copiar"
 msgstr "Copy"
 
-#: scripts/ui/dlg.gd:1279
+#: scripts/ui/dlg.gd:1334
 msgid "Semilla copiada: %d"
 msgstr "Seed copied: %d"
 
@@ -523,133 +592,137 @@ msgstr "Power"
 msgid "Otras"
 msgstr "Other"
 
-#: scripts/ui/dlg.gd:988
+#: scripts/ui/dlg.gd:997
 msgid "[b][color=#f0cf7a]Objetivo[/color][/b]\nSube la torre superando 3 zonas. Elige tu camino en el mapa, derrota enemigos y jefes, y mejora tu mazo de cartas.\n\n[b][color=#f0cf7a]Tu turno[/color][/b]\n• Tienes ⚡ energía (3 por turno). Cada carta tiene un coste en la esquina.\n• Haz clic en una carta para elegirla y otra vez para jugarla (o arrástrala hacia arriba). Si la carta ataca a un enemigo concreto, haz clic en el enemigo.\n• Encima de cada enemigo ves su intención: ⚔️ ataque (con el daño), 🛡️ defensa, ⬇️ te debilita, ⬆️ se fortalece.\n• Sobre tu barra de vida verás el daño total que llega este turno y cuántos PV perderías con tu Bloqueo actual.\n• Pulsa Terminar turno cuando acabes. El Bloqueo 🛡️ te protege del daño solo durante un turno.\n\n[b][color=#f0cf7a]Teclado[/color][/b]\n← → eligen carta · ↑ ↓ cambian de enemigo · Enter o Espacio juegan · {terminar_turno} termina el turno · Esc cancela. También 1–9 para elegir una carta.\n{pocion_1} / {pocion_2} / {pocion_3} / {pocion_4}: usar la poción del hueco 1 / 2 / 3 / 4 · {robo}: mazo de robo · {descarte}: descarte · {agotadas}: agotadas · {deshacer}: deshacer la última carta (modo fácil).\n{ver_mazo}: ver tu mazo · {inspeccionar}: inspeccionar estados, intenciones y reliquias · {ayuda} o F1: esta ayuda · F11: pantalla completa. Las teclas se cambian en Opciones ▸ Controles.\n\n[b][color=#f0cf7a]Mando (Xbox / Gamepad)[/color][/b]\nStick izquierdo / D-Pad: navegar cartas y menús · LB / RB: pasar cartas · A: jugar / confirmar · B: cancelar / volver · Y: terminar turno · X: mazo de robo · LT: poción · RT: descarte · Back / View: ver mazo · Start: menú de pausa.\nR3 (clic del stick derecho): inspeccionar estados, intenciones, reliquias y pociones (D-Pad mueve · A abre la ficha de una reliquia · B sale) · Stick derecho: desplazar listas largas.\n\n[b][color=#f0cf7a]Tus personajes[/color][/b]\n• [color=#ff8a93]Zafiro[/color]: Fuerza, Bloqueo y fuego. Sacrifica vida para golpear más fuerte.\n• [color=#8bf0a4]Lia[/color]: Veneno, Cuchillas y robar cartas. Rápida y letal.\n• [color=#caa5ff]Claudia[/color]: invoca a Osty, su mano espectral, que absorbe daño y ataca cada turno.\n• [color=#ffc46b]Aurora[/color]: Resplandor y Calor. Ciega a los enemigos y remata con cartas de Danza.\n• [color=#ffa6dc]Irene[/color]: acumula Cuerda; con ella, las cartas de Engranaje se repiten.\n• [color=#9cc9ff]Selene[/color]: canaliza orbes de agua (Ola, Bruma, Abismo, Perla) que actúan cada turno y se evocan.\n\n[b][color=#f0cf7a]Consejos[/color][/b]\n• Pasa el ratón sobre cualquier estado, reliquia o carta para ver qué hace. Haz clic en una reliquia para ver su ficha.\n• Descansa 🔥 cuando tu vida esté baja. Las tiendas 💰 permiten eliminar cartas malas.\n• Si pierdes, ¡vuelve a intentarlo! Cada partida es distinta. El modo fácil da más vida, enemigos más débiles y permite deshacer la última carta.\n• Cada partida tiene una semilla: escríbela al elegir musa para repetir los mismos mapas, o juega el Reto diario, igual para todo el mundo."
 msgstr "[b][color=#f0cf7a]Goal[/color][/b]\nClimb the tower through 3 zones. Choose your path on the map, defeat enemies and bosses, and improve your deck.\n\n[b][color=#f0cf7a]Your turn[/color][/b]\n• You have ⚡ energy (3 per turn). Each card shows its cost in the corner.\n• Click a card to select it and click again to play it (or drag it upward). If the card targets a specific enemy, click that enemy.\n• Above each enemy you see its intent: ⚔️ attack (with damage), 🛡️ defend, ⬇️ weakens you, ⬆️ powers up.\n• Above your health bar you'll see the total damage coming this turn and how much HP you'd lose with your current Block.\n• Press End turn when you're done. Block 🛡️ only protects you from damage for one turn.\n\n[b][color=#f0cf7a]Keyboard[/color][/b]\n← → pick a card · ↑ ↓ switch enemy · Enter or Space plays · {terminar_turno} ends the turn · Esc cancels. You can also use 1–9 to pick a card.\n{pocion_1} / {pocion_2} / {pocion_3} / {pocion_4}: use the potion in slot 1 / 2 / 3 / 4 · {robo}: draw pile · {descarte}: discard pile · {agotadas}: exhausted · {deshacer}: undo the last card (easy mode).\n{ver_mazo}: view your deck · {inspeccionar}: inspect statuses, intents and relics · {ayuda} or F1: this help · F11: fullscreen. Keys can be changed in Options ▸ Controls.\n\n[b][color=#f0cf7a]Gamepad (Xbox / controller)[/color][/b]\nLeft stick / D-Pad: browse cards and menus · LB / RB: cycle cards · A: play / confirm · B: cancel / back · Y: end turn · X: draw pile · LT: potion · RT: discard pile · Back / View: view deck · Start: pause menu.\nR3 (click the right stick): inspect statuses, intents, relics and potions (D-Pad moves · A opens a relic's details · B exits) · Right stick: scroll long lists.\n\n[b][color=#f0cf7a]Your characters[/color][/b]\n• [color=#ff8a93]Zafiro[/color]: Strength, Block and fire. Sacrifices health to hit harder.\n• [color=#8bf0a4]Lia[/color]: Poison, Blades and card draw. Fast and deadly.\n• [color=#caa5ff]Claudia[/color]: summons Osty, her spectral hand, which absorbs damage and attacks every turn.\n• [color=#ffc46b]Aurora[/color]: Radiance and Heat. Blinds enemies and finishes them with Dance cards.\n• [color=#ffa6dc]Irene[/color]: builds up Spring; with it, her Gear cards repeat.\n• [color=#9cc9ff]Selene[/color]: channels water orbs (Wave, Mist, Abyss, Pearl) that act every turn and can be evoked.\n\n[b][color=#f0cf7a]Tips[/color][/b]\n• Hover over any status, relic or card to see what it does. Click a relic to see its details.\n• Rest 🔥 when your health is low. Shops 💰 let you remove bad cards.\n• If you lose, try again! Every run is different. Easy mode gives you more health, weaker enemies and lets you undo the last card.\n• Every run has a seed: type it in when choosing a muse to replay the same maps, or play the Daily Challenge, the same for everyone."
 
-#: scripts/ui/enemy_view.gd:395
+#: scripts/ui/enemy_view.gd:498
 msgid "Atacará por %d (%d veces)."
 msgstr "Will attack for %d (%d times)."
 
-#: scripts/ui/enemy_view.gd:395
+#: scripts/ui/enemy_view.gd:498
 msgid "Atacará por %d."
 msgstr "Will attack for %d."
 
-#: scripts/ui/enemy_view.gd:399
+#: scripts/ui/enemy_view.gd:502
 msgid "Ganará %d de Bloqueo."
 msgstr "Will gain %d Block."
 
-#: scripts/ui/enemy_view.gd:403
+#: scripts/ui/enemy_view.gd:506
 msgid "Ganará %d de Fuerza."
 msgstr "Will gain %d Strength."
 
-#: scripts/ui/enemy_view.gd:403
+#: scripts/ui/enemy_view.gd:506
 msgid "Ganará %d de Espinas."
 msgstr "Will gain %d Thorns."
 
-#: scripts/ui/enemy_view.gd:410
+#: scripts/ui/enemy_view.gd:513
 msgid "Te aplicará: %s."
 msgstr "Will inflict: %s."
 
-#: scripts/ui/enemy_view.gd:414
+#: scripts/ui/enemy_view.gd:517
 msgid "Añadirá %d %s a tu mazo."
 msgstr "Will add %d %s to your deck."
 
-#: scripts/ui/enemy_view.gd:418
+#: scripts/ui/enemy_view.gd:521
 msgid "Curará."
 msgstr "Will heal."
 
-#: scripts/ui/enemy_view.gd:422
+#: scripts/ui/enemy_view.gd:525
 msgid "Invocará aliados."
 msgstr "Will summon allies."
 
-#: scripts/ui/enemy_view.gd:452
+#: scripts/ui/enemy_view.gd:555
 msgid "PV %d/%d"
 msgstr "HP %d/%d"
 
-#: scripts/ui/enemy_view.gd:452
+#: scripts/ui/enemy_view.gd:555
 msgid "Bloqueo %d"
 msgstr "Block %d"
 
-#: scripts/ui/enemy_view.gd:454
+#: scripts/ui/enemy_view.gd:557
 msgid "Intención"
 msgstr "Intent"
 
-#: scripts/ui/enemy_view.gd:465
+#: scripts/ui/enemy_view.gd:568
 msgid "Mejoras"
 msgstr "Buffs"
 
-#: scripts/ui/enemy_view.gd:467
+#: scripts/ui/enemy_view.gd:570
 msgid "Penalizaciones"
 msgstr "Debuffs"
 
-#: scripts/ui/enemy_view.gd:469
+#: scripts/ui/enemy_view.gd:572
 msgid "Sin mejoras ni penalizaciones."
 msgstr "No buffs or debuffs."
 
-#: scripts/ui/main.gd:141
+#: scripts/ui/main.gd:144
 msgid "No hay nada que inspeccionar aquí."
 msgstr "There's nothing to inspect here."
 
-#: scripts/ui/main.gd:158
+#: scripts/ui/main.gd:161
+msgid "Inspeccionar: flechas mover · Esc o I salir"
+msgstr "Inspect: arrow keys to move · Esc or I to exit"
+
+#: scripts/ui/main.gd:161
 msgid "Inspeccionar: D-Pad / Stick mover · B o R3 salir"
 msgstr "Inspect: D-Pad / Stick to move · B or R3 to exit"
 
-#: scripts/ui/main.gd:430
-#: scripts/ui/main.gd:819
+#: scripts/ui/main.gd:453
+#: scripts/ui/main.gd:944
 msgid "Tu mazo"
 msgstr "Your deck"
 
-#: scripts/ui/main.gd:501
+#: scripts/ui/main.gd:595
 msgid "La tecla %s está reservada."
 msgstr "The %s key is reserved."
 
-#: scripts/ui/main.gd:604
+#: scripts/ui/main.gd:698
 msgid "El idioma se aplicará del todo desde la siguiente sala."
 msgstr "The new language will fully apply from the next room."
 
-#: scripts/ui/main.gd:658
+#: scripts/ui/main.gd:771
 msgid "Bendiciones permanentes: %s."
 msgstr "Permanent blessings: %s."
 
-#: scripts/ui/main.gd:660
+#: scripts/ui/main.gd:773
 msgid "Reto diario %s: %s"
 msgstr "Daily Challenge %s: %s"
 
-#: scripts/ui/main.gd:692
+#: scripts/ui/main.gd:817
 msgid "Clic o A (con R3): ficha y origen."
 msgstr "Click or A (with R3): details and source."
 
-#: scripts/ui/main.gd:730
+#: scripts/ui/main.gd:855
 msgid "Haz clic para usarla en combate."
 msgstr "Click to use it in combat."
 
-#: scripts/ui/main.gd:731
-#: scripts/ui/screens/combat_screen.gd:1890
+#: scripts/ui/main.gd:856
+#: scripts/ui/screens/combat_screen.gd:1983
 msgid "Solo puedes usar pociones en combate."
 msgstr "You can only use potions in combat."
 
-#: scripts/ui/main.gd:734
+#: scripts/ui/main.gd:859
 msgid "Hueco de poción"
 msgstr "Potion slot"
 
-#: scripts/ui/main.gd:734
+#: scripts/ui/main.gd:859
 msgid "Aquí se guardan las pociones."
 msgstr "Your potions are kept here."
 
-#: scripts/ui/main.gd:818
+#: scripts/ui/main.gd:943
 msgid "Guardar y salir, rendirse (Esc)"
 msgstr "Save and quit, give up (Esc)"
 
-#: scripts/ui/main.gd:819
+#: scripts/ui/main.gd:944
 msgid "Mira todas tus cartas."
 msgstr "See all your cards."
 
-#: scripts/ui/main.gd:832
+#: scripts/ui/main.gd:957
 msgid "Volumen, idioma y controles."
 msgstr "Volume, language and controls."
 
-#: scripts/ui/main.gd:906
+#: scripts/ui/main.gd:1031
 msgid "¡se activa!"
 msgstr "triggers!"
 
@@ -696,10 +769,6 @@ msgstr "Undo the last card"
 #: scripts/ui/main.gd:24
 msgid "Inspeccionar estados e intenciones"
 msgstr "Inspect statuses and intents"
-
-#: scripts/ui/main.gd:158
-msgid "Inspeccionar: flechas mover · Esc o I salir"
-msgstr "Inspect: arrow keys to move · Esc or I to exit"
 
 #: scripts/ui/unlock_banner.gd:21
 msgid "Nueva imagen en la Galería"
@@ -790,247 +859,247 @@ msgstr "Extended content is off: nothing is locked."
 msgid "Disponible"
 msgstr "Available"
 
-#: scripts/ui/screens/combat_screen.gd:194
+#: scripts/ui/screens/combat_screen.gd:196
 msgid "¡Élite!"
 msgstr "Elite!"
 
-#: scripts/ui/screens/combat_screen.gd:194
-#: scripts/ui/screens/combat_screen.gd:2277
+#: scripts/ui/screens/combat_screen.gd:196
+#: scripts/ui/screens/combat_screen.gd:2388
 msgid "Tu turno"
 msgstr "Your turn"
 
-#: scripts/ui/screens/combat_screen.gd:350
-#: scripts/ui/screens/combat_screen.gd:1217
+#: scripts/ui/screens/combat_screen.gd:352
+#: scripts/ui/screens/combat_screen.gd:1242
 msgid "MUERTE SEGURA"
 msgstr "CERTAIN DEATH"
 
-#: scripts/ui/screens/combat_screen.gd:405
+#: scripts/ui/screens/combat_screen.gd:407
 msgid "Si cae, vuelve solo con 1 PV tras %d turnos."
 msgstr "If it falls, it returns on its own with 1 HP after %d turns."
 
-#: scripts/ui/screens/combat_screen.gd:408
+#: scripts/ui/screens/combat_screen.gd:410
 msgid "Vuelve en tu próximo turno."
 msgstr "Returns on your next turn."
 
-#: scripts/ui/screens/combat_screen.gd:408
+#: scripts/ui/screens/combat_screen.gd:410
 msgid "Vuelve en %d turnos."
 msgstr "Returns in %d turns."
 
-#: scripts/ui/screens/combat_screen.gd:409
+#: scripts/ui/screens/combat_screen.gd:411
 msgid "[b][color=#f0cf7a]Osty[/color][/b]\n%s\nPV %d/%d · Poder %d"
 msgstr "[b][color=#f0cf7a]Osty[/color][/b]\n%s\nHP %d/%d · Power %d"
 
-#: scripts/ui/screens/combat_screen.gd:436
+#: scripts/ui/screens/combat_screen.gd:438
 msgid "[b][color=#f0cf7a]Mazo de robo[/color][/b]\nClic para verlo (en orden aleatorio)."
 msgstr "[b][color=#f0cf7a]Draw pile[/color][/b]\nClick to view it (in random order)."
 
-#: scripts/ui/screens/combat_screen.gd:441
+#: scripts/ui/screens/combat_screen.gd:443
 msgid "Mazo de robo (en orden aleatorio)"
 msgstr "Draw pile (in random order)"
 
-#: scripts/ui/screens/combat_screen.gd:444
+#: scripts/ui/screens/combat_screen.gd:446
 msgid "[b][color=#f0cf7a]Descarte[/color][/b]\nLas cartas que juegas vuelan aquí. Clic para verlas."
 msgstr "[b][color=#f0cf7a]Discard pile[/color][/b]\nThe cards you play fly here. Click to view them."
 
-#: scripts/ui/screens/combat_screen.gd:446
+#: scripts/ui/screens/combat_screen.gd:448
 msgid "Pila de descarte"
 msgstr "Discard pile"
 
-#: scripts/ui/screens/combat_screen.gd:448
+#: scripts/ui/screens/combat_screen.gd:450
 msgid "[b][color=#f0cf7a]Agotadas[/color][/b]\nSalen del combate. Clic para verlas."
 msgstr "[b][color=#f0cf7a]Exhausted[/color][/b]\nRemoved for the rest of combat. Click to view them."
 
-#: scripts/ui/screens/combat_screen.gd:450
+#: scripts/ui/screens/combat_screen.gd:452
 msgid "Cartas agotadas"
 msgstr "Exhausted cards"
 
-#: scripts/ui/screens/combat_screen.gd:455
+#: scripts/ui/screens/combat_screen.gd:457
 msgid "Terminar turno (Y)"
 msgstr "End turn (Y)"
 
-#: scripts/ui/screens/combat_screen.gd:477
+#: scripts/ui/screens/combat_screen.gd:479
 msgid "↶ Deshacer (Z)"
 msgstr "↶ Undo (Z)"
 
-#: scripts/ui/screens/combat_screen.gd:483
+#: scripts/ui/screens/combat_screen.gd:485
 msgid "[b][color=#f0cf7a]Deshacer[/color][/b]\nModo fácil: devuelve la última carta jugada a tu mano, como si no la hubieras jugado.\nNo se puede si murió algún enemigo."
 msgstr "[b][color=#f0cf7a]Undo[/color][/b]\nEasy mode: returns the last card you played to your hand, as if you'd never played it.\nNot possible if an enemy died."
 
-#: scripts/ui/screens/combat_screen.gd:878
+#: scripts/ui/screens/combat_screen.gd:897
 msgid "El jefe"
 msgstr "The boss"
 
-#: scripts/ui/screens/combat_screen.gd:882
+#: scripts/ui/screens/combat_screen.gd:901
 msgid "%s · ¡Fase 2!"
 msgstr "%s · Phase 2!"
 
-#: scripts/ui/screens/combat_screen.gd:910
-#: scripts/ui/screens/combat_screen.gd:931
+#: scripts/ui/screens/combat_screen.gd:929
+#: scripts/ui/screens/combat_screen.gd:950
 msgid "Bloqueado"
 msgstr "Blocked"
 
-#: scripts/ui/screens/combat_screen.gd:957
+#: scripts/ui/screens/combat_screen.gd:976
 msgid "+%d PV máx."
 msgstr "+%d Max HP"
 
-#: scripts/ui/screens/combat_screen.gd:993
+#: scripts/ui/screens/combat_screen.gd:1012
 msgid "Se baraja tu descarte…"
 msgstr "Shuffling your discard pile…"
 
-#: scripts/ui/screens/combat_screen.gd:997
+#: scripts/ui/screens/combat_screen.gd:1016
 msgid "Osty ataca"
 msgstr "Osty attacks"
 
-#: scripts/ui/screens/combat_screen.gd:1017
+#: scripts/ui/screens/combat_screen.gd:1036
 msgid "REPETIR ×2"
 msgstr "REPEAT ×2"
 
-#: scripts/ui/screens/combat_screen.gd:1023
+#: scripts/ui/screens/combat_screen.gd:1042
 msgid "Osty está caído: volverá solo al inicio de tu próximo turno."
 msgstr "Osty is down: it will come back on its own at the start of your next turn."
 
-#: scripts/ui/screens/combat_screen.gd:1023
+#: scripts/ui/screens/combat_screen.gd:1042
 msgid "Osty está caído: volverá solo en %d turnos."
 msgstr "Osty has fallen: it will return on its own in %d turns."
 
-#: scripts/ui/screens/combat_screen.gd:1026
+#: scripts/ui/screens/combat_screen.gd:1045
 msgid "Osty regresa"
 msgstr "Osty returns"
 
-#: scripts/ui/screens/combat_screen.gd:1029
+#: scripts/ui/screens/combat_screen.gd:1048
 msgid "Tu mano está llena."
 msgstr "Your hand is full."
 
-#: scripts/ui/screens/combat_screen.gd:1201
+#: scripts/ui/screens/combat_screen.gd:1226
 msgid "[color=#8bf0a4]todo bloqueado[/color]"
 msgstr "[color=#8bf0a4]all blocked[/color]"
 
-#: scripts/ui/screens/combat_screen.gd:1201
+#: scripts/ui/screens/combat_screen.gd:1226
 msgid "[color=#ff7b85]−%d PV[/color]"
 msgstr "[color=#ff7b85]−%d HP[/color]"
 
-#: scripts/ui/screens/combat_screen.gd:1217
+#: scripts/ui/screens/combat_screen.gd:1242
 msgid "GOLPE MORTAL · Pluma"
 msgstr "LETHAL HIT · Feather"
 
-#: scripts/ui/screens/combat_screen.gd:1229
+#: scripts/ui/screens/combat_screen.gd:1254
 msgid "[b][color=#ff8a94]Muerte segura[/color][/b]\nLos enemigos atacarán por [b]%d[/b]; tu Bloqueo (%d) y Osty (%d) no bastan y perderías [b]%d PV[/b] de los [b]%d[/b] que te quedan."
 msgstr "[b][color=#ff8a94]Certain death[/color][/b]\nEnemies will attack for [b]%d[/b]; your Block (%d) and Osty (%d) aren't enough and you'd lose [b]%d HP[/b] of the [b]%d[/b] you have left."
 
-#: scripts/ui/screens/combat_screen.gd:1231
+#: scripts/ui/screens/combat_screen.gd:1256
 msgid "[b][color=#ff8a94]Muerte segura[/color][/b]\nLos enemigos atacarán por [b]%d[/b]; tu Bloqueo (%d) no basta y perderías [b]%d PV[/b] de los [b]%d[/b] que te quedan."
 msgstr "[b][color=#ff8a94]Certain death[/color][/b]\nEnemies will attack for [b]%d[/b]; your Block (%d) isn't enough and you'd lose [b]%d HP[/b] of the [b]%d[/b] you have left."
 
-#: scripts/ui/screens/combat_screen.gd:1233
+#: scripts/ui/screens/combat_screen.gd:1258
 msgid "[color=#f0cf7a]Tu %s te levantaría una vez con el 30 %% de tus PV.[/color]"
 msgstr "[color=#f0cf7a]Your %s would revive you once with 30%% of your HP.[/color]"
 
-#: scripts/ui/screens/combat_screen.gd:1234
+#: scripts/ui/screens/combat_screen.gd:1259
 msgid "Bloquea, cúrate, debilita o remata al atacante antes de terminar el turno."
 msgstr "Block, heal, weaken or finish off the attacker before ending your turn."
 
-#: scripts/ui/screens/combat_screen.gd:1242
+#: scripts/ui/screens/combat_screen.gd:1267
 msgid "[b][color=#f0cf7a]Daño entrante[/color][/b]\nSi terminas el turno ahora, los enemigos atacarán por [b]%d[/b] en total."
 msgstr "[b][color=#f0cf7a]Incoming damage[/color][/b]\nIf you end your turn now, enemies will attack for [b]%d[/b] in total."
 
-#: scripts/ui/screens/combat_screen.gd:1244
+#: scripts/ui/screens/combat_screen.gd:1269
 msgid "Tu Bloqueo absorbe hasta [b]%d[/b]."
 msgstr "Your Block absorbs up to [b]%d[/b]."
 
-#: scripts/ui/screens/combat_screen.gd:1246
+#: scripts/ui/screens/combat_screen.gd:1271
 msgid "Osty absorbe [b]%d[/b]."
 msgstr "Osty absorbs [b]%d[/b]."
 
-#: scripts/ui/screens/combat_screen.gd:1247
+#: scripts/ui/screens/combat_screen.gd:1272
 msgid "Perderías [b]%d PV[/b]."
 msgstr "You'd lose [b]%d HP[/b]."
 
-#: scripts/ui/screens/combat_screen.gd:1258
+#: scripts/ui/screens/combat_screen.gd:1283
 msgid "Poder %d"
 msgstr "Power %d"
 
-#: scripts/ui/screens/combat_screen.gd:1261
+#: scripts/ui/screens/combat_screen.gd:1286
 msgid "Caído · vuelve en tu turno"
 msgstr "Down · returns on your turn"
 
-#: scripts/ui/screens/combat_screen.gd:1261
+#: scripts/ui/screens/combat_screen.gd:1286
 msgid "Caído · vuelve en %d turnos"
 msgstr "Fallen · returns in %d turns"
 
-#: scripts/ui/screens/combat_screen.gd:1413
+#: scripts/ui/screens/combat_screen.gd:1439
 msgid "Turno enemigo…"
 msgstr "Enemy turn…"
 
-#: scripts/ui/screens/combat_screen.gd:1413
+#: scripts/ui/screens/combat_screen.gd:1439
 msgid "Terminar turno  %d"
 msgstr "End turn  %d"
 
-#: scripts/ui/screens/combat_screen.gd:1445
+#: scripts/ui/screens/combat_screen.gd:1471
 msgid "Elige enemigo: Stick / D-Pad y A / Enter (B / Esc cancela)"
 msgstr "Choose an enemy: Stick / D-Pad and A / Enter (B / Esc cancels)"
 
-#: scripts/ui/screens/combat_screen.gd:1445
+#: scripts/ui/screens/combat_screen.gd:1471
 msgid "Elige enemigo para la poción (B / Esc cancela)"
 msgstr "Choose an enemy for the potion (B / Esc cancels)"
 
-#: scripts/ui/screens/combat_screen.gd:1447
+#: scripts/ui/screens/combat_screen.gd:1473
 msgid "Pulsa A (o Enter) para jugar · Y: Terminar turno · LB/RB: Cartas"
 msgstr "Press A (or Enter) to play · Y: End turn · LB/RB: Cards"
 
-#: scripts/ui/screens/combat_screen.gd:1447
+#: scripts/ui/screens/combat_screen.gd:1473
 msgid "Y: Terminar turno · LB/RB: Cartas"
 msgstr "Y: End turn · LB/RB: Cards"
 
-#: scripts/ui/screens/combat_screen.gd:1449
+#: scripts/ui/screens/combat_screen.gd:1475
 msgid "Elige carta con Stick / D-Pad / LB / RB · A: Seleccionar · Y: Terminar turno · R3: Inspeccionar"
 msgstr "Pick a card with Stick / D-Pad / LB / RB · A: Select · Y: End turn · R3: Inspect"
 
-#: scripts/ui/screens/combat_screen.gd:1950
+#: scripts/ui/screens/combat_screen.gd:2048
 msgid "Objetivo: %s"
 msgstr "Target: %s"
 
-#: scripts/ui/screens/combat_screen.gd:1991
+#: scripts/ui/screens/combat_screen.gd:2089
 msgid "No tienes pociones disponibles."
 msgstr "You have no potions available."
 
-#: scripts/ui/screens/combat_screen.gd:2040
+#: scripts/ui/screens/combat_screen.gd:2138
 msgid "Ya no se puede deshacer esa jugada."
 msgstr "That play can no longer be undone."
 
-#: scripts/ui/screens/combat_screen.gd:2054
+#: scripts/ui/screens/combat_screen.gd:2152
 msgid "Jugada deshecha."
 msgstr "Play undone."
 
-#: scripts/ui/screens/combat_screen.gd:2220
+#: scripts/ui/screens/combat_screen.gd:2324
 msgid "Descarta %d carta"
 msgid_plural "Descarta %d cartas"
 msgstr[0] "Discard %d card"
 msgstr[1] "Discard %d cards"
 
-#: scripts/ui/screens/combat_screen.gd:2220
+#: scripts/ui/screens/combat_screen.gd:2324
 msgid "Agota %d carta"
 msgid_plural "Agota %d cartas"
 msgstr[0] "Exhaust %d card"
 msgstr[1] "Exhaust %d cards"
 
-#: scripts/ui/screens/combat_screen.gd:2221
+#: scripts/ui/screens/combat_screen.gd:2325
 msgid "Las cartas agotadas salen del combate."
 msgstr "Exhausted cards are removed for the rest of combat."
 
-#: scripts/ui/screens/combat_screen.gd:2221
+#: scripts/ui/screens/combat_screen.gd:2325
 msgid "Elige de tu mano."
 msgstr "Choose from your hand."
 
-#: scripts/ui/screens/combat_screen.gd:2242
+#: scripts/ui/screens/combat_screen.gd:2349
 msgid "Turno enemigo"
 msgstr "Enemy turn"
 
-#: scripts/ui/screens/combat_screen.gd:2277
+#: scripts/ui/screens/combat_screen.gd:2388
 msgid "Turno %d"
 msgstr "Turn %d"
 
-#: scripts/ui/screens/combat_screen.gd:2289
-#: scripts/ui/screens/reward_screen.gd:21
+#: scripts/ui/screens/combat_screen.gd:2400
+#: scripts/ui/screens/reward_screen.gd:24
 msgid "¡Victoria!"
 msgstr "Victory!"
 
@@ -1052,7 +1121,7 @@ msgid "Neutrales"
 msgstr "Neutral"
 
 #: scripts/ui/screens/compendium_screen.gd:35
-#: scripts/ui/screens/shop_screen.gd:116
+#: scripts/ui/screens/shop_screen.gd:143
 msgid "Reliquias"
 msgstr "Relics"
 
@@ -1118,7 +1187,7 @@ msgstr "{M} {d}, {y}"
 
 #: scripts/ui/screens/daily_screen.gd:62
 #: scripts/ui/screens/history_screen.gd:48
-#: scripts/ui/screens/title_screen.gd:89
+#: scripts/ui/screens/title_screen.gd:97
 msgid "Reto diario"
 msgstr "Daily Challenge"
 
@@ -1300,7 +1369,7 @@ msgstr "[i](Easy mode)[/i]"
 #: scripts/ui/screens/end_screen.gd:49
 #: scripts/ui/screens/history_screen.gd:226
 #: scripts/ui/screens/map_screen.gd:112
-#: scripts/ui/screens/select_screen.gd:298
+#: scripts/ui/screens/select_screen.gd:306
 msgid "Pesadilla %d"
 msgstr "Nightmare %d"
 
@@ -1334,7 +1403,7 @@ msgstr "Gallery"
 
 #: scripts/ui/screens/end_screen.gd:89
 #: scripts/ui/screens/history_screen.gd:22
-#: scripts/ui/screens/title_screen.gd:164
+#: scripts/ui/screens/title_screen.gd:232
 msgid "Historial"
 msgstr "History"
 
@@ -1363,7 +1432,7 @@ msgid "Resumen copiado: ¡reta a alguien con tu semilla!"
 msgstr "Summary copied: challenge someone with your seed!"
 
 #: scripts/ui/screens/end_screen.gd:110
-#: scripts/ui/screens/title_screen.gd:163
+#: scripts/ui/screens/title_screen.gd:231
 msgid "Logros  %d/%d"
 msgstr "Achievements  %d/%d"
 
@@ -1400,8 +1469,8 @@ msgid "la Reina de la Colmena"
 msgstr "the Hive Queen"
 
 #: scripts/ui/screens/ending_screen.gd:87
-#: scripts/ui/screens/event_screen.gd:298
-#: scripts/ui/screens/reward_screen.gd:84
+#: scripts/ui/screens/event_screen.gd:302
+#: scripts/ui/screens/reward_screen.gd:88
 msgid "Saltar"
 msgstr "Skip"
 
@@ -1423,26 +1492,26 @@ msgstr "Next ▶"
 msgid "FIN"
 msgstr "THE END"
 
-#: scripts/ui/screens/event_screen.gd:76
-#: scripts/ui/screens/reward_screen.gd:90
+#: scripts/ui/screens/event_screen.gd:78
+#: scripts/ui/screens/reward_screen.gd:94
 msgid "Continuar ➜"
 msgstr "Continue ➜"
 
-#: scripts/ui/screens/event_screen.gd:298
-#: scripts/ui/screens/reward_screen.gd:84
+#: scripts/ui/screens/event_screen.gd:302
+#: scripts/ui/screens/reward_screen.gd:88
 msgid "Se añadirá a tu mazo."
 msgstr "It will be added to your deck."
 
-#: scripts/ui/screens/event_screen.gd:298
-#: scripts/ui/screens/reward_screen.gd:84
+#: scripts/ui/screens/event_screen.gd:302
+#: scripts/ui/screens/reward_screen.gd:88
 msgid "Tomar carta"
 msgstr "Take card"
 
-#: scripts/ui/screens/favor_screen.gd:60
+#: scripts/ui/screens/favor_screen.gd:64
 msgid "Favor de las Musas"
 msgstr "Favor of the Muses"
 
-#: scripts/ui/screens/favor_screen.gd:104
+#: scripts/ui/screens/favor_screen.gd:113
 msgid "Rechazar los favores"
 msgstr "Decline the favors"
 
@@ -1761,170 +1830,171 @@ msgstr "You heal %d HP."
 msgid "Ya tenías la vida al máximo."
 msgstr "Your health was already full."
 
-#: scripts/ui/screens/rest_screen.gd:46
+#: scripts/ui/screens/rest_screen.gd:47
 msgid "[b][color=#f0cf7a]%s[/color][/b]\nEl tiempo no corre para ti: no puedes descansar."
 msgstr "[b][color=#f0cf7a]%s[/color][/b]\nTime stands still for you: you can't rest."
 
-#: scripts/ui/screens/rest_screen.gd:47
+#: scripts/ui/screens/rest_screen.gd:48
 msgid "Mejora una carta de tu mazo."
 msgstr "Upgrade a card in your deck."
 
-#: scripts/ui/screens/rest_screen.gd:53
+#: scripts/ui/screens/rest_screen.gd:54
 msgid "Elige una carta para mejorar"
 msgstr "Choose a card to upgrade"
 
-#: scripts/ui/screens/rest_screen.gd:53
+#: scripts/ui/screens/rest_screen.gd:54
 msgid "Pasa el ratón (o el foco) por una carta para ver al lado cómo queda mejorada."
 msgstr "Hover (or focus) a card to see its upgraded version beside it."
 
-#: scripts/ui/screens/rest_screen.gd:61
+#: scripts/ui/screens/rest_screen.gd:68
 msgid "¡Carta mejorada!"
 msgstr "Card upgraded!"
 
-#: scripts/ui/screens/rest_screen.gd:68
+#: scripts/ui/screens/rest_screen.gd:76
 msgid "Seguir el camino"
 msgstr "Continue on the path"
 
-#: scripts/ui/screens/reward_screen.gd:27
+#: scripts/ui/screens/reward_screen.gd:31
 msgid "%d de oro"
 msgstr "%d gold"
 
-#: scripts/ui/screens/reward_screen.gd:33
-#: scripts/ui/screens/shop_screen.gd:304
+#: scripts/ui/screens/reward_screen.gd:37
+#: scripts/ui/screens/shop_screen.gd:341
 msgid "Tienes todas las pociones llenas."
 msgstr "All your potion slots are full."
 
-#: scripts/ui/screens/reward_screen.gd:41
+#: scripts/ui/screens/reward_screen.gd:45
 msgid "Elige una reliquia de jefe\n[font_size=16][color=#a79fc0]Obtienes una de tres.[/color][/font_size]"
 msgstr "Choose a boss relic\n[font_size=16][color=#a79fc0]You get one of three.[/color][/font_size]"
 
-#: scripts/ui/screens/reward_screen.gd:44
+#: scripts/ui/screens/reward_screen.gd:48
 msgid "Reliquia de jefe"
 msgstr "Boss relic"
 
-#: scripts/ui/screens/reward_screen.gd:77
+#: scripts/ui/screens/reward_screen.gd:81
 msgid "Añadir una carta a tu mazo\n[font_size=16][color=#a79fc0]Elige 1 de 3.[/color][/font_size]"
 msgstr "Add a card to your deck\n[font_size=16][color=#a79fc0]Choose 1 of 3.[/color][/font_size]"
 
-#: scripts/ui/screens/reward_screen.gd:84
+#: scripts/ui/screens/reward_screen.gd:88
 msgid "Elige una carta"
 msgstr "Choose a card"
 
-#: scripts/ui/screens/reward_screen.gd:92
-msgid "¿Seguro que quieres continuar sin elegir una carta?"
-msgstr "Are you sure you want to continue without taking a card?"
-
-#: scripts/ui/screens/reward_screen.gd:95
+#: scripts/ui/screens/reward_screen.gd:99
 msgid "Elige una reliquia de jefe primero."
 msgstr "Choose a boss relic first."
 
-#: scripts/ui/screens/select_screen.gd:117
+#: scripts/ui/screens/reward_screen.gd:102
+msgid "¿Seguro que quieres continuar sin elegir una carta?"
+msgstr "Are you sure you want to continue without taking a card?"
+
+#: scripts/ui/screens/select_screen.gd:122
 msgid "Comenzar"
 msgstr "Begin"
 
-#: scripts/ui/screens/select_screen.gd:242
+#: scripts/ui/screens/select_screen.gd:250
 msgid "%d PV"
 msgstr "%d HP"
 
-#: scripts/ui/screens/select_screen.gd:261
+#: scripts/ui/screens/select_screen.gd:269
 msgid "Próximamente"
 msgstr "Coming soon"
 
-#: scripts/ui/screens/select_screen.gd:266
+#: scripts/ui/screens/select_screen.gd:274
 msgid "Esta musa aún no está disponible."
 msgstr "This muse isn't available yet."
 
-#: scripts/ui/screens/select_screen.gd:298
+#: scripts/ui/screens/select_screen.gd:306
 msgid "Pesadilla: apagada"
 msgstr "Nightmare: off"
 
-#: scripts/ui/screens/select_screen.gd:311
-msgid "Nv.%d"
-msgstr "Lv.%d"
-
-#: scripts/ui/screens/select_screen.gd:311
-msgid "(y los niveles anteriores)"
-msgstr "(and all lower levels)"
-
-#: scripts/ui/screens/select_screen.gd:311
+#: scripts/ui/screens/select_screen.gd:320
 msgid "Nivel disponible para %s: hasta %d."
 msgstr "Levels available for %s: up to %d."
 
-#: scripts/ui/screens/select_screen.gd:317
+#: scripts/ui/screens/select_screen.gd:327
 msgid "Termina el juego con %s para desbloquear su Pesadilla"
 msgstr "Beat the game with %s to unlock her Nightmare"
 
-#: scripts/ui/screens/select_screen.gd:332
-#: scripts/ui/screens/select_screen.gd:340
+#: scripts/ui/screens/select_screen.gd:351
+msgid "Efectos acumulados"
+msgstr "Accumulated effects"
+
+#: scripts/ui/screens/select_screen.gd:356
+#: scripts/ui/screens/select_screen.gd:358
+msgid "Nv.%d"
+msgstr "Lv.%d"
+
+#: scripts/ui/screens/select_screen.gd:405
+#: scripts/ui/screens/select_screen.gd:413
 msgid "Modo fácil"
 msgstr "Easy mode"
 
-#: scripts/ui/screens/select_screen.gd:340
+#: scripts/ui/screens/select_screen.gd:413
 msgid "Más vida, enemigos más débiles y puedes deshacer la última carta jugada. No se combina con la Pesadilla."
 msgstr "More health, weaker enemies and you can undo the last card played. Can't be combined with Nightmare."
 
-#: scripts/ui/screens/select_screen.gd:348
-#: scripts/ui/screens/select_screen.gd:353
+#: scripts/ui/screens/select_screen.gd:421
+#: scripts/ui/screens/select_screen.gd:426
 msgid "Semilla"
 msgstr "Seed"
 
-#: scripts/ui/screens/select_screen.gd:348
+#: scripts/ui/screens/select_screen.gd:421
 msgid "Escribe un número o una palabra para repetir los mismos mapas (por ejemplo, la semilla de una partida de un amigo). Déjalo vacío para una partida aleatoria."
 msgstr "Type a number or a word to replay the same maps (for example, the seed from a friend's run). Leave it empty for a random run."
 
-#: scripts/ui/screens/select_screen.gd:348
-#: scripts/ui/screens/select_screen.gd:385
+#: scripts/ui/screens/select_screen.gd:421
+#: scripts/ui/screens/select_screen.gd:460
 msgid "aleatoria"
 msgstr "random"
 
-#: scripts/ui/screens/select_screen.gd:353
+#: scripts/ui/screens/select_screen.gd:426
 msgid "La misma semilla genera los mismos mapas en los tres actos."
 msgstr "The same seed generates the same maps in all three acts."
 
-#: scripts/ui/screens/select_screen.gd:388
+#: scripts/ui/screens/select_screen.gd:463
 msgid "Semilla: %s"
 msgstr "Seed: %s"
 
-#: scripts/ui/screens/shop_screen.gd:93
+#: scripts/ui/screens/shop_screen.gd:95
 msgid "La Tienda del Mercader"
 msgstr "The Merchant's Shop"
 
-#: scripts/ui/screens/shop_screen.gd:113
+#: scripts/ui/screens/shop_screen.gd:140
 msgid "Cartas neutrales"
 msgstr "Neutral cards"
 
-#: scripts/ui/screens/shop_screen.gd:117
+#: scripts/ui/screens/shop_screen.gd:144
 msgid "Pociones"
 msgstr "Potions"
 
-#: scripts/ui/screens/shop_screen.gd:119
+#: scripts/ui/screens/shop_screen.gd:146
 msgid "Salir de la tienda ➜"
 msgstr "Leave the shop ➜"
 
-#: scripts/ui/screens/shop_screen.gd:193
-#: scripts/ui/screens/shop_screen.gd:215
-#: scripts/ui/screens/shop_screen.gd:301
+#: scripts/ui/screens/shop_screen.gd:220
+#: scripts/ui/screens/shop_screen.gd:244
+#: scripts/ui/screens/shop_screen.gd:338
 msgid "No tienes suficiente oro."
 msgstr "You don't have enough gold."
 
-#: scripts/ui/screens/shop_screen.gd:195
-#: scripts/ui/screens/shop_screen.gd:307
+#: scripts/ui/screens/shop_screen.gd:222
+#: scripts/ui/screens/shop_screen.gd:344
 msgid "¿Comprar [b][color=#f0cf7a]%s[/color][/b] por %d de oro?"
 msgstr "Buy [b][color=#f0cf7a]%s[/color][/b] for %d gold?"
 
-#: scripts/ui/screens/shop_screen.gd:209
+#: scripts/ui/screens/shop_screen.gd:238
 msgid "[b][color=#f0cf7a]Eliminar una carta[/color][/b]\nQuita una carta de tu mazo para hacerlo más fuerte."
 msgstr "[b][color=#f0cf7a]Remove a card[/color][/b]\nTake a card out of your deck to make it stronger."
 
-#: scripts/ui/screens/shop_screen.gd:217
+#: scripts/ui/screens/shop_screen.gd:246
 msgid "Elige una carta para eliminar"
 msgstr "Choose a card to remove"
 
-#: scripts/ui/screens/shop_screen.gd:217
+#: scripts/ui/screens/shop_screen.gd:246
 msgid "Eliminar"
 msgstr "Remove"
 
-#: scripts/ui/screens/shop_screen.gd:228
+#: scripts/ui/screens/shop_screen.gd:257
 msgid "Servicio"
 msgstr "Service"
 
@@ -1932,86 +2002,55 @@ msgstr "Service"
 msgid "MUSAS MÁGICAS DEL VERSO"
 msgstr "MAGICAL MUSES OF THE VERSE"
 
-#: scripts/ui/screens/title_screen.gd:76
+#: scripts/ui/screens/title_screen.gd:84
 msgid "Continuar"
 msgstr "Continue"
 
-#: scripts/ui/screens/title_screen.gd:82
+#: scripts/ui/screens/title_screen.gd:90
 msgid "No se pudo cargar la partida."
 msgstr "The saved run couldn't be loaded."
 
-#: scripts/ui/screens/title_screen.gd:83
+#: scripts/ui/screens/title_screen.gd:91
 msgid "Nueva partida"
 msgstr "New run"
 
-#: scripts/ui/screens/title_screen.gd:89
+#: scripts/ui/screens/title_screen.gd:97
 msgid "racha %d"
 msgstr "streak %d"
 
-#: scripts/ui/screens/title_screen.gd:90
-#: scripts/ui/screens/title_screen.gd:234
+#: scripts/ui/screens/title_screen.gd:98
+#: scripts/ui/screens/title_screen.gd:303
 msgid "Salir"
 msgstr "Quit"
 
-#: scripts/ui/screens/title_screen.gd:115
-#: scripts/ui/screens/title_screen.gd:158
+#: scripts/ui/screens/title_screen.gd:123
+#: scripts/ui/screens/title_screen.gd:226
 msgid "Menú y opciones"
 msgstr "Menu & Options"
 
-#: scripts/ui/screens/title_screen.gd:115
-msgid "Opciones, Cómo jugar, Logros, Historial y Galería."
-msgstr "Options, How to play, Achievements, History & Gallery."
+#: scripts/ui/screens/title_screen.gd:123
+msgid "Opciones, Cómo jugar, Logros, Historial, Galería y Créditos."
+msgstr "Options, How to play, Achievements, History, Gallery & Credits."
 
-#: scripts/ui/screens/title_screen.gd:125
+#: scripts/ui/screens/title_screen.gd:133
 msgid "Modo Pesadilla disponible (hasta nivel %d con %s)"
 msgstr "Nightmare mode available (up to level %d with %s)"
 
-#: scripts/ui/screens/title_screen.gd:165
+#: scripts/ui/screens/title_screen.gd:233
 msgid "Galería  %d/%d"
 msgstr "Gallery  %d/%d"
 
-#: scripts/ui/screens/title_screen.gd:234
+#: scripts/ui/screens/title_screen.gd:303
 msgid "¿Salir del juego?"
 msgstr "Quit the game?"
 
 # ---- ya no están en el código (se conservan por si vuelven) ----
 
+#~ msgid "(y los niveles anteriores)"
+#~ msgstr "(and all lower levels)"
 
-#: scripts/ui/challenge_dlg.gd:14
-msgid "Elige un reto"
-msgstr "Choose a challenge"
-
-#: scripts/ui/challenge_dlg.gd:15
-msgid "Un reto cambia las reglas de toda la partida. En modo fácil no cuenta como superado."
-msgstr "A challenge changes the rules of the whole run. On easy mode it does not count as cleared."
-
-#: scripts/ui/challenge_dlg.gd:58
-msgid "Sin reto"
-msgstr "No challenge"
-
-#: scripts/ui/challenge_dlg.gd:58
-msgid "Las reglas de siempre."
-msgstr "The usual rules."
-
-#: scripts/ui/challenge_dlg.gd:64
-msgid "Superado con: %s"
-msgstr "Cleared with: %s"
-
-#: scripts/ui/challenge_dlg.gd:86
-msgid "Reto: %s"
-msgstr "Challenge: %s"
-
-#: scripts/ui/challenge_dlg.gd:86
-msgid "ninguno"
-msgstr "none"
-
-#: scripts/ui/screens/select_screen.gd:351
-msgid "Efectos acumulados"
-msgstr "Accumulated effects"
-
-#: scripts/ui/challenge_dlg.gd:100
-msgid "última: %s"
-msgstr "last: %s"
+#~ msgid "Opciones, Cómo jugar, Logros, Historial y Galería."
+#~ msgstr "Options, How to play, Achievements, History & Gallery."
 
 #~ msgid "• Cuando un ataque atraviesa tu Bloqueo, [b]Osty[/b] recibe el golpe antes que tus PV.\n• Al final de tu turno, Osty ataca automáticamente al enemigo frontal con su [b]Poder[/b].\n• La [b]primera vez[/b] que Osty cae en cada combate vuelve solo con 1 PV al empezar tu siguiente turno. Si vuelve a caer, solo una carta de resurrección lo levanta (las curas normales no lo reviven)."
 #~ msgstr "• When an attack gets past your Block, [b]Osty[/b] takes the hit before your HP.\n• At the end of your turn, Osty automatically attacks the front enemy using its [b]Power[/b].\n• The [b]first time[/b] Osty falls each combat, it returns on its own with 1 HP at the start of your next turn. If it falls again, only a revive card can bring it back (normal heals do not revive it)."

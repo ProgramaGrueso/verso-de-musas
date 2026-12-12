@@ -463,6 +463,7 @@ func _dialogues(G) -> void:
 	await dlg("dlg_help", func(): Dlg.help())
 	await dlg("dlg_text_input", func(): Dlg.text_input("Semilla", "Escribe un número o una palabra para repetir los mismos mapas (por ejemplo, la semilla de una partida de un amigo). Déjalo vacío para una partida aleatoria.", "abc", "aleatoria"))
 	await dlg("dlg_options", func(): Dlg.options())
+	await dlg("dlg_credits", func(): Dlg.credits())
 	await dlg("dlg_controls", func(): Dlg.controls())
 	var rid := ""
 	for id in DB.relics.keys():
